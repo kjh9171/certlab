@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Shield, 
-  Cpu, 
-  Terminal, 
-  ArrowRight, 
-  Youtube, 
+import {
+  Shield,
+  Cpu,
+  Terminal,
+  ArrowRight,
+  Youtube,
   ExternalLink,
   Mail,
   Menu,
@@ -75,7 +75,7 @@ const App = () => {
       id: "03",
       tag: "ENGINEERING & SAAS",
       title: "보안 자동화 솔루션",
-      desc: "자체 개발한 Micro SaaS를 통해 보안 운영의 휴먼 에러를 제거하고 리소스를 혁신합니다. 코드로 관리되는 보안 인프라를 경험하세요.",
+      desc: "자체 개발한 서버진단 하 자동화 보고서 서비스를 통해 보안 관리 및 운영의 휴먼 에러를 제거하고 리소스를 혁신합니다. 코드로 관리되는 보안 인프라를 경험하세요.",
       items: ["Intellex Black (위협 인텔리전스)", "Audit PMS (점검 자동화)", "실시간 보안 관제 대시보드"]
     }
   ];
@@ -85,20 +85,20 @@ const App = () => {
       {/* Portfolio Modal Overlay */}
       <AnimatePresence>
         {showPortfolio && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
           >
             <div className="absolute inset-0 bg-[#020202]/90 backdrop-blur-md" onClick={() => setShowPortfolio(false)} />
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
               className="relative w-full max-w-4xl bg-[#080808] border border-white/10 p-8 md:p-12 max-h-[90vh] overflow-y-auto custom-scrollbar"
             >
-              <button 
+              <button
                 onClick={() => setShowPortfolio(false)}
                 className="absolute top-6 right-6 text-slate-500 hover:text-white transition-colors"
               >
@@ -117,8 +117,8 @@ const App = () => {
                       <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Key Career Highlights</h4>
                       <ul className="space-y-4 text-sm text-slate-500 leading-relaxed">
                         <li className="flex gap-3"><div className="w-1 h-1 bg-blue-600 mt-2 shrink-0" /> 정부 기관 CERT 팀 - 실전 침해 사고 대응 및 분석</li>
-                        <li className="flex gap-3"><div className="w-1 h-1 bg-blue-600 mt-2 shrink-0" /> 보안 컨설팅 & 인프라 보안 아키텍처 설계 전문</li>
-                        <li className="flex gap-3"><div className="w-1 h-1 bg-blue-600 mt-2 shrink-0" /> ISMS-P 대응 및 ISO 27001 인증 심사 전문</li>
+                        <li className="flex gap-3"><div className="w-1 h-1 bg-blue-600 mt-2 shrink-0" /> 보안 컨설팅 & 인프라 보안 아키텍처 설계</li>
+                        <li className="flex gap-3"><div className="w-1 h-1 bg-blue-600 mt-2 shrink-0" /> ISMS-P 대응 및 ISO 27001 인증 대응</li>
                         <li className="flex gap-3"><div className="w-1 h-1 bg-blue-600 mt-2 shrink-0" /> 보안 프로세스 자동화 및 SaaS 제품 개발 리드</li>
                       </ul>
                     </div>
@@ -155,7 +155,7 @@ const App = () => {
                 </div>
 
                 <div className="pt-8 border-t border-white/5 flex justify-center">
-                  <button 
+                  <button
                     onClick={() => setShowPortfolio(false)}
                     className="px-8 py-4 border border-white/10 hover:border-blue-600 text-[10px] font-bold uppercase tracking-widest transition-all"
                   >
@@ -177,21 +177,21 @@ const App = () => {
       {/* Navigation - Glassmorphism 적용 */}
       <nav className={`fixed w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-[#020202]/80 backdrop-blur-xl border-b border-white/5 py-4' : 'bg-transparent py-8'}`}>
         <div className="max-w-7xl mx-auto px-8 flex justify-between items-center">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center space-x-3 cursor-pointer group"
           >
             <div className="w-6 h-6 border-2 border-blue-600 flex items-center justify-center transition-all group-hover:bg-blue-600">
-              <motion.div 
+              <motion.div
                 animate={{ scale: [1, 1.2, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="w-2 h-2 bg-white" 
+                className="w-2 h-2 bg-white"
               />
             </div>
             <span className="text-sm font-black tracking-[0.4em] text-white uppercase">CERT LAB</span>
           </motion.div>
-          
+
           <div className="hidden md:flex items-center space-x-12 text-[10px] font-bold tracking-[0.3em] uppercase">
             {['Expertise', 'Solutions'].map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-blue-500 transition-colors relative group">
@@ -213,7 +213,7 @@ const App = () => {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -233,12 +233,12 @@ const App = () => {
         {/* Animated Background Elements */}
         <div className="absolute top-1/4 -right-20 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] animate-pulse-slow" />
         <div className="absolute bottom-1/4 -left-20 w-96 h-96 bg-blue-900/10 rounded-full blur-[120px] animate-pulse-slow" style={{ animationDelay: '2s' }} />
-        
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-             style={{backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '40px 40px'}} />
-        
+
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+
         <div className="max-w-7xl mx-auto px-8 relative">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -247,8 +247,8 @@ const App = () => {
             <div className="w-12 h-[1px] bg-blue-600" />
             <span className="text-[10px] font-bold tracking-[0.4em] uppercase text-blue-500">Security Architecture & Engineering</span>
           </motion.div>
-          
-          <motion.h1 
+
+          <motion.h1
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
@@ -258,9 +258,9 @@ const App = () => {
             불확실한 보안을<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-blue-600">확신으로 설계하다.</span>
           </motion.h1>
-          
+
           <div className="grid md:grid-cols-2 gap-16 items-end">
-            <motion.p 
+            <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
@@ -271,7 +271,7 @@ const App = () => {
               실전 CERT 노하우와 자동화 기술력이 결합된<br />
               차세대 보안 엔지니어링 파트너, <span className="text-white font-medium">CERT Security Lab</span>입니다.
             </motion.p>
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.6 }}
@@ -297,15 +297,15 @@ const App = () => {
             { label: "Engineering", val: "보안 SaaS 개발" },
             { label: "Strategy", val: "비즈니스 최적화 보안" }
           ].map((item, i) => (
-            <motion.div 
-              key={i} 
+            <motion.div
+              key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
               viewport={{ once: true }}
               className="space-y-4 border-l border-white/5 pl-6"
             >
-              <div className="text-[10px] font-bold tracking-widest text-blue-600 uppercase">0{i+1} — {item.label}</div>
+              <div className="text-[10px] font-bold tracking-widest text-blue-600 uppercase">0{i + 1} — {item.label}</div>
               <div className="text-lg font-bold text-white group-hover:text-blue-500 transition-colors">{item.val}</div>
             </motion.div>
           ))}
@@ -315,7 +315,7 @@ const App = () => {
       {/* Solutions Section */}
       <section id="solutions" className="py-40">
         <div className="max-w-7xl mx-auto px-8">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             className="mb-32"
@@ -326,8 +326,8 @@ const App = () => {
 
           <div className="space-y-px bg-white/5 border border-white/5">
             {solutions.map((sol, idx) => (
-              <motion.div 
-                key={idx} 
+              <motion.div
+                key={idx}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.1 }}
@@ -348,10 +348,10 @@ const App = () => {
                   <div className="flex flex-wrap gap-x-8 gap-y-4">
                     {sol.items.map((item, i) => (
                       <div key={i} className="flex items-center gap-3 text-[11px] font-bold text-slate-500 tracking-wider uppercase">
-                        <motion.div 
+                        <motion.div
                           animate={{ scale: [1, 1.5, 1] }}
                           transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}
-                          className="w-1 h-1 bg-blue-600" 
+                          className="w-1 h-1 bg-blue-600"
                         /> {item}
                       </div>
                     ))}
@@ -368,7 +368,7 @@ const App = () => {
         <div className="max-w-7xl mx-auto px-8 relative z-10">
           <div className="flex flex-col md:flex-row items-start gap-24">
             <div className="w-full md:w-1/2">
-              <motion.h2 
+              <motion.h2
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 className="text-[10px] font-bold tracking-[0.5em] text-blue-500 uppercase mb-12"
@@ -376,7 +376,7 @@ const App = () => {
                 The Architect
               </motion.h2>
               <div className="space-y-12">
-                <motion.h3 
+                <motion.h3
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   className="text-5xl font-black text-white leading-tight tracking-tighter"
@@ -393,19 +393,19 @@ const App = () => {
                   </p>
                 </div>
                 <div className="flex gap-10">
-                  <button 
+                  <button
                     onClick={() => setShowPortfolio(true)}
                     className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase hover:text-blue-500 transition-colors group"
                   >
                     View Portfolio <ExternalLink size={14} className="group-hover:-translate-y-0.5 transition-transform" />
                   </button>
-                  <a href="https://www.youtube.com/@zerotrust-e2h" target="_blank" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase hover:text-red-500 transition-colors group">
+                  <a href="https://www.youtube.com/@zerotrust-AI-Lab" target="_blank" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase hover:text-red-500 transition-colors group">
                     Watch Insights <Youtube size={14} className="group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 </div>
               </div>
             </div>
-            
+
             <div className="w-full md:w-1/2 grid grid-cols-2 gap-4">
               {[
                 { icon: Terminal, label: "Infrastructure" },
@@ -413,7 +413,7 @@ const App = () => {
                 { icon: Cpu, label: "Automation" },
                 { icon: Globe, label: "Compliance" }
               ].map((box, i) => (
-                <motion.div 
+                <motion.div
                   key={i}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
@@ -434,7 +434,7 @@ const App = () => {
       <section id="contact" className="py-40 border-t border-white/5 relative">
         <div className="max-w-7xl mx-auto px-8">
           <div className="grid md:grid-cols-2 gap-24">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -453,7 +453,7 @@ const App = () => {
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -463,52 +463,51 @@ const App = () => {
               <form className="space-y-8 relative z-10" onSubmit={handleSubmit}>
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold tracking-widest uppercase text-slate-500">Name / Organization</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full bg-transparent border-b border-white/10 py-4 focus:border-blue-600 outline-none transition-colors text-white" 
-                    placeholder="성함 또는 기업명을 입력해주세요" 
+                    className="w-full bg-transparent border-b border-white/10 py-4 focus:border-blue-600 outline-none transition-colors text-white"
+                    placeholder="성함 또는 기업명을 입력해주세요"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold tracking-widest uppercase text-slate-500">Email Address</label>
-                  <input 
-                    type="email" 
+                  <input
+                    type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full bg-transparent border-b border-white/10 py-4 focus:border-blue-600 outline-none transition-colors text-white" 
-                    placeholder="회신받으실 이메일을 입력해주세요" 
+                    className="w-full bg-transparent border-b border-white/10 py-4 focus:border-blue-600 outline-none transition-colors text-white"
+                    placeholder="회신받으실 이메일을 입력해주세요"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold tracking-widest uppercase text-slate-500">Message</label>
-                  <textarea 
-                    rows="4" 
+                  <textarea
+                    rows="4"
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
                     required
-                    className="w-full bg-transparent border-b border-white/10 py-4 focus:border-blue-600 outline-none transition-colors text-white resize-none" 
+                    className="w-full bg-transparent border-b border-white/10 py-4 focus:border-blue-600 outline-none transition-colors text-white resize-none"
                     placeholder="문의하실 내용을 상세히 적어주시면 큰 도움이 됩니다."
                   ></textarea>
                 </div>
-                <button 
+                <button
                   disabled={formStatus === 'sending'}
-                  className={`w-full py-5 font-bold tracking-widest uppercase transition-all transform active:scale-[0.98] ${
-                    formStatus === 'success' ? 'bg-green-600 text-white' : 
+                  className={`w-full py-5 font-bold tracking-widest uppercase transition-all transform active:scale-[0.98] ${formStatus === 'success' ? 'bg-green-600 text-white' :
                     formStatus === 'error' ? 'bg-red-600 text-white' :
-                    'bg-white text-black hover:bg-blue-600 hover:text-white'
-                  }`}
+                      'bg-white text-black hover:bg-blue-600 hover:text-white'
+                    }`}
                 >
-                  {formStatus === 'sending' ? 'Sending...' : 
-                   formStatus === 'success' ? 'Inquiry Sent Successfully!' :
-                   formStatus === 'error' ? 'Failed to Send. Try again?' :
-                   'Send Inquiry'}
+                  {formStatus === 'sending' ? 'Sending...' :
+                    formStatus === 'success' ? 'Inquiry Sent Successfully!' :
+                      formStatus === 'error' ? 'Failed to Send. Try again?' :
+                        'Send Inquiry'}
                 </button>
                 {formStatus === 'success' && (
                   <p className="text-[10px] text-green-500 mt-4 text-center font-bold tracking-widest animate-pulse">
@@ -525,12 +524,12 @@ const App = () => {
       <footer className="py-20 border-t border-white/5 bg-[#020202]">
         <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-12">
           <div className="flex items-center space-x-3">
-             <div className="w-5 h-5 border border-blue-600 flex items-center justify-center">
+            <div className="w-5 h-5 border border-blue-600 flex items-center justify-center">
               <div className="w-1.5 h-1.5 bg-blue-600" />
             </div>
             <span className="text-[10px] font-black tracking-[0.5em] text-white uppercase">CERT LAB</span>
           </div>
-          
+
           <div className="flex flex-col items-center md:items-end gap-2 text-center md:text-right">
             <p className="text-[10px] font-bold tracking-widest text-slate-600 uppercase">
               © 2025 CERT Security Lab. All Rights Reserved.
