@@ -30,6 +30,17 @@ const App = () => {
     message: ''
   });
 
+  const staggerContainer = {
+    initial: { opacity: 0 },
+    whileInView: { opacity: 1 },
+    viewport: { once: true, amount: 0.2 }
+  };
+
+  const staggerItem = {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 }
+  };
+
   useEffect(() => {
     // 스크롤 이벤트 감지하여 네비게이션 스타일 변경
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -81,7 +92,31 @@ const App = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#020202] text-[#fafafa] font-sans selection:bg-blue-600/30 overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#020202] text-[#fafafa] font-sans selection:bg-blue-600/30 overflow-x-hidden">
+      {/* Animated Mesh Gradient Background */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div
+          className="absolute top-[-100px] left-[-120px] w-[420px] h-[420px] bg-gradient-to-br from-blue-600/30 via-cyan-500/15 to-purple-600/25 rounded-full animate-float-smooth"
+          style={{ animationDelay: '0s' }}
+        />
+        <div
+          className="absolute bottom-[-100px] right-[-120px] w-[380px] h-[380px] bg-gradient-to-br from-purple-600/30 via-blue-500/15 to-cyan-600/20 rounded-full animate-float-smooth"
+          style={{ animationDelay: '8s' }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] bg-gradient-to-br from-cyan-600/20 via-blue-700/10 to-purple-500/20 rounded-full animate-float-smooth"
+          style={{ animationDelay: '16s' }}
+        />
+        <div
+          className="absolute top-[20%] right-[25%] w-[280px] h-[280px] bg-gradient-to-br from-blue-600/20 via-transparent to-blue-600/10 rounded-full blur-[140px] animate-glow-pulse"
+          style={{ animationDelay: '2s' }}
+        />
+        <div
+          className="absolute bottom-[25%] left-[20%] w-[260px] h-[260px] bg-gradient-to-br from-purple-600/18 via-transparent to-purple-600/10 rounded-full blur-[140px] animate-glow-pulse"
+          style={{ animationDelay: '6s' }}
+        />
+      </div>
+
       {/* Portfolio Modal Overlay */}
       <AnimatePresence>
         {showPortfolio && (
@@ -96,7 +131,7 @@ const App = () => {
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
-              className="relative w-full max-w-4xl bg-[#080808] border border-white/10 p-8 md:p-12 max-h-[90vh] overflow-y-auto custom-scrollbar"
+               className="relative w-full max-w-4xl glass-strong p-8 md:p-12 max-h-[90vh] overflow-y-auto custom-scrollbar"
             >
               <button
                 onClick={() => setShowPortfolio(false)}
@@ -194,14 +229,25 @@ const App = () => {
 
           <div className="hidden md:flex items-center space-x-12 text-[10px] font-bold tracking-[0.3em] uppercase">
             {['Expertise', 'Solutions'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-blue-500 transition-colors relative group">
+              <motion.a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                whileHover={{ y: -3 }}
+                transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                className="hover:text-blue-500 transition-colors relative group"
+              >
                 {item}
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-blue-600 transition-all group-hover:w-full" />
-              </a>
+              </motion.a>
             ))}
-            <a href="#contact" className="px-6 py-2 border border-white/20 hover:border-blue-600 hover:text-blue-500 transition-all bg-white/5 hover:bg-white/10">
+            <motion.a
+              href="#contact"
+              whileHover={{ y: -3 }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              className="px-6 py-2 border border-white/20 hover:border-blue-600 hover:text-blue-500 transition-all bg-white/5 hover:bg-white/10"
+            >
               Contact
-            </a>
+            </motion.a>
           </div>
 
           <button className="md:hidden text-white" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
@@ -228,20 +274,16 @@ const App = () => {
         )}
       </AnimatePresence>
 
-      {/* Hero Section - 메쉬 그라데이션 및 애니메이션 */}
-      <section className="relative pt-64 pb-40 overflow-hidden">
-        {/* Animated Background Elements */}
-        <div className="absolute top-1/4 -right-20 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] animate-pulse-slow" />
-        <div className="absolute bottom-1/4 -left-20 w-96 h-96 bg-blue-900/10 rounded-full blur-[120px] animate-pulse-slow" style={{ animationDelay: '2s' }} />
-
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+      {/* Hero Section */}
+      <section className="relative pt-64 pb-40 overflow-hidden z-10">
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none"
           style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
-        <div className="max-w-7xl mx-auto px-8 relative">
+        <div className="max-w-7xl mx-auto px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.3 }}
             className="flex items-center gap-3 mb-12"
           >
             <div className="w-12 h-[1px] bg-blue-600" />
@@ -252,11 +294,11 @@ const App = () => {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            viewport={{ once: true }}
-            className="text-6xl md:text-8xl font-black text-white mb-12 tracking-tighter leading-[0.95] max-w-5xl"
+            viewport={{ once: true, amount: 0.3 }}
+            className="text-6xl md:text-8xl font-black text-white mb-12 tracking-tight leading-tight max-w-5xl"
           >
             불확실한 보안을<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-blue-600">확신으로 설계하다.</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-400 to-blue-600">확신으로 설계하다.</span>
           </motion.h1>
 
           <div className="grid md:grid-cols-2 gap-16 items-end">
@@ -264,8 +306,8 @@ const App = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              viewport={{ once: true }}
-              className="text-xl text-slate-500 font-light leading-relaxed max-w-xl"
+              viewport={{ once: true, amount: 0.3 }}
+              className="text-xl text-slate-400 font-light tracking-tight leading-relaxed max-w-xl"
             >
               단순한 점검을 넘어 비즈니스의 지속 가능성을 보장합니다.<br />
               실전 CERT 노하우와 자동화 기술력이 결합된<br />
@@ -275,22 +317,34 @@ const App = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.6 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.3 }}
               className="flex flex-wrap gap-4"
             >
-              <a href="#contact" className="group px-10 py-5 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-blue-600 hover:text-white transition-all flex items-center gap-4 relative overflow-hidden">
+              <motion.a
+                href="#contact"
+                whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(37, 99, 235, 0.3)" }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                className="group px-10 py-5 bg-white text-black font-bold text-sm tracking-widest uppercase hover:bg-blue-600 hover:text-white transition-all flex items-center gap-4 relative overflow-hidden"
+              >
                 <span className="relative z-10">Consulting Inquiry</span>
                 <ArrowRight size={18} className="relative z-10 group-hover:translate-x-2 transition-transform" />
                 <div className="absolute inset-0 bg-blue-600 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-              </a>
+              </motion.a>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section id="expertise" className="py-24 border-y border-white/5 bg-[#050505]">
-        <div className="max-w-7xl mx-auto px-8 grid md:grid-cols-4 gap-12">
+      <section id="expertise" className="py-24 border-y border-white/5 bg-[#050505] relative z-10">
+        <motion.div
+          className="max-w-7xl mx-auto px-8 grid md:grid-cols-4 gap-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
+        >
           {[
             { label: "Experience", val: "CERT 실전 사고대응" },
             { label: "Certification", val: "ISMS-P 대응 및 / ISO 27001 심사원" },
@@ -299,47 +353,52 @@ const App = () => {
           ].map((item, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              viewport={{ once: true }}
+              variants={staggerItem}
+              transition={{ delay: i * 0.15 }}
               className="space-y-4 border-l border-white/5 pl-6"
             >
               <div className="text-[10px] font-bold tracking-widest text-blue-600 uppercase">0{i + 1} — {item.label}</div>
-              <div className="text-lg font-bold text-white group-hover:text-blue-500 transition-colors">{item.val}</div>
+              <div className="text-lg font-bold text-white tracking-tight leading-tight group-hover:text-blue-500 transition-colors">{item.val}</div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* Solutions Section */}
-      <section id="solutions" className="py-40">
+      <section id="solutions" className="py-40 relative z-10">
         <div className="max-w-7xl mx-auto px-8">
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
             className="mb-32"
           >
             <h2 className="text-[10px] font-bold tracking-[0.5em] text-blue-500 uppercase mb-6">Core Methodology</h2>
-            <h3 className="text-5xl font-black text-white tracking-tighter">통합 보안 딜리버리.</h3>
+            <h3 className="text-5xl font-black text-white tracking-tight leading-tight">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-400 to-blue-600">통합 보안 딜리버리</span>.
+            </h3>
           </motion.div>
 
-          <div className="space-y-px bg-white/5 border border-white/5">
+          <div className="space-y-px bg-white/[0.04] border border-white/5">
             {solutions.map((sol, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-[#020202] p-12 md:p-20 grid md:grid-cols-12 gap-12 hover:bg-[#080808] transition-all group border-b border-white/5 last:border-0"
+                viewport={{ once: true, amount: 0.3 }}
+                whileHover={{ y: -8 }}
+                transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                className="bg-[#050505]/70 backdrop-blur-xl p-12 md:p-20 grid md:grid-cols-12 gap-12 hover:bg-[#080808]/80 transition-all group border-b border-white/5 last:border-0"
               >
                 <div className="md:col-span-1">
                   <span className="text-2xl font-black text-slate-800 group-hover:text-blue-600 transition-colors">{sol.id}</span>
                 </div>
                 <div className="md:col-span-5 space-y-6">
                   <span className="text-[10px] font-bold tracking-widest text-blue-500 uppercase italic">{sol.tag}</span>
-                  <h4 className="text-3xl font-bold text-white tracking-tight group-hover:translate-x-2 transition-transform">{sol.title}</h4>
+                  <h4 className="text-3xl font-bold text-white tracking-tight leading-tight group-hover:translate-x-2 transition-transform">
+                    <span className="group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-blue-500">{sol.title}</span>
+                  </h4>
                 </div>
                 <div className="md:col-span-6 space-y-10">
                   <p className="text-slate-400 text-lg leading-relaxed font-light">
@@ -364,13 +423,14 @@ const App = () => {
       </section>
 
       {/* Architect Section */}
-      <section className="py-40 bg-[#050505] relative overflow-hidden">
+      <section className="py-40 bg-[#050505] relative overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-8 relative z-10">
           <div className="flex flex-col md:flex-row items-start gap-24">
             <div className="w-full md:w-1/2">
               <motion.h2
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
                 className="text-[10px] font-bold tracking-[0.5em] text-blue-500 uppercase mb-12"
               >
                 The Architect
@@ -379,34 +439,63 @@ const App = () => {
                 <motion.h3
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  className="text-5xl font-black text-white leading-tight tracking-tighter"
+                  viewport={{ once: true, amount: 0.3 }}
+                  className="text-5xl font-black text-white leading-tight tracking-tight"
                 >
                   컨설팅과 제품,<br />
-                  그 사이의 간극을 메웁니다.
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-400 to-blue-600">그 사이의 간극을 메웁니다.</span>
                 </motion.h3>
-                <div className="space-y-6 text-lg text-slate-500 font-light leading-relaxed">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: 0.2 }}
+                  className="space-y-6 text-lg text-slate-400 font-light leading-relaxed tracking-tight"
+                >
                   <p>
                     많은 기업들이 보안 인증을 받았음에도 불구하고 실제 사고가 발생했을 때 대응하지 못하는 현실을 목격했습니다. 저는 정부 기관 CERT 팀에서의 <span className="text-white">실전 침해 사고 대응 경험</span>을 바탕으로, 서류상의 보안이 아닌 실제 공격을 막아낼 수 있는 아키텍처를 구축합니다.
                   </p>
                   <p>
                     또한, 엔지니어링 역량을 통해 보안 프로세스를 자동화함으로써 <span className="text-white underline underline-offset-8 decoration-blue-600/50">비즈니스 리소스를 효율적으로 보호</span>합니다.
                   </p>
-                </div>
-                <div className="flex gap-10">
-                  <button
+                  </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: 0.3 }}
+                  className="flex gap-10"
+                >
+                  <motion.button
                     onClick={() => setShowPortfolio(true)}
+                    whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(37, 99, 235, 0.3)" }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 25 }}
                     className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase hover:text-blue-500 transition-colors group"
                   >
-                    View Portfolio <ExternalLink size={14} className="group-hover:-translate-y-0.5 transition-transform" />
-                  </button>
-                  <a href="https://www.youtube.com/@zerotrust-AI-Lab" target="_blank" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase hover:text-red-500 transition-colors group">
-                    Watch Insights <Youtube size={14} className="group-hover:-translate-y-0.5 transition-transform" />
-                  </a>
-                </div>
+                    View Portfolio <ExternalLink size={14} className="group-hover:text-blue-500 transition-transform" />
+                  </motion.button>
+                  <motion.a
+                    href="https://www.youtube.com/@zerotrust-AI-Lab"
+                    target="_blank"
+                    whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(239, 68, 68, 0.3)" }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                    className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase hover:text-red-500 transition-colors group"
+                  >
+                    Watch Insights <Youtube size={14} className="group-hover:text-red-500 transition-transform" />
+                  </motion.a>
+                </motion.div>
               </div>
             </div>
 
-            <div className="w-full md:w-1/2 grid grid-cols-2 gap-4">
+            <motion.div
+              className="w-full md:w-1/2 grid grid-cols-2 gap-4"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={staggerContainer}
+            >
               {[
                 { icon: Terminal, label: "Infrastructure" },
                 { icon: Lock, label: "Governance" },
@@ -415,49 +504,60 @@ const App = () => {
               ].map((box, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.1 }}
-                  whileHover={{ y: -5, borderColor: 'rgba(37, 99, 235, 0.5)' }}
-                  className="aspect-square bg-white/5 flex flex-col items-center justify-center p-8 border border-white/5 group transition-all cursor-default"
+                  variants={staggerItem}
+                  transition={{ delay: i * 0.1, type: "spring", stiffness: 300, damping: 25 }}
+                  whileHover={{ y: -8 }}
+                  className="aspect-square glass-card flex flex-col items-center justify-center p-8 border border-white/5 group cursor-default"
                 >
-                  <box.icon className="w-8 h-8 text-blue-600 mb-4 group-hover:scale-110 transition-transform" />
-                  <span className="text-[10px] font-bold tracking-widest uppercase text-slate-500">{box.label}</span>
+                  <motion.div
+                    whileHover={{ scale: 1.15 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                    className="flex items-center justify-center w-12 h-12 mb-4 rounded-xl bg-blue-600/10"
+                  >
+                    <box.icon className="w-8 h-8 text-blue-600" />
+                  </motion.div>
+                  <span className="text-[10px] font-bold tracking-wider uppercase text-slate-400 group-hover:text-blue-400 transition-colors">{box.label}</span>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-40 border-t border-white/5 relative">
+      <section id="contact" className="py-40 border-t border-white/5 relative z-10">
         <div className="max-w-7xl mx-auto px-8">
           <div className="grid md:grid-cols-2 gap-24">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.3 }}
             >
-              <h2 className="text-6xl md:text-8xl font-black text-white tracking-tighter mb-12">Let's Secure<br />Future.</h2>
-              <p className="text-xl text-slate-500 font-light mb-16 leading-relaxed">
+              <h2 className="text-6xl md:text-8xl font-black text-white tracking-tight leading-tight mb-12">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-400 to-blue-600">Let's Secure<br />Future.</span>
+              </h2>
+              <p className="text-xl text-slate-400 font-light tracking-tight leading-relaxed mb-16">
                 비즈니스 규모에 맞는 최적화된 보안 설계가 필요하신가요?<br />
                 지금 바로 전문가와 대화를 시작하세요.
               </p>
               <div className="space-y-4">
                 <span className="text-[10px] font-bold tracking-[0.5em] text-blue-500 uppercase block mb-2">Direct Contact</span>
-                <a href="mailto:gimjonghwan319@gmail.com" className="group flex items-center gap-4 text-2xl md:text-4xl font-bold text-white hover:text-blue-500 transition-colors inline-block border-b border-white/10 pb-2">
+                <motion.a
+                  href="mailto:gimjonghwan319@gmail.com"
+                  whileHover={{ y: -3, x: 3 }}
+                  className="group flex items-center gap-4 text-2xl md:text-4xl font-bold text-white hover:text-blue-500 transition-colors inline-block border-b border-white/10 pb-2"
+                >
                   gimjonghwan319@gmail.com
-                  <Mail className="group-hover:translate-x-2 transition-transform" />
-                </a>
+                  <Mail className="group-hover:text-blue-500 transition-transform group-hover:translate-x-2" />
+                </motion.a>
               </div>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-[#080808] p-10 border border-white/5 relative group"
+              viewport={{ once: true, amount: 0.3 }}
+              className="glass-strong p-10 border border-white/5 relative group"
             >
               <div className="absolute inset-0 bg-blue-600/5 opacity-0 group-hover:opacity-100 transition-opacity" />
               <form className="space-y-8 relative z-10" onSubmit={handleSubmit}>
@@ -497,8 +597,11 @@ const App = () => {
                     placeholder="문의하실 내용을 상세히 적어주시면 큰 도움이 됩니다."
                   ></textarea>
                 </div>
-                <button
+                <motion.button
                   disabled={formStatus === 'sending'}
+                  whileHover={{ y: -3, boxShadow: "0 20px 40px rgba(37, 99, 235, 0.3)" }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
                   className={`w-full py-5 font-bold tracking-widest uppercase transition-all transform active:scale-[0.98] ${formStatus === 'success' ? 'bg-green-600 text-white' :
                     formStatus === 'error' ? 'bg-red-600 text-white' :
                       'bg-white text-black hover:bg-blue-600 hover:text-white'
@@ -508,7 +611,7 @@ const App = () => {
                     formStatus === 'success' ? 'Inquiry Sent Successfully!' :
                       formStatus === 'error' ? 'Failed to Send. Try again?' :
                         'Send Inquiry'}
-                </button>
+                </motion.button>
                 {formStatus === 'success' && (
                   <p className="text-[10px] text-green-500 mt-4 text-center font-bold tracking-widest animate-pulse">
                     대표님, 메일이 성공적으로 발송되었습니다! 곧 연락드리겠습니다!
@@ -521,24 +624,35 @@ const App = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-20 border-t border-white/5 bg-[#020202]">
-        <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-12">
-          <div className="flex items-center space-x-3">
+      <footer className="py-20 border-t border-white/5 bg-[#020202] relative z-10">
+        <motion.div
+          className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <motion.div
+            className="flex items-center space-x-3"
+            whileHover={{ x: 3 }}
+          >
             <div className="w-5 h-5 border border-blue-600 flex items-center justify-center">
               <div className="w-1.5 h-1.5 bg-blue-600" />
             </div>
             <span className="text-[10px] font-black tracking-[0.5em] text-white uppercase">CERT LAB</span>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-col items-center md:items-end gap-2 text-center md:text-right">
+          <motion.div
+            className="flex flex-col items-center md:items-end gap-2 text-center md:text-right"
+            whileHover={{ x: -3 }}
+          >
             <p className="text-[10px] font-bold tracking-widest text-slate-600 uppercase">
               © 2025 CERT Security Lab. All Rights Reserved.
             </p>
-            <p className="text-[9px] font-medium tracking-[0.2em] text-slate-800 uppercase">
+            <p className="text-[9px] font-medium tracking-[0.2em] text-slate-700 uppercase">
               Practical Security Architecture & Engineering Based in Seoul
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </footer>
     </div>
   );

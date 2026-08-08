@@ -4,27 +4,107 @@
   --color-blue-500: #3b82f6;
   --color-blue-600: #2563eb;
   --color-blue-900: #1e3a8a;
-  
+
   --font-sans: "Inter", "system-ui", "sans-serif";
+
+  /* Typography variables for consistent premium feel */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.01em;
+  --tracking-wider: 0.03em;
+  --tracking-widest: 0.08em;
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
 }
 
 @layer base {
   body {
     @apply bg-[#020202] text-[#fafafa] selection:bg-blue-600/30;
   }
+
+  /* Smooth text rendering for premium typography */
+  * {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
 @layer utilities {
+  /* Glassmorphism presets */
   .glass-effect {
     @apply backdrop-blur-xl bg-white/5 border border-white/10;
   }
-  
+
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-white/[0.08] border border-white/[0.12];
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/[0.06] border border-white/[0.1];
+  }
+
   .text-gradient {
     @apply text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-blue-500;
   }
+
+  .text-gradient-premium {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-400 to-blue-600;
+  }
+
+  .text-gradient-subtle {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-blue-400;
+  }
 }
 
-/* Custom scrollbar */
+/* ===== Mesh Gradient & Glow Background ===== */
+@keyframes float-smooth {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(12px, -20px) scale(1.05);
+  }
+  50% {
+    transform: translate(-8px, 15px) scale(1);
+  }
+  75% {
+    transform: translate(15px, 10px) scale(1.03);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.25;
+    filter: blur(140px) brightness(1);
+  }
+  50% {
+    opacity: 0.45;
+    filter: blur(140px) brightness(1.25);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-float-smooth {
+  animation: float-smooth 25s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+
+/* ===== Custom Scrollbar ===== */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -42,16 +122,7 @@
   background: #2563eb;
 }
 
-/* Smooth scrolling */
+/* ===== Smooth Scrolling ===== */
 html {
   scroll-behavior: smooth;
-}
-
-@keyframes pulse-slow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
