@@ -1,0 +1,123 @@
+const MAX_NAME = 120;
+const MAX_EMAIL = 254;
+const MAX_MESSAGE = 4000;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX = 3;
+
+const attempts = new Map();
+
+function tooManyRequests(retryAfterSeconds) {
+  return new Response(
+    JSON.stringify({ error: 'rate_limited' }),
+    {
+      status: 429,
+      headers: {
+        'Content-Type': 'application/json',
+        'Retry-After': String(retryAfterSeconds),
+      },
+    }
+  );
+}
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const recent = (attempts.get(ip) ?? []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+
+  if (recent.length >= RATE_LIMIT_MAX) {
+    attempts.set(ip, recent);
+    return Math.ceil((RATE_LIMIT_WINDOW_MS - (now - recent[0])) / 1000);
+  }
+
+  recent.push(now);
+  attempts.set(ip, recent);
+  return 0;
+}
+
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+function clean(value, max) {
+  return typeof value === 'string' ? value.trim().slice(0, max) : '';
+}
+
+export async function onRequestPost({ request, env }) {
+  const token = env?.TELEGRAM_TOKEN;
+  const chatId = env?.TELEGRAM_CHAT_ID;
+
+  if (!token || !chatId) {
+    console.error('Missing TELEGRAM_TOKEN / TELEGRAM_CHAT_ID environment variable.');
+    return json({ error: 'not_configured' }, 500);
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+
+  const retryAfter = isRateLimited(ip);
+  if (retryAfter > 0) {
+    return tooManyRequests(retryAfter);
+  }
+
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ error: 'invalid_json' }, 400);
+  }
+
+  const name = clean(payload?.name, MAX_NAME);
+  const email = clean(payload?.email, MAX_EMAIL);
+  const message = clean(payload?.message, MAX_MESSAGE);
+
+  if (!name || !email || !message) {
+    return json({ error: 'missing_fields' }, 400);
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return json({ error: 'invalid_email' }, 400);
+  }
+
+  const text = [
+    '<b>📩 새로운 문의</b>',
+    '',
+    `<b>성함 / 기업명</b>: ${escapeHtml(name)}`,
+    `<b>이메일</b>: ${escapeHtml(email)}`,
+    '',
+    '<b>문의 내용</b>',
+    escapeHtml(message),
+  ].join('\n');
+
+  const response = await fetch(
+    `https://api.telegram.org/bot${token}/sendMessage`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      }),
+    }
+  );
+
+  if (!response.ok) {
+    return json({ error: 'telegram_failed' }, 502);
+  }
+
+  return json({ ok: true });
+}
+
+export function onRequest() {
+  return json({ error: 'method_not_allowed' }, 405);
+}

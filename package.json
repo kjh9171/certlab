@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "dev:functions": "npm run build && wrangler pages dev dist",
     "preview": "vite preview"
   },
   "dependencies": {

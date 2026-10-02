@@ -22,3 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# wrangler
+.wrangler
+
+# secrets — never commit these
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+# local agent session state
+.omo/

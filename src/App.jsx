@@ -16,8 +16,6 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
 
-import emailjs from '@emailjs/browser';
-
 // Kocert: 대표님, 이 코서트가 최첨단 애니메이션을 듬뿍 넣었습니다! 😎
 const App = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -57,14 +55,24 @@ const App = () => {
     e.preventDefault();
     setFormStatus('sending');
 
-    // Kocert: 대표님의 데모를 위해 실전처럼 동작하도록 시뮬레이션합니다! 🫡
-    // 실제 발송을 원하시면 EmailJS 키를 넣으시면 됩니다.
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Inquiry failed: ${response.status}`);
+      }
+
       setFormStatus('success');
       setFormData({ name: '', email: '', message: '' });
-      console.log('Form Submitted (Simulated):', formData);
       setTimeout(() => setFormStatus('idle'), 5000);
-    }, 1500);
+    } catch (error) {
+      console.error(error);
+      setFormStatus('error');
+    }
   };
 
   const solutions = [
@@ -476,7 +484,7 @@ const App = () => {
                     View Portfolio <ExternalLink size={14} className="group-hover:text-blue-500 transition-transform" />
                   </motion.button>
                   <motion.a
-                    href="https://www.youtube.com/@zerotrust-AI-Lab"
+                    href="https://www.youtube.com/@KimJongHwan_SecuAI"
                     target="_blank"
                     whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(239, 68, 68, 0.3)" }}
                     whileTap={{ scale: 0.97 }}
@@ -614,7 +622,7 @@ const App = () => {
                 </motion.button>
                 {formStatus === 'success' && (
                   <p className="text-[10px] text-green-500 mt-4 text-center font-bold tracking-widest animate-pulse">
-                    대표님, 메일이 성공적으로 발송되었습니다! 곧 연락드리겠습니다!
+                    문의가 정상적으로 접수되었습니다! 곧 연락드리겠습니다!
                   </p>
                 )}
               </form>
