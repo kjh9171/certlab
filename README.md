@@ -23,15 +23,15 @@ CERT Security Lab은 단순한 보안 점검을 넘어, 비즈니스의 지속 �
 토큰을 JS 번들에 문자열로 인라인**합니다. 이후 사이트 방문자는 모두 DevTools에서
 토큰을 읽어 Bot을 탈취할 수 있으므로 절대 그렇게 하면 안 됩니다.
 `functions/` 디렉터리는 Cloudflare 에지에서만 실행되는 서버 코드이므로 토큰이
-브라우저에 노출되지 않습니다.
+브라우저에 노출되지 않습니다. 저장소가 private이므로 코드에 넣어도 웹 방문자에게는
+노출되지 않지만, 저장소 접근 권한이 있는 사람은 토큰을 볼 수 있습니다.
 
 ### 토큰 설정
 
-봇 토큰과 채팅 ID는 **Cloudflare Pages 환경 변수로만** 주입합니다.
-코드(`functions/api/inquiry.js`)에는 토큰이 없으며, 설정이 되어 있지 않으면
-`500 not_configured` 를 반환합니다.
+봇 토큰과 채팅 ID는 `functions/api/inquiry.js` 상단에 기본값으로 들어 있으며,
+코드가 그대로 동작합니다. Cloudflare 환경 변수를 설정하면 **해당 값이 우선**합니다.
 
-**Cloudflare 대시보드에서:**
+**Cloudflare 대시보드에서 (권장):**
 Settings → Environment variables → Add
 
 | Key | 값 |

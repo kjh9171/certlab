@@ -1,3 +1,14 @@
+// Telegram bot credentials.
+//
+// NOTE: these are committed to the repository. That is intentional for this
+// project (private repo) so the inquiry form works without extra dashboard
+// setup, but it does mean anyone with repo access can control this bot.
+// To remove the credentials from source, delete the two constants below and
+// set TELEGRAM_TOKEN / TELEGRAM_CHAT_ID as Cloudflare Pages environment
+// variables instead — those env values take precedence when present.
+const TELEGRAM_TOKEN = '8588182918:AAEol3-7WCPU22020bhwsdgFMjUSTNGTqCo';
+const TELEGRAM_CHAT_ID = '7220628007';
+
 const MAX_NAME = 120;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 4000;
@@ -53,13 +64,8 @@ function clean(value, max) {
 }
 
 export async function onRequestPost({ request, env }) {
-  const token = env?.TELEGRAM_TOKEN;
-  const chatId = env?.TELEGRAM_CHAT_ID;
-
-  if (!token || !chatId) {
-    console.error('Missing TELEGRAM_TOKEN / TELEGRAM_CHAT_ID environment variable.');
-    return json({ error: 'not_configured' }, 500);
-  }
+  const token = env?.TELEGRAM_TOKEN || TELEGRAM_TOKEN;
+  const chatId = env?.TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID;
 
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
 
