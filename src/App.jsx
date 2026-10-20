@@ -22,11 +22,23 @@ const App = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showPortfolio, setShowPortfolio] = useState(false);
   const [formStatus, setFormStatus] = useState('idle'); // idle, sending, success, error
+  const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
+
+  // /api/inquiry 가 돌려주는 오류 코드를 사용자에게 보여줄 문구로 변환
+  const ERROR_MESSAGES = {
+    rate_limited: '요청이 너무 많습니다. 1분 뒤 다시 시도해주세요.',
+    invalid_json: '요청 형식이 올바르지 않습니다. 다시 시도해주세요.',
+    missing_fields: '모든 항목을 입력해주세요.',
+    invalid_email: '이메일 형식이 올바르지 않습니다.',
+    telegram_failed: '텔레그램 전송에 실패했습니다. 잠시 후 다시 시도해주세요.',
+    telegram_unreachable: '텔레그램 서버에 연결하지 못했습니다. 잠시 후 다시 시도해주세요.',
+    not_configured: '서버 설정이 완료되지 않았습니다. 관리자에게 문의해주세요.'
+  };
 
   const staggerContainer = {
     initial: { opacity: 0 },
@@ -54,6 +66,7 @@ const App = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('sending');
+    setFormError('');
 
     try {
       const response = await fetch('/api/inquiry', {
@@ -62,8 +75,17 @@ const App = () => {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
-        throw new Error(`Inquiry failed: ${response.status}`);
+      // 워커 라우팅이 없으면 SPA 폴백(index.html)이 돌아옵니다.
+      // 그 경우 200이어도 실제로는 전송이 된 것이 아니므로 JSON 여부를 확인합니다.
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('서버 응답 형식이 올바르지 않습니다. (/api/inquiry 라우트 확인 필요)');
+      }
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || !data.ok) {
+        throw new Error(ERROR_MESSAGES[data.error] || `Inquiry failed: ${response.status}`);
       }
 
       setFormStatus('success');
@@ -72,6 +94,7 @@ const App = () => {
     } catch (error) {
       console.error(error);
       setFormStatus('error');
+      setFormError(error.message || '문의 전송에 실패했습니다.');
     }
   };
 
@@ -484,7 +507,7 @@ const App = () => {
                     View Portfolio <ExternalLink size={14} className="group-hover:text-blue-700 transition-transform" />
                   </motion.button>
                   <motion.a
-                    href="https://www.youtube.com/@KimJongHwan_SecuAI"
+                    href="https://www.youtube.com/@certlab_SecuAI"
                     target="_blank"
                     whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(239, 68, 68, 0.15)" }}
                     whileTap={{ scale: 0.97 }}
@@ -623,6 +646,11 @@ const App = () => {
                 {formStatus === 'success' && (
                   <p className="text-[10px] text-green-600 mt-4 text-center font-bold tracking-widest animate-pulse">
                     문의가 정상적으로 접수되었습니다! 곧 연락드리겠습니다!
+                  </p>
+                )}
+                {formStatus === 'error' && formError && (
+                  <p className="text-[10px] text-red-600 mt-4 text-center font-bold tracking-widest">
+                    {formError}
                   </p>
                 )}
               </form>

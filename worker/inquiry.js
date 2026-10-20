@@ -1,11 +1,11 @@
-// Telegram bot credentials.
+// Telegram inquiry relay.
 //
 // NOTE: these are committed to the repository. That is intentional for this
 // project (private repo) so the inquiry form works without extra dashboard
 // setup, but it does mean anyone with repo access can control this bot.
 // To remove the credentials from source, delete the two constants below and
-// set TELEGRAM_TOKEN / TELEGRAM_CHAT_ID as Cloudflare Pages environment
-// variables instead — those env values take precedence when present.
+// set TELEGRAM_TOKEN / TELEGRAM_CHAT_ID as Worker environment variables
+// instead — those env values take precedence when present.
 const TELEGRAM_TOKEN = '8588182918:AAEol3-7WCPU22020bhwsdgFMjUSTNGTqCo';
 const TELEGRAM_CHAT_ID = '7220628007';
 
@@ -18,16 +18,13 @@ const RATE_LIMIT_MAX = 3;
 const attempts = new Map();
 
 function tooManyRequests(retryAfterSeconds) {
-  return new Response(
-    JSON.stringify({ error: 'rate_limited' }),
-    {
-      status: 429,
-      headers: {
-        'Content-Type': 'application/json',
-        'Retry-After': String(retryAfterSeconds),
-      },
-    }
-  );
+  return new Response(JSON.stringify({ error: 'rate_limited' }), {
+    status: 429,
+    headers: {
+      'Content-Type': 'application/json',
+      'Retry-After': String(retryAfterSeconds),
+    },
+  });
 }
 
 function isRateLimited(ip) {
@@ -63,9 +60,16 @@ function clean(value, max) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
 }
 
-export async function onRequestPost({ request, env }) {
+/**
+ * POST /api/inquiry -> forwards the inquiry to the owner's Telegram chat.
+ */
+export async function handleInquiry(request, env) {
   const token = env?.TELEGRAM_TOKEN || TELEGRAM_TOKEN;
   const chatId = env?.TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID;
+
+  if (!token || !chatId) {
+    return json({ error: 'not_configured' }, 500);
+  }
 
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
 
@@ -103,9 +107,9 @@ export async function onRequestPost({ request, env }) {
     escapeHtml(message),
   ].join('\n');
 
-  const response = await fetch(
-    `https://api.telegram.org/bot${token}/sendMessage`,
-    {
+  let response;
+  try {
+    response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -114,16 +118,16 @@ export async function onRequestPost({ request, env }) {
         parse_mode: 'HTML',
         disable_web_page_preview: true,
       }),
-    }
-  );
+    });
+  } catch {
+    return json({ error: 'telegram_unreachable' }, 502);
+  }
 
   if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    console.error('telegram send failed:', response.status, detail);
     return json({ error: 'telegram_failed' }, 502);
   }
 
   return json({ ok: true });
-}
-
-export function onRequest() {
-  return json({ error: 'method_not_allowed' }, 405);
 }

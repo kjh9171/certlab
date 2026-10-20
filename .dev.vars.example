@@ -1,12 +1,13 @@
-# 로컬에서 Cloudflare Pages Functions를 테스트할 때 사용합니다.
+# 로컬에서 Cloudflare Worker를 테스트할 때 사용합니다.
 # 이 파일은 절대 커밋하지 마세요 (.gitignore 처리됨).
 #
 # 사용법:
 #   cp .dev.vars.example .dev.vars
-#   npx wrangler pages dev dist
+#   npm run dev:worker
 #
 # 프로덕션에서는 이 값을 Cloudflare 대시보드 또는
-# `npx wrangler pages secret put <KEY> --project-name <프로젝트명>` 으로 주입합니다.
+# `npx wrangler secret put <KEY> --name certlab` 으로 주입합니다.
+# (설정하지 않으면 worker/inquiry.js 에 있는 기본값이 사용됩니다.)
 
 TELEGRAM_TOKEN=여기에_봇father에게_발급받은_토큰
 TELEGRAM_CHAT_ID=여기에_메시지를_받을_채팅_ID
