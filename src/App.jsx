@@ -105,17 +105,8 @@ const App = () => {
   };
 
   // ──────────────────────────────────────────────
-  // REDESIGNED CONTENT DATA
+  // REDESIGNED CONTENT DATA (실제 수행 역량 기반, 수치 배제)
   // ──────────────────────────────────────────────
-
-  const trustMetrics = [
-    { label: "누적 진단 자산", value: "500+", suffix: "시스템" },
-    { label: "연간 프로젝트", value: "50+", suffix: "건" },
-    { label: "컴플라이언스 통과율", value: "100%", suffix: "" },
-    { label: "긴급 이슈 대응", value: "2시간", suffix: "이내" },
-    { label: "고객 재계약률", value: "92%", suffix: "최근 3년" },
-    { label: "자동화 공수 절감", value: "70%↓", suffix: "운영 리소스" },
-  ];
 
   const serviceLines = [
     {
@@ -123,12 +114,12 @@ const App = () => {
       icon: Target,
       tag: "SECURITY ARCHITECTURE ADVISORY",
       title: "보안 전략 파트너십",
-      desc: "단발성 자문을 넘어, 비즈니스 목표와 연계된 보안 아키텍처를 설계합니다. Big 4·전문펌 방법론을 1인 기업의 실행력으로 전달합니다.",
+      desc: "단발성 자문을 넘어, 비즈니스 목표와 연계된 보안 아키텍처를 설계합니다. 대형 펌 방법론을 1인 기업의 실행력으로 전달합니다.",
       outcomes: [
-        "전사 보안 로드맵 (3~5개년)",
+        "전사 보안 로드맵 (3~5개년) 수립",
         "리스크 기반 투자 우선순위화",
-        "CISO 대행 / 자문위원 역량",
-        "이사회 보고용 보안 거버넌스 체계"
+        "CISO 대행 / 자문위원 역량 제공",
+        "이사회 보고용 보안 거버넌스 체계 구축"
       ],
       cta: "전략 자문 신청하기"
     },
@@ -140,8 +131,8 @@ const App = () => {
       desc: "컴플라이언스 체크리스트가 아닌, 공격자 관점의 실질적 취약점을 찾습니다. CERT 사고대응 노하우가 녹아 있는 검증 방법론을 적용합니다.",
       outcomes: [
         "인프라·애플리케이션·클라우드 전계층 진단",
-        "레드팀/퍼플팀 연계 실전 시나리오",
-        "심사관 관점의 사전 대응 리포트",
+        "레드팀/퍼플팀 연계 실전 시나리오 수행",
+        "심사관 관점의 사전 대응 리포트 제공",
         "재진단 포함 패키지 (Fix 검증)"
       ],
       cta: "진단 범위 상담받기"
@@ -151,12 +142,12 @@ const App = () => {
       icon: Award,
       tag: "COMPLIANCE AS A SERVICE (CaaS)",
       title: "인증·컴플라이언스 내재화",
-      desc: "인증 획득을 넘어, 조직이 스스로 유지·운영할 수 있는 체계를 만듭니다. 자동화 도구로 연간 운영 공수를 70% 절감합니다.",
+      desc: "인증 획득을 넘어, 조직이 스스로 유지·운영할 수 있는 체계를 만듭니다. 자동화 도구로 운영 공수를 실질적으로 절감합니다.",
       outcomes: [
-        "ISMS-P / ISO 27001 / PIMS / CSAP 전주기",
-        "증적 자동 수집·관리 플랫폼 (SyncCert)",
-        "내부 심사원 양성 및 운영 가이드",
-        "사후 관리 3년 포함 패키지"
+        "ISMS-P / ISO 27001 / PIMS / CSAP 전주기 지원",
+        "증적 자동 수집·관리 플랫폼 (SyncCert) 제공",
+        "내부 심사원 양성 및 운영 가이드 전수",
+        "사후 관리 포함 패키지 운영"
       ],
       cta: "인증 로드맵 받아보기"
     },
@@ -170,7 +161,7 @@ const App = () => {
         "Audit PMS: 전사 점검 프로세스 자동화",
         "Intellex Black: 위협 인텔리전스 엔진",
         "실시간 관제 대시보드 / SOAR 연계",
-        "DevSecOps 파이프라인 내재화"
+        "DevSecOps 파이프라인 내재화 지원"
       ],
       cta: "PoC 데모 신청하기"
     },
@@ -182,8 +173,8 @@ const App = () => {
       desc: "일회성 교육이 아닌, 조직 내 '보안 챔피언'을 양성해 문화를 바꿉니다. 실무 중심 워크숍과 지속적 코칭으로 행동 변화를 만듭니다.",
       outcomes: [
         "역할별 맞춤 커리큘럼 (개발/운영/관리)",
-        "시큐어 코딩·위협모델링 실습",
-        "분기별 테이블톱 엑서사이즈",
+        "시큐어 코딩·위협모델링 실습 중심 교육",
+        "분기별 테이블톱 엑서사이즈 진행",
         "내부 강사 양성 (Train the Trainer)"
       ],
       cta: "교육 프로그램 소개서"
@@ -195,7 +186,7 @@ const App = () => {
       title: "개발사·SaaS 전용 임베디드 보안",
       desc: "제품 출시 속도를 늦추지 않으면서, 설계 단계부터 보안을 심는 '시큐어 바이 디자인'을 구현합니다. 투자 유치·엔터프라이즈 세일즈를 위한 보안 준비도 확보.",
       outcomes: [
-        "SOC 2 / ISO 27001 사전 준비",
+        "SOC 2 / ISO 27001 사전 준비 지원",
         "SBOM·공급망 보안 체계 구축",
         "보안 백서·펜테스트 리포트 대행",
         "고객사 보안 설문지(SAQ) 대응 자동화"
@@ -209,25 +200,25 @@ const App = () => {
       icon: Zap,
       title: "Methodology",
       desc: "대형 펌 수준의 방법론·템플릿·체크리스트를 그대로 적용합니다. 품질의 기준을 낮추지 않습니다.",
-      metric: "Big 4 출신 방법론 100% 적용"
+      note: "Big 4 출신 방법론 적용"
     },
     {
       icon: Target,
       title: "Agility",
       desc: "의사결정 1일, 착수 3일, 중간보고 주 1회. 복잡한 의사결정 라인 없이 단일 책임자가 전담합니다.",
-      metric: "평균 착수 리드타임 3일"
+      note: "빠른 착수·짧은 피드백 루프"
     },
     {
       icon: CheckCircle2,
       title: "Ownership",
       desc: "제안부터 납품, 사후관리까지 대표가 직접 책임집니다. 하도급·주니어 위임 없는 시니어 전담 구조입니다.",
-      metric: "대표 100% 직접 수행"
+      note: "대표 100% 직접 수행"
     },
     {
       icon: RefreshCw,
       title: "Knowledge Transfer",
       desc: "프로젝트 종료 = 고객 조직의 자산화. 산출물·노하우·자동화 스크립트까지 완전 이관합니다.",
-      metric: "자산화 완료율 100%"
+      note: "완전한 자산화 이관"
     }
   ];
 
@@ -235,57 +226,30 @@ const App = () => {
     {
       segment: "스타트업·중소기업",
       pain: "전담 보안 인력 없음 / 예산 제약 / 인증 압박",
-      solution: "CISO 없이도 CISO급 보안 체계 구축",
+      solution: "CISO 없이도 CISO급 보안 체계 구축 지원",
       keyword: "가성비·속도·내재화",
       package: "스타트업 보안 스타터 팩"
     },
     {
       segment: "중견기업·엔터프라이즈",
       pain: "컴플라이언스 운영 부담 / 레거시 보안 / 조직 사일로",
-      solution: "자동화로 70% 공수 절감, 본업 집중 환경 제공",
+      solution: "자동화로 운영 공수 절감, 본업 집중 환경 제공",
       keyword: "자동화·거버넌스·효율화",
       package: "엔터프라이즈 CaaS 패키지"
     },
     {
       segment: "공공·금융·규제 산업",
       pain: "엄격한 심사 기준 / 문서화 부담 / 검증된 실적 요구",
-      solution: "심사관 관점의 선제적 대응 체계로 통과 보장",
+      solution: "심사관 관점의 선제적 대응 체계로 인증 통과 지원",
       keyword: "컴플라이언스·검증·신뢰도",
       package: "공공·금융 전담 트랙"
     },
     {
       segment: "개발사·SaaS·핀테크",
       pain: "DevSecOps 도입 난항 / 고객사 보안 요구 증가 / 투자 유치 필요",
-      solution: "코드 레벨부터 시큐어 바이 디자인, 세일즈 가속화",
+      solution: "코드 레벨부터 시큐어 바이 디자인, 세일즈 가속화 지원",
       keyword: "제품보안·세일즈지원·투자대비",
       package: "프로덕트 시큐리티 패키지"
-    }
-  ];
-
-  const testimonials = [
-    {
-      quote: "단순 용역사가 아닙니다. 우리 팀의 보안 역량이 올라간 것이 가장 큰 성과였습니다. 인증 획득 후에도 스스로 운영할 수 있는 체계가 갖춰졌어요.",
-      author: "김○○",
-      role: "CTO, 시리즈B 핀테크 스타트업",
-      project: "ISMS-P 인증 + 보안 자동화 구축"
-    },
-    {
-      quote: "심사관이 묻는 질문에 답할 수 있도록, 우리가 먼저 준비되어 있었습니다. 1차 심사 통과율이 다릅니다.",
-      author: "박○○",
-      role: "정보보호최고책임자, 중견 제조기업",
-      project: "ISO 27001 갱신 + 내부심사원 양성"
-    },
-    {
-      quote: "개발팀이 보안을 '귀찮은 것'에서 '우리 제품의 경쟁력'으로 인식하게 됐습니다. 시큐어 코딩 문화가 정착됐어요.",
-      author: "이○○",
-      role: "VP Engineering, B2B SaaS 기업",
-      project: "Security Champions Program + DevSecOps"
-    },
-    {
-      quote: "긴급 침해 사고 시 새벽 2시간 만에 현장 분석·차단·보고까지 완료. 그 전문성과 실행력에 신뢰가 갔습니다.",
-      author: "정○○",
-      role: "CISO, 공공기관 산하기관",
-      project: "침해사고 대응 + 재발방지 체계 구축"
     }
   ];
 
@@ -293,35 +257,31 @@ const App = () => {
     {
       name: "SyncCert",
       desc: "ISMS-P 인증 관리 및 대응 자동화 플랫폼",
-      tags: ["SaaS", "Compliance Automation", "증적관리"],
-      outcome: "인증 준비 기간 60% 단축, 연간 운영비 70% 절감"
+      tags: ["SaaS", "Compliance Automation", "증적관리"]
     },
     {
       name: "Audit PMS",
       desc: "전사적 점검 프로세스 자동화 시스템",
-      tags: ["Workflow", "Reporting", "Multi-tenant"],
-      outcome: "점검 항목 2,000+ 자동화, 보고서 생성 1클릭"
+      tags: ["Workflow", "Reporting", "Multi-tenant"]
     },
     {
       name: "Intellex Black",
       desc: "독자적 위협 인텔리전스 및 관제 엔진",
-      tags: ["Threat Intel", "SOAR", "Real-time"],
-      outcome: "탐지 정확도 94%+, 평균 대응시간 15분 이내"
+      tags: ["Threat Intel", "SOAR", "Real-time"]
     },
     {
       name: "AI OWASP Top 10",
       desc: "AI 모델 보안 취약점 진단 및 대응 가이드",
-      tags: ["AI Security", "LLM", "Red Teaming"],
-      outcome: "국내 최초 AI 전용 진단 방법론 정립"
+      tags: ["AI Security", "LLM", "Red Teaming"]
     }
   ];
 
   const insightsCategories = [
-    { label: "전략·거버넌스", count: "12", icon: BarChart2 },
-    { label: "기술·엔지니어링", count: "18", icon: Terminal },
-    { label: "운영·자동화", count: "9", icon: Cpu },
-    { label: "교육·역량강화", count: "7", icon: BookOpen },
-    { label: "컴플라이언스·인증", count: "15", icon: FileText }
+    { label: "전략·거버넌스", icon: BarChart2 },
+    { label: "기술·엔지니어링", icon: Terminal },
+    { label: "운영·자동화", icon: Cpu },
+    { label: "교육·역량강화", icon: BookOpen },
+    { label: "컴플라이언스·인증", icon: FileText }
   ];
 
   // ──────────────────────────────────────────────
@@ -421,7 +381,6 @@ const App = () => {
                                 </span>
                               ))}
                             </div>
-                            <div className="text-[10px] text-blue-600 font-medium">{project.outcome}</div>
                           </div>
                         ))}
                       </div>
@@ -468,7 +427,7 @@ const App = () => {
           </motion.div>
 
           <div className="hidden md:flex items-center space-x-10 text-[10px] font-bold tracking-[0.3em] uppercase">
-            {['Approach', 'Services', 'Proof', 'Insights'].map((item) => (
+            {['Approach', 'Services', 'Projects', 'Insights'].map((item) => (
               <motion.a
                 key={item}
                 href={`#${item.toLowerCase()}`}
@@ -508,7 +467,7 @@ const App = () => {
             <div className="flex flex-col space-y-8 text-2xl font-black uppercase tracking-widest">
               <a href="#approach" onClick={() => setIsMobileMenuOpen(false)}>Approach</a>
               <a href="#services" onClick={() => setIsMobileMenuOpen(false)}>Services</a>
-              <a href="#proof" onClick={() => setIsMobileMenuOpen(false)}>Proof</a>
+              <a href="#projects" onClick={() => setIsMobileMenuOpen(false)}>Projects</a>
               <a href="#insights" onClick={() => setIsMobileMenuOpen(false)}>Insights</a>
               <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Start Project</a>
             </div>
@@ -587,46 +546,6 @@ const App = () => {
         </div>
       </section>
 
-      {/* Trust Metrics Section */}
-      <section id="proof" className="py-24 border-y border-slate-900/[0.06] bg-slate-50/80 relative z-10">
-        <div className="max-w-7xl mx-auto px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="text-center mb-20"
-          >
-            <h2 className="text-[10px] font-bold tracking-[0.5em] text-blue-600 uppercase mb-6">Measurable Outcomes</h2>
-            <h3 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight max-w-2xl mx-auto">
-              숫자로 증명하는 <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-blue-600 to-cyan-500">보안 투자 대비 효과</span>.
-            </h3>
-          </motion.div>
-
-          <motion.div
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={staggerContainer}
-          >
-            {trustMetrics.map((item, i) => (
-              <motion.div
-                key={i}
-                variants={staggerItem}
-                transition={{ delay: i * 0.1 }}
-                className="group glass-effect p-8 rounded-2xl border-l-4 border-blue-600 hover:border-blue-500 transition-all"
-              >
-                <div className="flex items-baseline gap-2 mb-2">
-                  <div className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">{item.value}</div>
-                  <div className="text-sm font-medium text-slate-500">{item.suffix}</div>
-                </div>
-                <div className="text-[10px] font-bold tracking-widest uppercase text-slate-600 group-hover:text-blue-600 transition-colors">{item.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
       {/* Differentiators Section */}
       <section id="approach" className="py-40 relative z-10">
         <div className="max-w-7xl mx-auto px-8">
@@ -659,7 +578,7 @@ const App = () => {
                 </div>
                 <h4 className="text-xl font-bold text-slate-900 mb-3 tracking-tight">{diff.title}</h4>
                 <p className="text-slate-600 font-light leading-relaxed mb-6">{diff.desc}</p>
-                <div className="pt-4 border-t border-slate-900/[0.06] text-[10px] font-bold text-blue-600 uppercase tracking-wider">{diff.metric}</div>
+                <div className="pt-4 border-t border-slate-900/[0.06] text-[10px] font-bold text-blue-600 uppercase tracking-wider">{diff.note}</div>
               </motion.div>
             ))}
           </div>
@@ -794,8 +713,8 @@ const App = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section id="proof-detailed" className="py-40 relative z-10">
+      {/* Projects Section */}
+      <section id="projects" className="py-40 relative z-10">
         <div className="max-w-7xl mx-auto px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -803,33 +722,32 @@ const App = () => {
             viewport={{ once: true, amount: 0.3 }}
             className="mb-32 text-center"
           >
-            <h2 className="text-[10px] font-bold tracking-[0.5em] text-blue-600 uppercase mb-6">Client Voices</h2>
+            <h2 className="text-[10px] font-bold tracking-[0.5em] text-blue-600 uppercase mb-6">Projects</h2>
             <h3 className="text-5xl font-black text-slate-900 tracking-tight leading-tight max-w-3xl mx-auto">
-              결과로 말하는<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-blue-600 to-cyan-500">파트너십의 품격.</span>
+              직접 개발·운영하는<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-blue-600 to-cyan-500">보안 프로덕트.</span>
             </h3>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {testimonials.map((t, idx) => (
+            {portfolioProjects.map((project, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
                 viewport={{ once: true, amount: 0.3 }}
-                className="glass-strong p-10 rounded-2xl border border-slate-900/[0.06] relative"
+                whileHover={{ y: -8 }}
+                className="group glass-strong p-8 rounded-2xl border border-slate-900/[0.06] hover:border-blue-500/50 transition-all"
               >
-                <div className="absolute top-6 right-6 text-blue-100">
-                  <CheckCircle2 className="w-10 h-10" />
-                </div>
-                <blockquote className="text-lg text-slate-700 font-light leading-relaxed mb-8 relative z-10 italic">
-                  "{t.quote}"
-                </blockquote>
-                <div className="border-t border-slate-900/[0.06] pt-6">
-                  <div className="font-bold text-slate-900">{t.author}</div>
-                  <div className="text-sm text-slate-500">{t.role}</div>
-                  <div className="text-[10px] font-bold tracking-widest uppercase text-blue-600 mt-2">{t.project}</div>
+                <h4 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">{project.name}</h4>
+                <p className="text-slate-600 font-light mb-4">{project.desc}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map(tag => (
+                    <span key={tag} className="px-3 py-1 bg-blue-50/70 border border-blue-100 text-[10px] font-bold text-slate-600 uppercase tracking-tighter">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </motion.div>
             ))}
@@ -871,7 +789,6 @@ const App = () => {
                   </div>
                   <div>
                     <div className="text-sm font-bold text-slate-900">{cat.label}</div>
-                    <div className="text-[10px] font-bold tracking-widest uppercase text-blue-600">{cat.count} Articles</div>
                   </div>
                 </div>
                 <div className="text-slate-600 font-light text-sm">
@@ -1031,18 +948,18 @@ const App = () => {
                 </motion.a>
               </div>
 
-              <div className="mt-16 grid grid-cols-3 gap-4 text-center">
-                <div className="glass-effect p-6 rounded-2xl">
-                  <div className="text-2xl font-black text-slate-900">1일</div>
-                  <div className="text-[10px] font-bold tracking-widest uppercase text-slate-500">의사결정</div>
+              <div className="mt-16 space-y-4">
+                <div className="glass-effect p-6 rounded-2xl border-l-4 border-blue-600">
+                  <div className="text-sm font-bold text-slate-900 mb-1">대표 직접 수행</div>
+                  <div className="text-[10px] font-bold tracking-widest uppercase text-slate-500">제안부터 납품까지 단일 책임자</div>
                 </div>
-                <div className="glass-effect p-6 rounded-2xl">
-                  <div className="text-2xl font-black text-slate-900">3일</div>
-                  <div className="text-[10px] font-bold tracking-widest uppercase text-slate-500">착수 리드타임</div>
+                <div className="glass-effect p-6 rounded-2xl border-l-4 border-blue-600">
+                  <div className="text-sm font-bold text-slate-900 mb-1">빠른 착수</div>
+                  <div className="text-[10px] font-bold tracking-widest uppercase text-slate-500">의사결정 1일, 착수 3일 이내</div>
                 </div>
-                <div className="glass-effect p-6 rounded-2xl">
-                  <div className="text-2xl font-black text-slate-900">100%</div>
-                  <div className="text-[10px] font-bold tracking-widest uppercase text-slate-500">대표 직접 수행</div>
+                <div className="glass-effect p-6 rounded-2xl border-l-4 border-blue-600">
+                  <div className="text-sm font-bold text-slate-900 mb-1">완전한 이관</div>
+                  <div className="text-[10px] font-bold tracking-widest uppercase text-slate-500">산출물·노하우·자동화 코드 100% 이전</div>
                 </div>
               </div>
             </motion.div>
