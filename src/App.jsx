@@ -200,73 +200,73 @@ const App = () => {
     {
       icon: Zap,
       title: 'Methodology',
-      desc: '대형 펌 수준의 방법론·템플릿·체크리스트를 그대로 적용합니다. 품질의 기준을 낮추지 않습니다.',
-      note: 'Big 4 출신 방법론 적용'
+      desc: '대형 컨설팅 펌에서 검증된 방법론·템플릿·체크리스트를 그대로 가져옵니다. 품질의 기준을 낮추지 않고, 규모에 맞게 압축해 적용합니다.',
+      note: 'Big 4 방법론 · 축소 적용'
     },
     {
       icon: Target,
       title: 'Agility',
-      desc: '의사결정 1일, 착수 3일, 중간보고 주 1회. 복잡한 의사결정 라인 없이 단일 책임자가 전담합니다.',
-      note: '빠른 착수 · 짧은 피드백 루프'
+      desc: '의사결정 1일, 착수 3일, 중간 보고 주 1회. 복잡한 의사결정 라인 없이 단일 책임자가 끝까지 전담합니다.',
+      note: '의사결정 1일 · 착수 3일'
     },
     {
       icon: CheckCircle2,
       title: 'Ownership',
-      desc: '제안부터 납품, 사후관리까지 대표가 직접 책임집니다. 하도급·주니어 위임 없는 시니어 전담 구조입니다.',
-      note: '대표 100% 직접 수행'
+      desc: '제안서 작성부터 납품, 사후 관리까지 대표가 직접 책임집니다. 하도급도, 주니어 위임도 없습니다.',
+      note: '시니어 전담 · 단일 책임'
     },
     {
       icon: RefreshCw,
       title: 'Knowledge Transfer',
-      desc: '프로젝트 종료는 고객 조직의 자산화입니다. 산출물·노하우·자동화 스크립트까지 완전히 이관합니다.',
-      note: '완전한 자산화 이관'
+      desc: '프로젝트 종료는 고객 조직의 자산화입니다. 산출물뿐 아니라 노하우와 자동화 스크립트까지 완전히 이관합니다.',
+      note: '산출물 + 코드 + 노하우 이관'
     }
   ];
 
   const targetSegments = [
     {
       segment: '스타트업 · 중소기업',
-      pain: '전담 보안 인력 없음 / 예산 제약 / 인증 압박',
-      solution: 'CISO 없이도 CISO급 보안 체계 구축을 지원합니다',
+      pain: '전담 보안 인력이 없고, 예산은 한정적이며, 인증 압박은 커집니다.',
+      solution: 'CISO 없이도 CISO급 보안 체계를 구축할 수 있도록 처음부터 설계해드립니다.',
       keyword: '가성비 · 속도 · 내재화',
       package: '스타트업 보안 스타터 팩'
     },
     {
       segment: '중견기업 · 엔터프라이즈',
-      pain: '컴플라이언스 운영 부담 / 레거시 보안 / 조직 사일로',
-      solution: '자동화로 운영 공수를 절감하고 본업에 집중할 환경을 제공합니다',
+      pain: '컴플라이언스 운영 부담, 레거시 보안, 조직 사일로가 누적됩니다.',
+      solution: '자동화로 운영 공수를 줄이고, 각 조직이 본업에 집중할 환경을 만듭니다.',
       keyword: '자동화 · 거버넌스 · 효율화',
       package: '엔터프라이즈 CaaS 패키지'
     },
     {
       segment: '공공 · 금융 · 규제 산업',
-      pain: '엄격한 심사 기준 / 문서화 부담 / 검증된 실적 요구',
-      solution: '심사관 관점의 선제적 대응 체계로 인증 통과를 지원합니다',
+      pain: '엄격한 심사 기준, 방대한 문서화, 검증된 실적 요구가 동시에 존재합니다.',
+      solution: '심사관 관점에서 선제적으로 대응 체계를 구축해 인증 통과를 지원합니다.',
       keyword: '컴플라이언스 · 검증 · 신뢰도',
       package: '공공·금융 전담 트랙'
     },
     {
       segment: '개발사 · SaaS · 핀테크',
-      pain: 'DevSecOps 도입 난항 / 고객사 보안 요구 증가 / 투자 유치 필요',
-      solution: '코드 레벨부터 시큐어 바이 디자인, 세일즈 가속화를 지원합니다',
+      pain: 'DevSecOps 도입이 어렵고, 고객사 보안 요구는 늘며, 투자 유치도 필요합니다.',
+      solution: '코드 레벨부터 시큐어 바이 디자인을 적용해 세일즈와 투자를 가속화합니다.',
       keyword: '제품보안 · 세일즈지원 · 투자대비',
       package: '프로덕트 시큐리티 패키지'
     }
   ];
 
   const portfolioProjects = [
-    { name: 'SyncCert', desc: 'ISMS-P 인증 관리 및 대응 자동화 플랫폼', tags: ['SaaS', 'Compliance Automation', '증적관리'] },
-    { name: 'Audit PMS', desc: '전사적 점검 프로세스 자동화 시스템', tags: ['Workflow', 'Reporting', 'Multi-tenant'] },
-    { name: 'Intellex Black', desc: '독자적 위협 인텔리전스 및 관제 엔진', tags: ['Threat Intel', 'SOAR', 'Real-time'] },
-    { name: 'AI OWASP Top 10', desc: 'AI 모델 보안 취약점 진단 및 대응 가이드', tags: ['AI Security', 'LLM', 'Red Teaming'] }
+    { name: 'SyncCert', desc: 'ISMS-P 인증 관리와 대응 업무를 자동화하는 SaaS 플랫폼. 증적 수집부터 심사 대응까지 한 흐름으로 연결합니다.', tags: ['SaaS', 'Compliance', '증적 자동화'] },
+    { name: 'Audit PMS', desc: '전사 점검 프로세스를 표준화하고 추적하는 워크플로우 시스템. 다중 조직·다중 프로젝트를 한 화면에서 관리합니다.', tags: ['Workflow', 'Reporting', 'Multi-tenant'] },
+    { name: 'Intellex Black', desc: '독자 개발한 위협 인텔리전스 엔진. 수집·상관분석·관제를 하나의 파이프라인으로 묶습니다.', tags: ['Threat Intel', 'SOAR', 'Real-time'] },
+    { name: 'AI OWASP Top 10', desc: 'LLM·AI 모델의 보안 취약점을 진단하고 대응 가이드를 제공하는 레드팀 방법론 문서.', tags: ['AI Security', 'LLM', 'Red Teaming'] }
   ];
 
   const insightsCategories = [
-    { label: '전략 · 거버넌스', icon: BarChart2 },
-    { label: '기술 · 엔지니어링', icon: Terminal },
-    { label: '운영 · 자동화', icon: Cpu },
-    { label: '교육 · 역량강화', icon: BookOpen },
-    { label: '컴플라이언스 · 인증', icon: FileText }
+    { label: '전략 · 거버넌스', icon: BarChart2, desc: 'CISO 관점의 보안 로드맵, 투자 우선순위, 이사회 보고 체계' },
+    { label: '기술 · 엔지니어링', icon: Terminal, desc: '인프라·클라우드·애플리케이션 보안 아키텍처와 구현 노트' },
+    { label: '운영 · 자동화', icon: Cpu, desc: '점검·관제·대응 프로세스를 코드로 자동화한 사례' },
+    { label: '교육 · 역량강화', icon: BookOpen, desc: '시큐어 코딩, 위협모델링, 테이블톱 훈련 커리큘럼' },
+    { label: '컴플라이언스 · 인증', icon: FileText, desc: 'ISMS-P, ISO 27001, SOC 2 심사 대응 실무 가이드' }
   ];
 
   const navItems = [
@@ -620,23 +620,33 @@ const App = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-4"
+            className="grid md:grid-cols-2 gap-4"
           >
             {differentiators.map((diff, idx) => (
               <motion.div
                 key={idx}
                 variants={fadeUp}
                 transition={{ duration: 0.5, delay: idx * 0.06 }}
-                whileHover={{ y: -6 }}
-                className="card card-hover rounded-2xl p-7 flex flex-col"
+                whileHover={{ y: -4 }}
+                className="group relative card card-hover rounded-2xl p-8 overflow-hidden"
               >
-                <div className="flex items-center justify-center w-12 h-12 mb-6 rounded-xl bg-accent/10 border border-accent/20">
-                  <diff.icon className="w-6 h-6 text-accent" />
+                <div className="absolute top-0 right-0 font-display text-[120px] font-bold text-white/[0.03] leading-none select-none pointer-events-none">
+                  {String(idx + 1).padStart(2, '0')}
                 </div>
-                <h4 className="font-display text-xl font-bold text-text mb-3 tracking-tight">{diff.title}</h4>
-                <p className="text-muted font-light leading-relaxed mb-6 flex-1 text-sm">{diff.desc}</p>
-                <div className="pt-4 border-t border-white/8 font-mono text-[10px] font-medium text-accent tracking-wider uppercase">
-                  {diff.note}
+                <div className="relative flex items-start gap-5">
+                  <div className="shrink-0 flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 border border-accent/25 group-hover:bg-accent group-hover:border-accent transition-colors">
+                    <diff.icon className="w-6 h-6 text-accent group-hover:text-bg transition-colors" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="font-mono text-[10px] tracking-[0.3em] text-accent uppercase">Pillar 0{idx + 1}</span>
+                    </div>
+                    <h4 className="font-display text-2xl font-bold text-text mb-3 tracking-tight">{diff.title}</h4>
+                    <p className="text-muted font-light leading-relaxed text-sm mb-5">{diff.desc}</p>
+                    <div className="inline-flex items-center gap-2 font-mono text-[10px] font-medium text-accent tracking-wider uppercase border border-accent/30 rounded-full px-3 py-1.5 bg-accent/5">
+                      {diff.note}
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -758,33 +768,45 @@ const App = () => {
                 variants={fadeUp}
                 transition={{ duration: 0.5, delay: idx * 0.06 }}
                 whileHover={{ y: -4 }}
-                className="card card-hover rounded-2xl p-7"
+                className="group card card-hover rounded-2xl p-7 relative overflow-hidden"
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center">
-                    <Target className="w-5 h-5 text-accent" />
-                  </div>
-                  <h4 className="font-display text-xl font-bold text-text">{seg.segment}</h4>
-                </div>
-
-                <div className="space-y-5">
-                  <div>
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-muted block mb-2">Pain Point</span>
-                    <p className="text-muted font-light text-sm">{seg.pain}</p>
-                  </div>
-                  <div>
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-muted block mb-2">Our Solution</span>
-                    <p className="text-text font-medium text-sm">{seg.solution}</p>
-                  </div>
-                  <div>
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-muted block mb-2">Keywords</span>
-                    <p className="text-accent font-medium text-sm">{seg.keyword}</p>
-                  </div>
-                  <div className="pt-4 border-t border-white/8">
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-muted block mb-2">Recommended Package</span>
-                    <span className="text-sm font-semibold text-text bg-accent/10 border border-accent/20 px-3 py-1.5 rounded-full inline-block">
-                      {seg.package}
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent to-accent-2 opacity-60 group-hover:opacity-100 transition-opacity" />
+                <div className="pl-3">
+                  <div className="flex items-center justify-between mb-5">
+                    <h4 className="font-display text-xl font-bold text-text">{seg.segment}</h4>
+                    <span className="font-mono text-[9px] tracking-widest uppercase text-accent border border-accent/30 rounded-full px-2.5 py-1 bg-accent/5">
+                      Track 0{idx + 1}
                     </span>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4 mb-5">
+                    <div className="rounded-xl bg-white/[0.02] border border-white/8 p-4">
+                      <span className="font-mono text-[9px] tracking-widest uppercase text-muted block mb-2">Pain Point</span>
+                      <p className="text-muted font-light text-sm leading-relaxed">{seg.pain}</p>
+                    </div>
+                    <div className="rounded-xl bg-accent/5 border border-accent/20 p-4">
+                      <span className="font-mono text-[9px] tracking-widest uppercase text-accent block mb-2">Our Solution</span>
+                      <p className="text-text font-medium text-sm leading-relaxed">{seg.solution}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
+                    {seg.keyword.split('·').map((k) => (
+                      <span key={k} className="font-mono text-[9px] tracking-widest uppercase text-muted border border-white/10 rounded px-2 py-1">
+                        {k.trim()}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="pt-4 border-t border-white/8 flex items-center justify-between">
+                    <span className="font-mono text-[9px] tracking-widest uppercase text-muted">Recommended</span>
+                    <motion.a
+                      href="#contact"
+                      whileHover={{ x: 3 }}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-text hover:text-accent transition-colors"
+                    >
+                      {seg.package} <ChevronRight size={14} />
+                    </motion.a>
                   </div>
                 </div>
               </motion.div>
@@ -819,33 +841,44 @@ const App = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="grid md:grid-cols-2 gap-4"
+            className="border border-white/8 rounded-2xl overflow-hidden divide-y divide-white/8"
           >
             {portfolioProjects.map((project, idx) => (
               <motion.div
                 key={idx}
                 variants={fadeUp}
                 transition={{ duration: 0.5, delay: idx * 0.06 }}
-                whileHover={{ y: -6 }}
-                className="card card-hover rounded-2xl p-7 group"
+                className="group relative grid md:grid-cols-[80px_1fr_auto] gap-6 items-center p-7 md:p-8 hover:bg-white/[0.03] transition-colors"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="font-display text-xl font-bold text-text group-hover:text-accent transition-colors">
-                    {project.name}
-                  </h4>
-                  <Layers className="w-5 h-5 text-muted group-hover:text-accent transition-colors" />
+                <div className="font-display text-4xl font-bold text-white/10 group-hover:text-accent/40 transition-colors">
+                  {String(idx + 1).padStart(2, '0')}
                 </div>
-                <p className="text-muted font-light mb-5 text-sm">{project.desc}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 bg-accent/5 border border-accent/20 text-[10px] font-mono font-medium text-muted uppercase tracking-tighter rounded"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <h4 className="font-display text-xl font-bold text-text group-hover:text-accent transition-colors">
+                      {project.name}
+                    </h4>
+                    <Layers className="w-4 h-4 text-muted group-hover:text-accent transition-colors" />
+                  </div>
+                  <p className="text-muted font-light text-sm leading-relaxed mb-3 max-w-2xl">{project.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 bg-accent/5 border border-accent/20 text-[9px] font-mono font-medium text-muted uppercase tracking-tighter rounded"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
+                <motion.a
+                  href="#contact"
+                  whileHover={{ x: 4 }}
+                  className="hidden md:inline-flex items-center gap-2 font-mono text-[10px] font-medium tracking-widest uppercase text-muted hover:text-accent transition-colors"
+                >
+                  Discuss <ArrowRight size={13} />
+                </motion.a>
               </motion.div>
             ))}
           </motion.div>
@@ -878,7 +911,7 @@ const App = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="grid md:grid-cols-3 gap-4 mb-14"
+            className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-14"
           >
             {insightsCategories.map((cat, idx) => (
               <motion.a
@@ -887,17 +920,20 @@ const App = () => {
                 variants={fadeUp}
                 transition={{ duration: 0.5, delay: idx * 0.06 }}
                 whileHover={{ y: -4 }}
-                className="group card card-hover rounded-2xl p-6 text-left"
+                className="group card card-hover rounded-2xl p-5 text-left flex flex-col"
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-colors">
-                    <cat.icon className="w-5 h-5 text-accent group-hover:text-bg transition-colors" />
-                  </div>
-                  <div className="font-display text-sm font-bold text-text">{cat.label}</div>
+                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 mb-4 group-hover:bg-accent group-hover:border-accent transition-colors">
+                  <cat.icon className="w-5 h-5 text-accent group-hover:text-bg transition-colors" />
                 </div>
-                <p className="text-muted font-light text-sm">
-                  실무 중심의 검증된 노하우만 선별해 공유합니다.
+                <div className="font-display text-sm font-bold text-text mb-2 group-hover:text-accent transition-colors">
+                  {cat.label}
+                </div>
+                <p className="text-muted font-light text-xs leading-relaxed flex-1">
+                  {cat.desc}
                 </p>
+                <div className="mt-4 font-mono text-[9px] tracking-widest uppercase text-accent/70 group-hover:text-accent transition-colors">
+                  Explore →
+                </div>
               </motion.a>
             ))}
           </motion.div>
