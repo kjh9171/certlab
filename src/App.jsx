@@ -34,6 +34,7 @@ const App = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showPortfolio, setShowPortfolio] = useState(false);
+  const [activeTab, setActiveTab] = useState('pillars');
   const [formStatus, setFormStatus] = useState('idle');
   const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -270,10 +271,8 @@ const App = () => {
   ];
 
   const navItems = [
-    { label: 'Approach', href: '#approach' },
     { label: 'Services', href: '#services' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Insights', href: '#insights' }
+    { label: 'Ecosystem', href: '#ecosystem' }
   ];
 
   return (
@@ -594,66 +593,6 @@ const App = () => {
         </div>
       </section>
 
-      {/* ───────── Approach / Differentiators ───────── */}
-      <section id="approach" className="py-28 md:py-36 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="mb-16 md:mb-20 max-w-3xl"
-          >
-            <span className="font-mono text-[10px] tracking-[0.3em] text-accent uppercase mb-5 block">
-              // 01 — Why CERT LAB
-            </span>
-            <h2 className="font-display text-4xl md:text-6xl font-bold text-text tracking-tight leading-[1.05]">
-              대형 펌의 방법론,
-              <br />
-              <span className="text-gradient-accent">1인 기업의 실행력.</span>
-            </h2>
-          </motion.div>
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid md:grid-cols-2 gap-4"
-          >
-            {differentiators.map((diff, idx) => (
-              <motion.div
-                key={idx}
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-                whileHover={{ y: -4 }}
-                className="group relative card card-hover rounded-2xl p-8 overflow-hidden"
-              >
-                <div className="absolute top-0 right-0 font-display text-[120px] font-bold text-white/[0.03] leading-none select-none pointer-events-none">
-                  {String(idx + 1).padStart(2, '0')}
-                </div>
-                <div className="relative flex items-start gap-5">
-                  <div className="shrink-0 flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 border border-accent/25 group-hover:bg-accent group-hover:border-accent transition-colors">
-                    <diff.icon className="w-6 h-6 text-accent group-hover:text-bg transition-colors" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="font-mono text-[10px] tracking-[0.3em] text-accent uppercase">Pillar 0{idx + 1}</span>
-                    </div>
-                    <h4 className="font-display text-2xl font-bold text-text mb-3 tracking-tight">{diff.title}</h4>
-                    <p className="text-muted font-light leading-relaxed text-sm mb-5">{diff.desc}</p>
-                    <div className="inline-flex items-center gap-2 font-mono text-[10px] font-medium text-accent tracking-wider uppercase border border-accent/30 rounded-full px-3 py-1.5 bg-accent/5">
-                      {diff.note}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
       {/* ───────── Services ───────── */}
       <section id="services" className="py-28 md:py-36 relative z-10 border-y border-white/8 bg-surface/40">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
@@ -734,8 +673,8 @@ const App = () => {
         </div>
       </section>
 
-      {/* ───────── Target Segments ───────── */}
-      <section className="py-28 md:py-36 relative z-10">
+      {/* ───────── Ecosystem (통합 섹션) ───────── */}
+      <section id="ecosystem" className="py-28 md:py-36 relative z-10">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <motion.div
             variants={fadeUp}
@@ -743,221 +682,216 @@ const App = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
-            className="mb-16 md:mb-20 max-w-3xl"
+            className="mb-12 md:mb-16 max-w-3xl"
           >
             <span className="font-mono text-[10px] tracking-[0.3em] text-accent uppercase mb-5 block">
-              // 03 — Target Clients
+              // 03 — CERT LAB Ecosystem
             </span>
             <h2 className="font-display text-4xl md:text-6xl font-bold text-text tracking-tight leading-[1.05]">
-              당신의 상황에 맞춘
+              보안의 모든 층을
               <br />
-              <span className="text-gradient-accent">전용 패키지.</span>
+              <span className="text-gradient-accent">하나의 생태계로.</span>
             </h2>
+            <p className="text-muted font-light text-base md:text-lg leading-relaxed mt-6 max-w-2xl">
+              방법론·고객·프로덕트·지식. CERT LAB이 일하는 네 가지 축을 한 곳에서 확인하세요.
+            </p>
           </motion.div>
 
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid md:grid-cols-2 gap-4"
-          >
-            {targetSegments.map((seg, idx) => (
-              <motion.div
-                key={idx}
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-                whileHover={{ y: -4 }}
-                className="group card card-hover rounded-2xl p-7 relative overflow-hidden"
+          {/* Tabs */}
+          <div className="flex flex-wrap gap-2 mb-10 border-b border-white/8 pb-4">
+            {[
+              { key: 'pillars', label: 'Why CERT LAB', icon: Zap },
+              { key: 'clients', label: 'Target Clients', icon: Target },
+              { key: 'projects', label: 'Projects', icon: Layers },
+              { key: 'insights', label: 'Insights', icon: BookOpen }
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                onClick={() => setActiveTab(tab.key)}
+                className={`group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono text-[11px] font-medium tracking-widest uppercase transition-all ${
+                  activeTab === tab.key
+                    ? 'bg-accent text-bg shadow-lg shadow-accent/20'
+                    : 'text-muted hover:text-text border border-white/10 hover:border-accent/40'
+                }`}
               >
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent to-accent-2 opacity-60 group-hover:opacity-100 transition-opacity" />
-                <div className="pl-3">
-                  <div className="flex items-center justify-between mb-5">
-                    <h4 className="font-display text-xl font-bold text-text">{seg.segment}</h4>
-                    <span className="font-mono text-[9px] tracking-widest uppercase text-accent border border-accent/30 rounded-full px-2.5 py-1 bg-accent/5">
-                      Track 0{idx + 1}
-                    </span>
-                  </div>
+                <tab.icon size={14} />
+                {tab.label}
+              </button>
+            ))}
+          </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4 mb-5">
-                    <div className="rounded-xl bg-white/[0.02] border border-white/8 p-4">
-                      <span className="font-mono text-[9px] tracking-widest uppercase text-muted block mb-2">Pain Point</span>
-                      <p className="text-muted font-light text-sm leading-relaxed">{seg.pain}</p>
-                    </div>
-                    <div className="rounded-xl bg-accent/5 border border-accent/20 p-4">
-                      <span className="font-mono text-[9px] tracking-widest uppercase text-accent block mb-2">Our Solution</span>
-                      <p className="text-text font-medium text-sm leading-relaxed">{seg.solution}</p>
-                    </div>
-                  </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35 }}
+            >
+              {activeTab === 'pillars' && (
+                <div className="grid md:grid-cols-2 gap-4">
+                  {differentiators.map((diff, idx) => (
+                    <motion.div
+                      key={idx}
+                      whileHover={{ y: -4 }}
+                      className="group relative card card-hover rounded-2xl p-8 overflow-hidden"
+                    >
+                      <div className="absolute top-0 right-0 font-display text-[120px] font-bold text-white/[0.03] leading-none select-none pointer-events-none">
+                        {String(idx + 1).padStart(2, '0')}
+                      </div>
+                      <div className="relative flex items-start gap-5">
+                        <div className="shrink-0 flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/10 border border-accent/25 group-hover:bg-accent group-hover:border-accent transition-colors">
+                          <diff.icon className="w-6 h-6 text-accent group-hover:text-bg transition-colors" />
+                        </div>
+                        <div className="flex-1">
+                          <span className="font-mono text-[10px] tracking-[0.3em] text-accent uppercase block mb-2">
+                            Pillar 0{idx + 1}
+                          </span>
+                          <h4 className="font-display text-2xl font-bold text-text mb-3 tracking-tight">{diff.title}</h4>
+                          <p className="text-muted font-light leading-relaxed text-sm mb-5">{diff.desc}</p>
+                          <div className="inline-flex items-center gap-2 font-mono text-[10px] font-medium text-accent tracking-wider uppercase border border-accent/30 rounded-full px-3 py-1.5 bg-accent/5">
+                            {diff.note}
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
 
-                  <div className="flex flex-wrap items-center gap-2 mb-4">
-                    {seg.keyword.split('·').map((k) => (
-                      <span key={k} className="font-mono text-[9px] tracking-widest uppercase text-muted border border-white/10 rounded px-2 py-1">
-                        {k.trim()}
-                      </span>
+              {activeTab === 'clients' && (
+                <div className="grid md:grid-cols-2 gap-4">
+                  {targetSegments.map((seg, idx) => (
+                    <motion.div
+                      key={idx}
+                      whileHover={{ y: -4 }}
+                      className="group card card-hover rounded-2xl p-7 relative overflow-hidden"
+                    >
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent to-accent-2 opacity-60 group-hover:opacity-100 transition-opacity" />
+                      <div className="pl-3">
+                        <div className="flex items-center justify-between mb-5">
+                          <h4 className="font-display text-xl font-bold text-text">{seg.segment}</h4>
+                          <span className="font-mono text-[9px] tracking-widest uppercase text-accent border border-accent/30 rounded-full px-2.5 py-1 bg-accent/5">
+                            Track 0{idx + 1}
+                          </span>
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-4 mb-5">
+                          <div className="rounded-xl bg-white/[0.02] border border-white/8 p-4">
+                            <span className="font-mono text-[9px] tracking-widest uppercase text-muted block mb-2">Pain Point</span>
+                            <p className="text-muted font-light text-sm leading-relaxed">{seg.pain}</p>
+                          </div>
+                          <div className="rounded-xl bg-accent/5 border border-accent/20 p-4">
+                            <span className="font-mono text-[9px] tracking-widest uppercase text-accent block mb-2">Our Solution</span>
+                            <p className="text-text font-medium text-sm leading-relaxed">{seg.solution}</p>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 mb-4">
+                          {seg.keyword.split('·').map((k) => (
+                            <span key={k} className="font-mono text-[9px] tracking-widest uppercase text-muted border border-white/10 rounded px-2 py-1">
+                              {k.trim()}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="pt-4 border-t border-white/8 flex items-center justify-between">
+                          <span className="font-mono text-[9px] tracking-widest uppercase text-muted">Recommended</span>
+                          <motion.a
+                            href="#contact"
+                            whileHover={{ x: 3 }}
+                            className="inline-flex items-center gap-2 text-sm font-semibold text-text hover:text-accent transition-colors"
+                          >
+                            {seg.package} <ChevronRight size={14} />
+                          </motion.a>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+
+              {activeTab === 'projects' && (
+                <div className="border border-white/8 rounded-2xl overflow-hidden divide-y divide-white/8">
+                  {portfolioProjects.map((project, idx) => (
+                    <motion.div
+                      key={idx}
+                      whileHover={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
+                      className="group relative grid md:grid-cols-[80px_1fr_auto] gap-6 items-center p-7 md:p-8 transition-colors"
+                    >
+                      <div className="font-display text-4xl font-bold text-white/10 group-hover:text-accent/40 transition-colors">
+                        {String(idx + 1).padStart(2, '0')}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-3 mb-2">
+                          <h4 className="font-display text-xl font-bold text-text group-hover:text-accent transition-colors">
+                            {project.name}
+                          </h4>
+                          <Layers className="w-4 h-4 text-muted group-hover:text-accent transition-colors" />
+                        </div>
+                        <p className="text-muted font-light text-sm leading-relaxed mb-3 max-w-2xl">{project.desc}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2.5 py-1 bg-accent/5 border border-accent/20 text-[9px] font-mono font-medium text-muted uppercase tracking-tighter rounded"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <motion.a
+                        href="#contact"
+                        whileHover={{ x: 4 }}
+                        className="hidden md:inline-flex items-center gap-2 font-mono text-[10px] font-medium tracking-widest uppercase text-muted hover:text-accent transition-colors"
+                      >
+                        Discuss <ArrowRight size={13} />
+                      </motion.a>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+
+              {activeTab === 'insights' && (
+                <div>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-10">
+                    {insightsCategories.map((cat, idx) => (
+                      <motion.a
+                        key={idx}
+                        href="#"
+                        whileHover={{ y: -4 }}
+                        className="group card card-hover rounded-2xl p-5 text-left flex flex-col"
+                      >
+                        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 mb-4 group-hover:bg-accent group-hover:border-accent transition-colors">
+                          <cat.icon className="w-5 h-5 text-accent group-hover:text-bg transition-colors" />
+                        </div>
+                        <div className="font-display text-sm font-bold text-text mb-2 group-hover:text-accent transition-colors">
+                          {cat.label}
+                        </div>
+                        <p className="text-muted font-light text-xs leading-relaxed flex-1">
+                          {cat.desc}
+                        </p>
+                        <div className="mt-4 font-mono text-[9px] tracking-widest uppercase text-accent/70 group-hover:text-accent transition-colors">
+                          Explore →
+                        </div>
+                      </motion.a>
                     ))}
                   </div>
-
-                  <div className="pt-4 border-t border-white/8 flex items-center justify-between">
-                    <span className="font-mono text-[9px] tracking-widest uppercase text-muted">Recommended</span>
+                  <div className="text-center">
                     <motion.a
-                      href="#contact"
-                      whileHover={{ x: 3 }}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-text hover:text-accent transition-colors"
+                      href="https://www.youtube.com/@certlab_SecuAI"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ y: -3 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                      className="inline-flex items-center gap-3 px-7 py-4 border border-red-500/40 hover:border-red-500 text-red-400 hover:text-red-300 font-mono text-[11px] font-medium tracking-widest uppercase transition-all rounded bg-red-500/5 hover:bg-red-500/10"
                     >
-                      {seg.package} <ChevronRight size={14} />
+                      <Youtube size={16} /> View YouTube Channel
                     </motion.a>
                   </div>
                 </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ───────── Projects ───────── */}
-      <section id="projects" className="py-28 md:py-36 relative z-10 border-y border-white/8 bg-surface/40">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="mb-16 md:mb-20 max-w-3xl"
-          >
-            <span className="font-mono text-[10px] tracking-[0.3em] text-accent uppercase mb-5 block">
-              // 04 — Projects
-            </span>
-            <h2 className="font-display text-4xl md:text-6xl font-bold text-text tracking-tight leading-[1.05]">
-              직접 개발·운영하는
-              <br />
-              <span className="text-gradient-accent">보안 프로덕트.</span>
-            </h2>
-          </motion.div>
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="border border-white/8 rounded-2xl overflow-hidden divide-y divide-white/8"
-          >
-            {portfolioProjects.map((project, idx) => (
-              <motion.div
-                key={idx}
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-                className="group relative grid md:grid-cols-[80px_1fr_auto] gap-6 items-center p-7 md:p-8 hover:bg-white/[0.03] transition-colors"
-              >
-                <div className="font-display text-4xl font-bold text-white/10 group-hover:text-accent/40 transition-colors">
-                  {String(idx + 1).padStart(2, '0')}
-                </div>
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <h4 className="font-display text-xl font-bold text-text group-hover:text-accent transition-colors">
-                      {project.name}
-                    </h4>
-                    <Layers className="w-4 h-4 text-muted group-hover:text-accent transition-colors" />
-                  </div>
-                  <p className="text-muted font-light text-sm leading-relaxed mb-3 max-w-2xl">{project.desc}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 bg-accent/5 border border-accent/20 text-[9px] font-mono font-medium text-muted uppercase tracking-tighter rounded"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <motion.a
-                  href="#contact"
-                  whileHover={{ x: 4 }}
-                  className="hidden md:inline-flex items-center gap-2 font-mono text-[10px] font-medium tracking-widest uppercase text-muted hover:text-accent transition-colors"
-                >
-                  Discuss <ArrowRight size={13} />
-                </motion.a>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ───────── Insights ───────── */}
-      <section id="insights" className="py-28 md:py-36 relative z-10">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="mb-16 md:mb-20 max-w-3xl"
-          >
-            <span className="font-mono text-[10px] tracking-[0.3em] text-accent uppercase mb-5 block">
-              // 05 — Insights
-            </span>
-            <h2 className="font-display text-4xl md:text-6xl font-bold text-text tracking-tight leading-[1.05]">
-              현장에서 검증된 지식만
-              <br />
-              <span className="text-gradient-accent">공유합니다.</span>
-            </h2>
-          </motion.div>
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-14"
-          >
-            {insightsCategories.map((cat, idx) => (
-              <motion.a
-                key={idx}
-                href="#"
-                variants={fadeUp}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-                whileHover={{ y: -4 }}
-                className="group card card-hover rounded-2xl p-5 text-left flex flex-col"
-              >
-                <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 border border-accent/20 mb-4 group-hover:bg-accent group-hover:border-accent transition-colors">
-                  <cat.icon className="w-5 h-5 text-accent group-hover:text-bg transition-colors" />
-                </div>
-                <div className="font-display text-sm font-bold text-text mb-2 group-hover:text-accent transition-colors">
-                  {cat.label}
-                </div>
-                <p className="text-muted font-light text-xs leading-relaxed flex-1">
-                  {cat.desc}
-                </p>
-                <div className="mt-4 font-mono text-[9px] tracking-widest uppercase text-accent/70 group-hover:text-accent transition-colors">
-                  Explore →
-                </div>
-              </motion.a>
-            ))}
-          </motion.div>
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <motion.a
-              href="https://www.youtube.com/@certlab_SecuAI"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-              className="inline-flex items-center gap-3 px-7 py-4 border border-red-500/40 hover:border-red-500 text-red-400 hover:text-red-300 font-mono text-[11px] font-medium tracking-widest uppercase transition-all rounded bg-red-500/5 hover:bg-red-500/10"
-            >
-              <Youtube size={16} /> View YouTube Channel
-            </motion.a>
-          </motion.div>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
