@@ -1,16 +1,19 @@
-# CERT Security Lab 🛡️
-> **Practical Security Architecture & Engineering based on Real-World CERT Experience**
-
-![CERT Security Lab Preview](https://raw.githubusercontent.com/wonseokjung/solopreneur-ai-agents/main/agents/kodari/assets/kodari_success.png)
+# CERT Lab 🛡️
+> **Productized Security for One-Person Teams — AI가 80%를 자동화하고, CERT 출신 대표가 Sign-off합니다**
 
 ## 🚀 Overview
-CERT Security Lab은 단순한 보안 점검을 넘어, 비즈니스의 지속 가능성을 보장하는 실전형 보안 아키텍처를 설계합니다. 정부 기관 CERT 팀에서의 사고 대응 노하우와 현대적인 엔지니어링 기술을 결합하여 '동작하는 보안'을 구현합니다.
+CERT Lab은 1인 보안 전문기업으로, 맨먼스 경쟁 대신 **상품화된 서비스(Productized Service)** 모델로 운영됩니다.
+오픈소스 도구(Wazuh · CyberStrike · ARTEX-ko · AiSOC · CoPilot)와 AI가 전체 업무의 80%를 자동화하고,
+대표자가 최종 검증과 리포트 보증(Sign-off) 20%만 수행합니다.
 
-## ✨ Key Features
-- **CERT 기반 실전 컨설팅**: 이론이 아닌 실무 데이터 기반의 침해사고 대응 및 취약점 진단.
-- **거버넌스 & 컴플라이언스**: ISMS-P 대응 및 ISO 27001 심사원 역량을 바탕으로 한 효율적인 인증 로드맵.
-- **보안 자동화 (SaaS Development)**: 보안 운영의 휴먼 에러를 제거하는 자체 SaaS 솔루션 개발.
-- **인터랙티브 포트폴리오**: 16년 경력의 핵심 정수를 한눈에 확인할 수 있는 프리미엄 UI.
+## ✨ Productized Services
+- **ISMS-P 상시 기술점검 구독** — Wazuh + CyberStrike + ARTEX-ko, 월 180~300만 원 (연간 계약 기준)
+- **72시간 턴어라운드 모의해킹 (PTaaS)** — CyberStrike + ARTEX-ko, 건당 250~450만 원 (1회 무료 이행점검 포함)
+- **비동기 AI 보안 주치의 (경량 MSSP)** — Wazuh + CoPilot + AiSOC, 월 50~80만 원
+- **폐쇄망 로컬 AI 보안 어플라이언스** — 로컬 LLM + CyberStrike + AiSOC, 구축 1,500만 원~ *(2차년도 확장, 사전 상담 접수 중)*
+- **퍼플팀 워크숍 & 구축 플레이북** — 전체 스택 Docker Compose 패키징, 교육/콘텐츠 판매 *(Add-on)*
+
+> `1`~`3`이 1차년도 주력 상품이며, 슬로건은 *"24시간 일하는 AI 보안 에이전트와 시니어 보안 전문가의 검증으로 완성하는 1/5 가격의 엔터프라이즈급 보안"* 입니다.
 
 ## 📬 문의 폼 → 텔레그램 알림
 
@@ -22,6 +25,9 @@ src/App.jsx  ──POST /api/inquiry──▶  worker/index.js  ──▶  worke
                                           │
                                           └── 그 외 경로 ──▶ env.ASSETS.fetch() (dist/ 정적 파일)
 ```
+
+> 문의 폼의 `service`(관심 상품) 필드는 선택 사항이며, 값이 있으면 텔레그램 메시지에
+> `관심 상품: ...`으로 함께 전달됩니다. 구버전 클라이언트는 `service` 없이도 정상 동작합니다.
 
 ### 구조
 
@@ -102,7 +108,7 @@ GitHub(main 브랜치) 푸시 시 **Workers Builds**가 자동으로 빌드·배
 - **Styling**: Tailwind CSS v4 (Modern Engine)
 - **Animation**: Framer Motion
 - **Icons**: Lucide React
-- **Inquiry**: Telegram Bot via Cloudflare Pages Functions
+- **Inquiry**: Telegram Bot via Cloudflare Workers
 
 ## 📦 Getting Started
 
@@ -133,4 +139,4 @@ npm run dev
 - **Portfolio**: [View Internal Summary](#) (Click 'View Portfolio' in the App)
 
 ---
-*© 2025 CERT Security Lab. Designed for Security Excellence.*
+*© 2026 CERT Security Lab. Designed for Security Excellence.*

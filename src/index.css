@@ -163,6 +163,10 @@
     background: rgba(34, 211, 238, 0.04);
   }
   .input-dark::placeholder { color: #6e7681; }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
 }
 
 /* ===== Animations ===== */

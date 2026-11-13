@@ -12,6 +12,7 @@ const TELEGRAM_CHAT_ID = '7220628007';
 const MAX_NAME = 120;
 const MAX_EMAIL = 254;
 const MAX_MESSAGE = 4000;
+const MAX_SERVICE = 120;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 3;
 
@@ -88,6 +89,7 @@ export async function handleInquiry(request, env) {
   const name = clean(payload?.name, MAX_NAME);
   const email = clean(payload?.email, MAX_EMAIL);
   const message = clean(payload?.message, MAX_MESSAGE);
+  const service = clean(payload?.service, MAX_SERVICE);
 
   if (!name || !email || !message) {
     return json({ error: 'missing_fields' }, 400);
@@ -97,15 +99,20 @@ export async function handleInquiry(request, env) {
     return json({ error: 'invalid_email' }, 400);
   }
 
-  const text = [
+  const lines = [
     '<b>📩 새로운 문의</b>',
     '',
     `<b>성함 / 기업명</b>: ${escapeHtml(name)}`,
     `<b>이메일</b>: ${escapeHtml(email)}`,
-    '',
-    '<b>문의 내용</b>',
-    escapeHtml(message),
-  ].join('\n');
+  ];
+
+  if (service) {
+    lines.push(`<b>관심 상품</b>: ${escapeHtml(service)}`);
+  }
+
+  lines.push('', '<b>문의 내용</b>', escapeHtml(message));
+
+  const text = lines.join('\n');
 
   let response;
   try {
