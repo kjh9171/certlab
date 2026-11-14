@@ -328,10 +328,10 @@ const App = () => {
   ];
 
   const portfolioProjects = [
-    { name: 'SyncCert', desc: 'ISMS-P 인증 관리와 대응 업무를 자동화하는 SaaS 플랫폼. 증적 수집부터 심사 대응까지 한 흐름으로 연결합니다.', tags: ['SaaS', 'Compliance', '증적 자동화'] },
-    { name: 'Audit PMS', desc: '전사 점검 프로세스를 표준화하고 추적하는 워크플로우 시스템. 다중 조직·다중 프로젝트를 한 화면에서 관리합니다.', tags: ['Workflow', 'Reporting', 'Multi-tenant'] },
-    { name: 'Intellex Black', desc: '독자 개발한 위협 인텔리전스 엔진. 수집·상관분석·관제를 하나의 파이프라인으로 묶습니다.', tags: ['Threat Intel', 'SOAR', 'Real-time'] },
-    { name: 'AI OWASP Top 10', desc: 'LLM·AI 모델의 보안 취약점을 진단하고 대응 가이드를 제공하는 레드팀 방법론 문서.', tags: ['AI Security', 'LLM', 'Red Teaming'] }
+    { name: 'Asset Inventory Auto', desc: '고객사 자산·서비스·계정을 자동 수집·매핑하는 인벤토리 엔진. 점검 범위 누락을 원천 차단합니다.', tags: ['Asset', 'Discovery', 'Automation'] },
+    { name: 'ISMS-P Evidence Collector', desc: '심사 증적을 자동 수집·정리·버전 관리하는 SaaS. 증적 준비 시간을 80% 단축합니다.', tags: ['Compliance', 'Evidence', 'SaaS'] },
+    { name: 'PT Report Generator', desc: '모의해킹 결과를 CWE 매핑·코드 수정 가이드까지 자동 생성하는 리포트 엔진. 72시간 내 납품을 실현합니다.', tags: ['Red Team', 'Reporting', 'CWE'] },
+    { name: 'ATT&CK Mapping Dashboard', desc: '탐지 경보를 MITRE ATT&CK 전술/기술로 자동 매핑하는 관제 대시보드. 공격 맥락을 한눈에 파악합니다.', tags: ['Detection', 'ATT&CK', 'SOC'] }
   ];
 
   const faqs = [
