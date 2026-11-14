@@ -1,5 +1,5 @@
 # CERT Lab 🛡️
-> **Productized Security for One-Person Teams — AI가 80%를 자동화하고, CERT 출신 대표가 Sign-off합니다**
+> **Productized Security for One-Person Teams — AI가 80%를 자동화하고, 보안전문가 대표가 Sign-off합니다**
 
 ## 🚀 Overview
 CERT Lab은 1인 보안 전문기업으로, 맨먼스 경쟁 대신 **상품화된 서비스(Productized Service)** 모델로 운영됩니다.

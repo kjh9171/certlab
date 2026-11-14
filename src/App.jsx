@@ -263,7 +263,7 @@ const App = () => {
       num: '04',
       icon: BadgeCheck,
       title: '전문가 최종 검증',
-      desc: 'CERT 출신 대표가 Critical/High 경보만 최종 검토하고 Sign-off합니다. 사람이 보는 것은 20%뿐입니다.'
+      desc: '보안전문가 대표가 Critical/High 경보만 최종 검토하고 Sign-off합니다. 사람이 보는 것은 20%뿐입니다.'
     },
     {
       num: '05',
@@ -425,7 +425,7 @@ const App = () => {
                     // Core Expertise Summary
                   </span>
                   <h3 className="font-display text-3xl md:text-4xl font-bold text-text tracking-tight">
-                    CERT 실전 사고대응, 그 자리에서 바로 실행합니다.
+                    보안 실전 사고대응, 그 자리에서 바로 실행합니다.
                   </h3>
                 </header>
 
@@ -435,7 +435,7 @@ const App = () => {
                       <h4 className="font-mono text-xs font-medium text-muted uppercase tracking-wider mb-4">Key Career Highlights</h4>
                       <ul className="space-y-3 text-sm text-muted leading-relaxed">
                         {[
-                          '정부 기관 CERT 팀 — 실전 침해 사고 대응 및 분석',
+                          '보안전문가 — 실전 침해 사고 대응 및 분석',
                           '보안 컨설팅 & 인프라 보안 아키텍처 설계',
                           'ISMS-P 대응 및 ISO 27001 인증 대응',
                           '보안 프로세스 자동화 및 SaaS 제품 개발 리드'
@@ -623,7 +623,7 @@ const App = () => {
               >
                 중소·중견기업(300인 미만)과 스타트업을 위한 상품화된 보안 서비스.
                 오픈소스와 AI가 보안 운영의 <span className="text-text font-medium">80%를 자동화</span>하고,
-                CERT 출신 시니어 전문가가 <span className="text-text font-medium">최종 검증(Sign-off) 20%</span>를 책임집니다.
+                보안전문가가 <span className="text-text font-medium">최종 검증(Sign-off) 20%</span>를 책임집니다.
                 <span className="text-text font-medium"> 24시간 일하는 AI 보안 에이전트</span>로
                 '1/5 가격의 엔터프라이즈급 보안'을 배달합니다.
               </motion.p>
@@ -1098,7 +1098,7 @@ const App = () => {
               <div className="space-y-5 text-base text-muted font-light leading-relaxed tracking-tight">
                 <p>
                   많은 기업들이 보안 인증을 받았음에도 실제 사고가 발생했을 때 대응하지 못하는 현실을 목격했습니다.
-                  저는 정부 기관 CERT 팀에서의{' '}
+                  저는 보안전문가로서 쌓은{' '}
                   <span className="text-text font-medium">실전 침해 사고 대응 경험</span>을 바탕으로,
                   서류상의 보안이 아닌 실제 공격을 막아낼 수 있는 아키텍처를 구축합니다.
                 </p>
