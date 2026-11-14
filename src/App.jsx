@@ -780,6 +780,9 @@ const App = () => {
               맨먼스(Man-Month) 경쟁을 하지 않습니다. 범위·납기·가격이 고정된 5가지 상품 중에서,
               우리 조직에 필요한 것만 선택하면 됩니다.
             </p>
+             <p className="font-mono text-[10px] tracking-widest uppercase text-dim mt-3">
+               * 표시된 금액은 예시이며 실제 견적은 상담·진단 범위에 따라 달라질 수 있습니다.
+             </p>
           </div>
 
           <div className="space-y-4">
@@ -856,7 +859,7 @@ const App = () => {
           <div className="mt-14">
             <div className="flex items-end justify-between mb-4">
               <h3 className="font-display text-lg md:text-xl font-bold text-text">상품 라인업 한눈에 보기</h3>
-              <span className="font-mono text-[9px] tracking-widest uppercase text-dim">* VAT 별도 · 01~03 1차년도 주력 · 04 2차년도 확장 · 05 Add-on</span>
+              <span className="font-mono text-[9px] tracking-widest uppercase text-dim">* VAT 별도 · 01~03 1차년도 주력 · 04 2차년도 확장 · 05 Add-on · 표시 금액은 예시이며 실제 견적은 상담 시 확정</span>
             </div>
             <div className="overflow-x-auto rounded-2xl border border-white/8">
               <table className="w-full min-w-[880px] text-left text-sm">
