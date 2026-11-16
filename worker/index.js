@@ -1,5 +1,4 @@
 import { handleContact } from './contact.js';
-import siteHtml from '../index.html';
 
 export default {
   async fetch(request, env) {
@@ -15,18 +14,9 @@ export default {
       return handleContact(request, env);
     }
 
-    if (url.pathname === '/') {
-      return new Response(siteHtml, {
-        headers: { 'Content-Type': 'text/html; charset=UTF-8' },
-      });
-    }
-
+    // 정적 파일(SPA) 서빙 — dist/index.html (SECULAB 사이트)
     if (env && env.ASSETS) {
-      try {
-        return await env.ASSETS.fetch(request);
-      } catch (e) {
-        // fall through
-      }
+      return env.ASSETS.fetch(request);
     }
 
     return new Response('Not Found', { status: 404 });
