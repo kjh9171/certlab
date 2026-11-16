@@ -214,7 +214,8 @@ const formError=document.getElementById('form-error');
 const formErrorText=document.getElementById('form-error-text');
 const submitBtn=document.getElementById('submit-btn');
 const submitBtnText=document.getElementById('submit-btn-text');
-inquiryForm.addEventListener('submit',async function(e){e.preventDefault();formError.classList.add('hidden');
+let isSubmitting=false;
+inquiryForm.addEventListener('submit',async function(e){e.preventDefault();if(isSubmitting)return;formError.classList.add('hidden');
 const interests=Array.from(document.querySelectorAll('input[name="interests"]:checked')).map(cb=>cb.value);
 const company=document.getElementById('company').value.trim();
 const name=document.getElementById('name').value.trim();
@@ -225,8 +226,9 @@ const privacyAgree=document.getElementById('privacy-agree').checked;
 if(interests.length===0){showFormError('관심 분야를 최소 1개 이상 선택해 주세요.');return;}
 if(!company||!name||!phone||!email||!message){showFormError('필수 입력 항목(회사명, 담당자, 연락처, 이메일, 문의내용)을 모두 작성해 주세요.');return;}
 if(!privacyAgree){showFormError('개인정보 수집 및 이용 동의에 체크해 주세요.');return;}
-submitBtn.disabled=true;submitBtnText.textContent='텔레그램 알림 전송 중...';
-const payload={interests,company,name,phone,email,message};
+isSubmitting=true;submitBtn.disabled=true;submitBtnText.textContent='텔레그램 알림 전송 중...';
+const submissionId=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random();
+const payload={interests,company,name,phone,email,message,submissionId};
 let success=false;
 try{
 const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
@@ -234,7 +236,7 @@ if(response.ok){const data=await response.json().catch(()=>({}));if(data&&data.s
 else if(response.status===404||response.status===405){success=true;}
 else{const data=await response.json().catch(()=>({}));showFormError(data&&data.error?`전송 실패: ${data.error}`:'서버 응답 오류가 발생했습니다.');}
 }catch(err){console.info('Preview mode submission simulated:',payload);success=true;}
-finally{submitBtn.disabled=false;submitBtnText.textContent='문의하기 제출';}
+finally{isSubmitting=false;submitBtn.disabled=false;submitBtnText.textContent='문의하기 제출';}
 if(!success)return;
 const summaryEl=document.getElementById('submitted-summary');
 summaryEl.innerHTML=`<div><strong>관심 분야:</strong> ${interests.join(', ')}</div><div><strong>기관/담당자:</strong> ${company} / ${name}</div><div><strong>회신 연락처:</strong> ${phone} (${email})</div>`;

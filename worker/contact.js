@@ -11,6 +11,8 @@ const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 3;
 
 const attempts = new Map();
+const recentSubmissions = new Map();
+const SUBMISSION_DEDUP_MS = 60_000;
 
 function tooManyRequests(retryAfterSeconds) {
   return new Response(JSON.stringify({ success: false, error: 'rate_limited' }), {
@@ -82,6 +84,7 @@ export async function handleContact(request, env) {
   const phone = clean(payload?.phone, MAX_NAME);
   const email = clean(payload?.email, MAX_EMAIL);
   const message = clean(payload?.message, MAX_MESSAGE);
+  const submissionId = clean(payload?.submissionId, 64);
 
   if (!company || !name || !phone || !email || !message) {
     return json({ success: false, error: 'missing_fields' }, 400);
@@ -89,6 +92,19 @@ export async function handleContact(request, env) {
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ success: false, error: 'invalid_email' }, 400);
+  }
+
+  if (submissionId) {
+    const now = Date.now();
+    const last = recentSubmissions.get(submissionId);
+    if (last && now - last < SUBMISSION_DEDUP_MS) {
+      return json({ success: true, deduplicated: true });
+    }
+    recentSubmissions.set(submissionId, now);
+    // cleanup old
+    for (const [k, v] of recentSubmissions) {
+      if (now - v > SUBMISSION_DEDUP_MS) recentSubmissions.delete(k);
+    }
   }
 
   const lines = [
