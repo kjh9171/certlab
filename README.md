@@ -1,142 +1,108 @@
-# CERT Lab 🛡️
-> **Productized Security for One-Person Teams — AI가 80%를 자동화하고, 보안전문가 대표가 Sign-off합니다**
+# CertLab vCISO
 
-## 🚀 Overview
-CERT Lab은 1인 보안 전문기업으로, 맨먼스 경쟁 대신 **상품화된 서비스(Productized Service)** 모델로 운영됩니다.
-오픈소스 도구(Wazuh · CyberStrike · ARTEX-ko · AiSOC · CoPilot)와 AI가 전체 업무의 80%를 자동화하고,
-대표자가 최종 검증과 리포트 보증(Sign-off) 20%만 수행합니다.
+중소기업·스타트업 대상 **구독형 vCISO(가상 정보보호최고책임자) 및 보안관리 대행** B2B 랜딩 페이지입니다.
+Cloudflare Workers 위에서 React + TypeScript로 렌더링되며, 상담 신청은 `/api/inquiry`로 접수됩니다.
 
-## ✨ Productized Services
-- **ISMS-P 상시 기술점검 구독** — Wazuh + CyberStrike + ARTEX-ko, 월 180~300만 원 (연간 계약 기준)
-- **72시간 턴어라운드 모의해킹 (PTaaS)** — CyberStrike + ARTEX-ko, 건당 250~450만 원 (1회 무료 이행점검 포함)
-- **비동기 AI 보안 주치의 (경량 MSSP)** — Wazuh + CoPilot + AiSOC, 월 50~80만 원
-- **폐쇄망 로컬 AI 보안 어플라이언스** — 로컬 LLM + CyberStrike + AiSOC, 구축 1,500만 원~ *(2차년도 확장, 사전 상담 접수 중)*
-- **퍼플팀 워크숍 & 구축 플레이북** — 전체 스택 Docker Compose 패키징, 교육/콘텐츠 판매 *(Add-on)*
+## Stack
 
-> `1`~`3`이 1차년도 주력 상품이며, 슬로건은 *"24시간 일하는 AI 보안 에이전트와 시니어 보안 전문가의 검증으로 완성하는 1/5 가격의 엔터프라이즈급 보안"* 입니다.
+- **Runtime**: Cloudflare Workers (Static Assets + Worker script)
+- **Frontend**: React 19, TypeScript(strict), Vite 8, Tailwind CSS v4
+- **Backend**: `worker/index.ts` (보안 헤더 미들웨어 + 라우팅), `worker/inquiry.ts` (검증·알림)
+- **Shared validation**: `shared/inquiry.ts` (프론트/백엔드 공통)
 
-## 📬 문의 폼 → 텔레그램 알림
-
-문의하기 폼의 `Send Inquiry` 버튼을 누르면 **Cloudflare Worker**가
-`worker/inquiry.js`를 통해 텔레그램으로 메시지를 전달합니다.
-
-```
-src/App.jsx  ──POST /api/inquiry──▶  worker/index.js  ──▶  worker/inquiry.js  ──▶  Telegram Bot API
-                                          │
-                                          └── 그 외 경로 ──▶ env.ASSETS.fetch() (dist/ 정적 파일)
-```
-
-> 문의 폼의 `service`(관심 상품) 필드는 선택 사항이며, 값이 있으면 텔레그램 메시지에
-> `관심 상품: ...`으로 함께 전달됩니다. 구버전 클라이언트는 `service` 없이도 정상 동작합니다.
-
-### 구조
-
-| 파일 | 역할 |
-| --- | --- |
-| `wrangler.jsonc` | Worker 배포 설정 (`main: worker/index.js`, `assets: dist/`) |
-| `worker/index.js` | 진입점. `/api/inquiry` 라우팅 + 정적 assets 서빙 |
-| `worker/inquiry.js` | 텔레그램 전송, 검증, rate limit |
-
-> ⚠️ 이 사이트는 **Cloudflare Pages가 아니라 Workers + Static Assets**로 배포됩니다
-> (Workers Builds). Pages Functions 방식의 `functions/` 디렉터리는 이 배포 방식에서
-> 실행되지 않기 때문에, 워커 스크립트(`main`) 없이 배포하면 `POST /api/inquiry`가
-> assets 서비스에 의해 **405** 로 응답되어 문의가 전달되지 않습니다.
-
-### 왜 서버 사이드가 필요한가
-
-봇 토큰을 React 코드(`import.meta.env.VITE_*`)에 넣으면 **Vite가 빌드 시점에
-토큰을 JS 번들에 문자열로 인라인**합니다. 이후 사이트 방문자는 모두 DevTools에서
-토큰을 읽어 Bot을 탈취할 수 있으므로 절대 그렇게 하면 안 됩니다.
-`worker/` 디렉터리는 Cloudflare 에지에서만 실행되는 서버 코드이므로 토큰이
-브라우저에 노출되지 않습니다. 저장소가 private이므로 코드에 넣어도 웹 방문자에게는
-노출되지 않지만, 저장소 접근 권한이 있는 사람은 토큰을 볼 수 있습니다.
-
-### 토큰 설정
-
-봇 토큰과 채팅 ID는 `worker/inquiry.js` 상단에 기본값으로 들어 있으며,
-코드가 그대로 동작합니다. Cloudflare 환경 변수를 설정하면 **해당 값이 우선**합니다.
-
-**Cloudflare 대시보드에서 (권장):**
-Settings → Environment variables → Add
-
-| Key | 값 |
-| --- | --- |
-| `TELEGRAM_TOKEN` | BotFather에게 발급받은 봇 토큰 |
-| `TELEGRAM_CHAT_ID` | 메시지를 받을 채팅(본인 DM) ID |
-
-**또는 CLI로:**
-```bash
-npx wrangler secret put TELEGRAM_TOKEN --name certlab
-npx wrangler secret put TELEGRAM_CHAT_ID --name certlab
-```
-
-### 로컬에서 Worker 테스트
-
-`npm run dev`(vite)로는 `/api/inquiry`가 동작하지 않습니다. Worker를 포함한
-실제 환경이 필요합니다.
+## Commands
 
 ```bash
-cp .dev.vars.example .dev.vars   # 값 채워서 입력 (이 파일은 커밋 금지)
-npm run dev:worker                # http://127.0.0.1:8789
-```
-
-> `.dev.vars`와 `.env*`는 `.gitignore`에 포함되어 있습니다.
-
-### 배포
-
-```bash
-npm run deploy   # = vite build && wrangler deploy
-```
-
-GitHub(main 브랜치) 푸시 시 **Workers Builds**가 자동으로 빌드·배포합니다.
-빌드 커맨드가 `npm run build`, 배포 커맨드가 `npx wrangler deploy`인지
-대시보드에서 확인하세요. (`wrangler.jsonc`가 있으면 워커 스크립트까지 함께 배포됩니다.)
-
-### 보호 장치
-
-공개 엔드포인트이므로 스팸 방지를 위해 다음을 적용했습니다.
-- IP 기준 **1분에 3회** 제한 (초과 시 `429` + `Retry-After`)
-- 필드 길이 상한, 이메일 형식 검증, 빈 값 거부
-- 사용자 입력 **HTML 이스케이프** 후 전송 (텔레그램 `parse_mode: HTML` 조작 방지)
-
-### 토큰 유출 시 대응
-
-토큰이 유출되었다면 BotFather에서 `/revoke` 로 즉시 무효화하고 새 토큰을 발급받으세요.
-
-## 🛠️ Tech Stack
-- **Core**: React 19, Vite 8
-- **Styling**: Tailwind CSS v4 (Modern Engine)
-- **Animation**: Framer Motion
-- **Icons**: Lucide React
-- **Inquiry**: Telegram Bot via Cloudflare Workers
-
-## 📦 Getting Started
-
-### Prerequisites
-- Node.js (Latest LTS recommended)
-- npm or yarn
-
-### Installation
-```bash
-# Repository 클론
-git clone https://github.com/kjh9171/certlab.git
-
-# 프로젝트 폴더 이동
-cd certlab
-
-# 의존성 설치
 npm install
+npm run dev          # Vite 개발 서버 (API 제외)
+npm run typecheck    # tsc --noEmit
+npm run build        # tsc --noEmit && vite build
+npm run dev:worker   # 빌드 후 wrangler dev (API 포함)
+npm run deploy       # 빌드 후 wrangler deploy
 ```
 
-### Development
+## Structure
+
+| Path | Role |
+| --- | --- |
+| `index.html` | SEO 메타태그, 폰트, React 진입점 |
+| `src/App.tsx` | 페이지 조립 및 상담 드로어 상태 |
+| `src/components/` | Header, Hero, Governance, Pillars, Workflow, Pricing, Contact, Footer |
+| `src/data/vcisoContent.ts` | 모든 카피·요금제·프로세스 데이터 |
+| `src/types/service.ts` | 콘텐츠 UI 타입 |
+| `shared/inquiry.ts` | 상담 페이로드 타입, 이메일/길이 검증, HTML 이스케이프 |
+| `worker/index.ts` | Worker 진입점, CSP/보안 헤더 주입 |
+| `worker/inquiry.ts` | `POST /api/inquiry` 핸들러, 레이트 리밋, 알림 전송 |
+
+## `POST /api/inquiry`
+
+요청:
+
+```json
+{
+  "company": "(주)알파랩",
+  "name": "김철수 CTO",
+  "email": "cto@alphalab.kr",
+  "phone": "010-1234-5678",
+  "plan": "Pro",
+  "message": "대기업 납품 보안점검표 대응 문의",
+  "privacyAgreed": true,
+  "website": ""
+}
+```
+
+정상 응답 (`200`):
+
+```json
+{
+  "success": true,
+  "message": "무료 간이 보안 진단 신청이 접수되었습니다. 영업일 기준 24시간 이내에 연락드리겠습니다."
+}
+```
+
+방어 동작:
+
+- `privacyAgreed !== true` → `400`
+- 이메일 형식 오류·필드 길이 초과·지원하지 않는 플랜 → `400`
+- 허니팟 `website` 값이 채워진 봇 요청 → 알림 없이 `200` 가짜 성공
+- 동일 IP 1분 내 5회 초과 → `429` + `Retry-After`
+- `<script>` 등 HTML 특수문자는 알림 전송 전 엔티티 이스케이프
+- 알림 채널 미설정 또는 전송 실패 → 접수 응답은 정상 반환 (`Promise.allSettled` + `ctx.waitUntil`)
+
+`/api/contact`는 하위 호환을 위해 같은 핸들러로 연결되어 있습니다.
+
+## Secrets (절대 코드에 하드코딩하지 않음)
+
 ```bash
-# 로컬 개발 서버 실행
-npm run dev
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put ALERT_TO_EMAIL
+npx wrangler secret put ALERT_FROM_EMAIL
+npx wrangler secret put WEBHOOK_URL
 ```
 
-## 📬 Contact
-- **Email**: [gimjonghwan319@gmail.com](mailto:gimjonghwan319@gmail.com)
-- **Portfolio**: [View Internal Summary](#) (Click 'View Portfolio' in the App)
+로컬에서는 `.dev.vars.example`을 `.dev.vars`로 복사해 사용합니다.
 
----
-*© 2026 CERT Security Lab. Designed for Security Excellence.*
+## Security headers
+
+`worker/index.ts`가 모든 응답에 다음을 주입합니다.
+
+- `Content-Security-Policy` (self + 허용된 폰트 CDN만)
+- `X-Frame-Options: DENY`
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Strict-Transport-Security: max-age=31536000; includeSubDomains`
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+
+`wrangler.jsonc`의 `assets.run_worker_first: true`로 정적 자산 요청도 Worker를 거치게 합니다.
+
+## Deployment
+
+`main` 브랜치 push 시 Workers Builds가 `npm run build` → `npx wrangler deploy`로 배포합니다.
+대상 도메인: `certlab.gimjonghwan319.workers.dev`
+
+## Contact
+
+- **Email**: gimjonghwan319@gmail.com
+- **Operator**: CertLab

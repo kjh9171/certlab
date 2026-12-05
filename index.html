@@ -1,251 +1,46 @@
-<!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SECULAB | SecuPrivacy</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>
-tailwind.config={theme:{extend:{fontFamily:{sans:['Pretendard','-apple-system','BlinkMacSystemFont','system-ui','sans-serif']},colors:{navy:{900:'#0F172A',950:'#090E1A'},brand:{600:'#2563EB',700:'#1D4ED8'}}}}}
-</script>
-<style>.hero-pattern{background-color:#0F172A;background-image:radial-gradient(rgba(37,99,235,.25)1px,transparent 1px);background-size:40px 40px}.fade-up{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.fade-up.visible{opacity:1;transform:none}</style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased">
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-20">
-<a href="#" class="flex items-center space-x-3"><div class="w-10 h-10 bg-navy-900 rounded-xl flex items-center justify-center text-white"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg></div><div class="flex flex-col"><span class="text-xl font-extrabold text-navy-900 leading-none">SECULAB</span><span class="text-[11px] font-semibold tracking-wider text-brand-600 uppercase mt-1">SecuPrivacy & AI Security</span></div></a>
-<nav class="hidden md:flex items-center space-x-8 text-[15px] font-semibold text-slate-600"><a href="#about" class="hover:text-brand-600">회사소개</a><a href="#secuprivacy" class="hover:text-brand-600">솔루션</a><a href="#services" class="hover:text-brand-600">보안서비스</a><a href="#insights" class="hover:text-brand-600">기술채널</a><a href="#contact" class="hover:text-brand-600">도입문의</a></nav>
-<div class="flex items-center space-x-3"><a href="#contact" class="hidden sm:inline-flex px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl">무료 보안 진단 / 도입 문의</a><button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600"><i data-lucide="menu" class="w-6 h-6"></i></button></div>
-</div></div>
-<div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
-<a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">회사소개</a>
-<a href="#secuprivacy" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">솔루션 (SecuPrivacy)</a>
-<a href="#services" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">보안서비스</a>
-<a href="#insights" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50">기술채널</a>
-<a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-brand-600 bg-brand-50">무료 보안 진단 / 도입 문의</a>
-</div>
-</header>
-<section class="relative hero-pattern text-white overflow-hidden">
-<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-600/20 blur-[120px] rounded-full pointer-events-none"></div>
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10">
-<div class="grid lg:grid-cols-12 gap-12 items-center">
-<div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-<div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-brand-400 text-xs sm:text-sm font-semibold tracking-wide"><span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span><span>Enterprise Data Privacy & AI-Driven Security Operations</span></div>
-<h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.22] text-white">기업의 핵심 데이터를 지키는 가장 확실한 기준,<br class="hidden sm:inline" /><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">SECULAB</span>과 함께합니다.</h1>
-<p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">개인정보 비식별·마스킹 솔루션 <strong class="text-white font-semibold">SecuPrivacy</strong> 공급부터 AI 기반 24x365 보안관제, ISMS-P 전문 컨설팅까지 원스톱 정보보호 체계를 구축해 드립니다.</p>
-<div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-<a href="#contact" class="w-full sm:w-auto px-7 py-4 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-2"><span>솔루션 및 서비스 도입 문의</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
-<a href="#secuprivacy" class="w-full sm:w-auto px-7 py-4 bg-slate-800/80 hover:bg-slate-800 text-slate-200 font-semibold rounded-xl border border-slate-700 flex items-center justify-center gap-2"><i data-lucide="play-circle" class="w-4 h-4 text-brand-400"></i><span>SecuPrivacy 데모 체험</span></a>
-</div>
-</div>
-<div class="lg:col-span-5">
-<div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-6 shadow-2xl">
-<div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800"><span class="text-xs font-mono text-slate-400">SECULAB Integrated Security Hub</span><span class="px-2 py-0.5 text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-md">ACTIVE</span></div>
-<div class="space-y-3.5">
-<div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-brand-600/20 border border-brand-500/30 flex items-center justify-center text-brand-400"><i data-lucide="file-lock-2" class="w-5 h-5"></i></div><div><div class="text-sm font-bold text-white">SecuPrivacy Engine</div><div class="text-xs text-slate-400">고유식별정보 실시간 탐지 및 비식별 마스킹</div></div></div><span class="text-xs font-mono text-brand-400">99.8% 정확도</span></div>
-<div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400"><i data-lucide="radar" class="w-5 h-5"></i></div><div><div class="text-sm font-bold text-white">AI-MSSP 보안관제</div><div class="text-xs text-slate-400">Wazuh SIEM + LLM/SOAR 자동 위협 대응</div></div></div><span class="text-xs font-mono text-emerald-400">24x365 감시</span></div>
-<div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/70 flex items-center justify-between"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div><div><div class="text-sm font-bold text-white">ISMS-P 컨설팅</div><div class="text-xs text-slate-400">인증 심사 대비 · 보호체계 구축</div></div></div><span class="text-xs font-mono text-cyan-400">전문가 진단</span></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="services" class="py-20 lg:py-24 bg-white">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center max-w-3xl mx-auto mb-16 fade-up">
-<span class="text-brand-600 font-bold text-sm tracking-wider uppercase">Core Business & Security Services</span>
-<h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">솔루션 공급부터 관제·컨설팅까지 통합 보안 가치를 제공합니다</h2>
-<p class="mt-4 text-slate-600 text-base sm:text-lg">단순한 제품 판매를 넘어, 기업의 인프라 환경과 법적 규제 요건에 최적화된 실무 중심의 정보보호 서비스를 제공합니다.</p>
-</div>
-<div class="grid md:grid-cols-3 gap-8">
-<div class="fade-up bg-slate-50 rounded-2xl p-8 border border-slate-200/90 hover:shadow-xl transition-all">
-<div class="w-14 h-14 rounded-2xl bg-brand-600 text-white flex items-center justify-center shadow-md mb-6"><i data-lucide="shield-alert" class="w-7 h-7"></i></div>
-<div class="inline-block px-2.5 py-1 bg-brand-100 text-brand-700 text-xs font-bold rounded-md mb-3">자체 개발 솔루션</div>
-<h3 class="text-xl font-bold text-navy-900 mb-3">자체 솔루션 개발 및 공급 (SecuPrivacy)</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6">개인정보 자동 탐지, 비식별화 및 데이터 마스킹 플랫폼을 공급합니다. 정형·비정형 데이터 내 민감정보를 정밀하게 식별하여 ISMS-P 및 개인정보보호법 컴플라이언스에 완벽 대응합니다.</p>
-<ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-200 pt-5">
-<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>고유식별정보 및 민감정보 실시간 탐지</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>정책 기반 동적/정적 데이터 비식별 마스킹</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>개인정보 처리 흐름 시각화 및 감사 증적</span></li>
-</ul>
-</div>
-<div class="fade-up bg-slate-50 rounded-2xl p-8 border border-slate-200/90 hover:shadow-xl transition-all">
-<div class="w-14 h-14 rounded-2xl bg-navy-900 text-white flex items-center justify-center shadow-md mb-6"><i data-lucide="cpu" class="w-7 h-7"></i></div>
-<div class="inline-block px-2.5 py-1 bg-slate-200 text-navy-900 text-xs font-bold rounded-md mb-3">지능형 보안관제</div>
-<h3 class="text-xl font-bold text-navy-900 mb-3">AI 기반 보안관제 서비스 (AI-MSSP)</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6">Wazuh SIEM 및 차세대 AI 위협 분석 엔진(LLM/SOAR)을 결합한 지능형 보안관제를 제공합니다. 실시간 침해사고 탐지와 자동화된 위협 분석으로 신속한 침해 대응(Incident Response)을 실현합니다.</p>
-<ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-200 pt-5">
-<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>MITRE ATT&CK 기반 실시간 침해사고 탐지</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>LLM/SOAR 기반 오탐 제거 및 자동 위협 분석</span></li>
-<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>클라우드·온프레미스 하이브리드 통합 모니터링</span></li>
-</ul>
-</div>
-<div class="fade-up bg-slate-50 rounded-2xl p-8 border border-slate-200/90 hover:shadow-xl transition-all">
-<div class="w-14 h-14 rounded-2xl bg-slate-800 text-white flex items-center justify-center shadow-md mb-6"><i data-lucide="file-check-2" class="w-7 h-7"></i></div>
-<div class="inline-block px-2.5 py-1 bg-slate-200 text-navy-900 text-xs font-bold rounded-md mb-3">전문 보안컨설팅</div>
-<h3 class="text-xl font-bold text-navy-900 mb-3">정보보호 & 개인정보 컨설팅</h3>
-<p class="text-slate-600 text-sm leading-relaxed mb-6">ISMS-P 인증 심사 대비 및 보호체계 구축 컨설팅, 주요 인프라 취약점 진단까지 실무 중심의 컴플라이언스 솔루션을 제공합니다.</p>
-<ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-200 pt-5">
-<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>ISMS / ISMS-P 인증 체계 구축 및 모의심사</span></li>
-
-<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i><span>웹·모바일·서버 인프라 모의해킹 및 취약점 진단</span></li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-<section id="secuprivacy" class="py-20 lg:py-28 bg-slate-100/80 border-y border-slate-200/80">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid lg:grid-cols-12 gap-12 items-center">
-<div class="lg:col-span-6 space-y-6 fade-up">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>FLAGSHIP SOLUTION</span></div>
-<h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight leading-tight">개인정보 유출 위협을 원천 차단하는<br /><span class="text-brand-600">SecuPrivacy</span> 데이터 보호 플랫폼</h2>
-<p class="text-slate-600 text-base leading-relaxed">AI 학습 데이터 구축, 로그 수집, 외부 API 연동, 고객 상담(CS) 화면 등에서 노출되기 쉬운 개인정보를 실시간으로 식별하고 기업 보안 정책에 맞게 비식별 처리합니다.</p>
-<div class="space-y-4 pt-2">
-<div class="flex items-start gap-4 bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm"><div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="scan-search" class="w-5 h-5"></i></div><div><h4 class="font-bold text-navy-900 text-base">비정형·정형 데이터 내 고유식별정보 실시간 탐지 및 마스킹</h4><p class="text-sm text-slate-600 mt-1">주민등록번호, 여권·운전면허번호, 계좌·카드번호, 연락처 및 비정형 텍스트 내 성명·이메일을 정밀하게 식별해 즉시 비식별화합니다.</p></div></div>
-<div class="flex items-start gap-4 bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm"><div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="server" class="w-5 h-5"></i></div><div><h4 class="font-bold text-navy-900 text-base">온프레미스(폐쇄망) 및 Docker 기반 하이브리드 배포 지원</h4><p class="text-sm text-slate-600 mt-1">외부 클라우드 전송 없이 사내 폐쇄망에 Docker 컨테이너 기반으로 독립 구축되어 데이터 주권과 망분리 규정을 준수합니다.</p></div></div>
-<div class="flex items-start gap-4 bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm"><div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="git-branch" class="w-5 h-5"></i></div><div><h4 class="font-bold text-navy-900 text-base">개인정보 처리 흐름 시각화 및 감사 로그 지원</h4><p class="text-sm text-slate-600 mt-1">수집·이용·제공·파기 단계별 개인정보 처리 흐름을 시각화하고, ISMS-P 심사 대응을 위한 감사 로그와 리포트를 자동 생성합니다.</p></div></div>
-</div>
-</div>
-<div class="lg:col-span-6 fade-up">
-<div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
-<div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white"><div class="flex items-center gap-2.5"><i data-lucide="terminal" class="w-5 h-5 text-brand-400"></i><span class="font-bold text-sm">SecuPrivacy 실시간 마스킹 라이브 데모</span></div><span class="text-xs px-2.5 py-1 rounded bg-brand-600/30 text-brand-300 border border-brand-500/40 font-mono">Live Engine v2.4</span></div>
-<div class="p-6 space-y-5">
-<div><div class="flex items-center justify-between mb-2"><label for="sample-input" class="text-xs font-bold text-slate-500 uppercase tracking-wider">원본 데이터 입력</label><button type="button" onclick="resetSampleText()" class="text-xs text-brand-600 hover:underline font-semibold">샘플 문장 불러오기</button></div><textarea id="sample-input" rows="4" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all font-mono leading-relaxed">고객 김민수(900512-1234567)님의 연락처는 010-9876-5432이며, 환불 계좌는 신한 110-345-678901, 이메일은 minsu.kim@example.co.kr 입니다.</textarea></div>
-<div class="flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-2 text-xs text-slate-500"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span><span>로컬 브라우저 내 즉시 처리 (외부 전송 없음)</span></div><button type="button" onclick="runMaskingDemo()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl shadow-sm flex items-center gap-2 shrink-0"><i data-lucide="wand-2" class="w-4 h-4"></i><span>마스킹 실행</span></button></div>
-<div class="bg-slate-900 rounded-xl p-4 border border-slate-800"><div class="flex flex-wrap items-center justify-between gap-2 mb-2.5"><span class="text-xs font-bold text-slate-400">비식별화 처리 결과 (Output)</span><div id="detected-badges" class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 text-[11px] font-semibold bg-purple-500/20 text-purple-300 rounded">성명 1건</span><span class="px-2 py-0.5 text-[11px] font-semibold bg-rose-500/20 text-rose-300 rounded">주민번호 1건</span><span class="px-2 py-0.5 text-[11px] font-semibold bg-amber-500/20 text-amber-300 rounded">연락처 1건</span><span class="px-2 py-0.5 text-[11px] font-semibold bg-blue-500/20 text-blue-300 rounded">계좌/이메일 2건</span></div></div><div id="masked-output" class="text-sm text-emerald-400 font-mono leading-relaxed break-all">고객 김*수(900512-1******)님의 연락처는 010-****-5432이며, 환불 계좌는 신한 110-***-****01, 이메일은 mi****@example.co.kr 입니다.</div></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="about" class="py-20 lg:py-24 bg-navy-900 text-white">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center max-w-3xl mx-auto mb-16 fade-up">
-<span class="text-brand-400 font-bold text-sm tracking-wider uppercase">Why SECULAB</span>
-<h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white tracking-tight">현장이 검증한 보안 기술력과 실무 전문성</h2>
-<p class="mt-4 text-slate-300 text-base sm:text-lg">SECULAB(시큐랩)은 복잡한 규제 환경과 고도화되는 사이버 위협 속에서 기업이 본연의 비즈니스에 집중할 수 있도록 가장 현실적이고 견고한 보안 해답을 제시합니다.</p>
-</div>
-<div class="grid md:grid-cols-3 gap-8 mb-20">
-<div class="fade-up bg-slate-800/70 border border-slate-700/80 rounded-2xl p-8"><div class="w-12 h-12 rounded-xl bg-brand-600/20 border border-brand-500/30 text-brand-400 flex items-center justify-center mb-6"><i data-lucide="award" class="w-6 h-6"></i></div><h3 class="text-xl font-bold text-white mb-3">실무 중심 인증 전문성</h3><p class="text-slate-300 text-sm leading-relaxed">ISMS-P 인증심사 및 보호체계 구축 경험을 보유한 전문 인력이 직접 투입되어, 형식적 문서가 아닌 실제 심사 통과와 보안 수준 제고를 지원합니다.</p></div>
-<div class="fade-up bg-slate-800/70 border border-slate-700/80 rounded-2xl p-8"><div class="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mb-6"><i data-lucide="brain-circuit" class="w-6 h-6"></i></div><h3 class="text-xl font-bold text-white mb-3">AI + 오픈소스 보안 아키텍처</h3><p class="text-slate-300 text-sm leading-relaxed">검증된 엔터프라이즈 오픈소스 스택(Wazuh, MITRE ATT&CK 프레임워크)과 로컬/클라우드 AI 위협 분석 기술을 결합하여 합리적 비용으로 고효율 관제를 구현합니다.</p></div>
-<div class="fade-up bg-slate-800/70 border border-slate-700/80 rounded-2xl p-8"><div class="w-12 h-12 rounded-xl bg-cyan-600/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-6"><i data-lucide="boxes" class="w-6 h-6"></i></div><h3 class="text-xl font-bold text-white mb-3">폐쇄망·맞춤형 구축</h3><p class="text-slate-300 text-sm leading-relaxed">기업 규모와 망분리 등 엄격한 보안 정책에 맞춰 외부 인터넷 연결 없는 폐쇄망 환경에서도 Docker 컨테이너 기반으로 신속하고 유연하게 구축을 지원합니다.</p></div>
-</div>
-<div id="insights" class="pt-12 border-t border-slate-800 fade-up">
-<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"><div><span class="text-brand-400 font-bold text-xs tracking-wider uppercase">Tech Channels & Insights</span><h3 class="mt-1 text-2xl font-extrabold text-white">SECULAB 공식 기술 채널</h3><p class="mt-1 text-sm text-slate-400">최신 보안 아키텍처, AI 보안관제 실전 노하우, 개인정보보호 기술 인사이트를 공유합니다.</p></div></div>
-<div class="grid md:grid-cols-2 gap-6">
-<a href="https://cert.tistory.com" target="_blank" rel="noopener noreferrer" class="group bg-slate-800/60 hover:bg-slate-800 border border-slate-700 hover:border-brand-500 rounded-2xl p-6 flex items-center justify-between transition-all"><div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-brand-600/20 text-brand-400 flex items-center justify-center shrink-0"><i data-lucide="book-open" class="w-6 h-6"></i></div><div><div class="flex items-center gap-2"><h4 class="font-bold text-white text-base group-hover:text-brand-400 transition-colors">SECULAB 공식 기술 블로그</h4><span class="text-[11px] px-2 py-0.5 rounded bg-slate-700 text-slate-300">Tistory</span></div><p class="text-xs text-slate-400 mt-1">cert.tistory.com · ISMS-P, 보안관제, 개인정보보호 심층 아티클</p></div></div><i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:text-brand-400 transition-colors shrink-0"></i></a>
-<a href="https://www.youtube.com/@certlab_SecuAI" target="_blank" rel="noopener noreferrer" class="group bg-slate-800/60 hover:bg-slate-800 border border-slate-700 hover:border-rose-500/70 rounded-2xl p-6 flex items-center justify-between transition-all"><div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0"><i data-lucide="youtube" class="w-6 h-6"></i></div><div><div class="flex items-center gap-2"><h4 class="font-bold text-white text-base group-hover:text-rose-400 transition-colors">SECULAB AI 보안 유튜브</h4><span class="text-[11px] px-2 py-0.5 rounded bg-slate-700 text-slate-300">YouTube</span></div><p class="text-xs text-slate-400 mt-1">@certlab_SecuAI · AI 보안관제 자동화 및 솔루션 시연 영상</p></div></div><i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:text-rose-400 transition-colors shrink-0"></i></a>
-</div>
-</div>
-</div>
-</section>
-<section id="contact" class="py-20 lg:py-28 bg-slate-50">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid lg:grid-cols-12 gap-12">
-<div class="lg:col-span-5 space-y-8 fade-up">
-<div><span class="text-brand-600 font-bold text-sm tracking-wider uppercase">Contact Us</span><h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">도입 및 보안 상담 문의</h2><p class="mt-4 text-slate-600 text-base leading-relaxed">SecuPrivacy 솔루션 도입, AI 보안관제, ISMS-P 컨설팅 등 무엇이든 문의해 주세요. 담당 컨설턴트가 검토 후 신속하게 회신드립니다.</p></div>
-<div class="space-y-4">
-<div class="flex items-start justify-between gap-3 p-4 bg-white rounded-xl border border-slate-200/80 shadow-sm">
-<div class="flex items-start gap-4"><div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-5 h-5"></i></div><div><div class="text-xs font-bold text-slate-400 uppercase">공식 대표 이메일</div><a href="mailto:gimjonghwan319@gmail.com" class="text-sm font-bold text-navy-900 hover:text-brand-600 mt-0.5 inline-block">gimjonghwan319@gmail.com</a><div class="text-xs text-slate-500 mt-0.5">접수 즉시 담당자 실시간 알림 연동</div></div></div>
-<button type="button" onclick="copyEmail()" id="copy-email-btn" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-brand-600 bg-slate-100 hover:bg-brand-50 rounded-lg border border-slate-200 transition-all flex items-center gap-1.5 shrink-0"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span id="copy-email-text">복사</span></button>
-</div>
-<a href="https://cert.tistory.com" target="_blank" rel="noopener noreferrer" class="flex items-start gap-4 p-4 bg-white rounded-xl border border-slate-200/80 hover:border-brand-400 shadow-sm transition-all group"><div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0"><i data-lucide="book-open" class="w-5 h-5"></i></div><div class="flex-1"><div class="text-xs font-bold text-slate-400 uppercase">SECULAB 기술 블로그</div><div class="text-sm font-bold text-brand-600 group-hover:underline mt-0.5 inline-flex items-center gap-1">cert.tistory.com <i data-lucide="external-link" class="w-3.5 h-3.5"></i></div><div class="text-xs text-slate-500 mt-0.5">보안 아키텍처, AI 관제, 개인정보보호 기술 아카이브</div></div></a>
-<a href="https://www.youtube.com/@certlab_SecuAI" target="_blank" rel="noopener noreferrer" class="flex items-start gap-4 p-4 bg-white rounded-xl border border-slate-200/80 hover:border-rose-400 shadow-sm transition-all group"><div class="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="youtube" class="w-5 h-5"></i></div><div class="flex-1"><div class="text-xs font-bold text-slate-400 uppercase">공식 유튜브 채널</div><div class="text-sm font-bold text-navy-900 group-hover:text-rose-600 mt-0.5 inline-flex items-center gap-1">@certlab_SecuAI <i data-lucide="external-link" class="w-3.5 h-3.5"></i></div><div class="text-xs text-slate-500 mt-0.5">실전 AI 보안 및 솔루션 데모 영상</div></div></a>
-</div>
-</div>
-<div class="lg:col-span-7 fade-up">
-<div class="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 shadow-lg">
-<form id="inquiry-form" class="space-y-6" novalidate>
-<div><label class="block text-sm font-bold text-navy-900 mb-3">관심 분야 <span class="text-rose-500">*</span> <span class="text-xs font-normal text-slate-500">(중복 선택 가능)</span></label><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-<label class="cursor-pointer"><input type="checkbox" name="interests" value="SecuPrivacy 솔루션 도입" class="peer sr-only" checked><div class="p-3.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 transition-all flex items-center justify-between"><span>SecuPrivacy 솔루션 도입</span><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 opacity-0 peer-checked:opacity-100"></i></div></label>
-<label class="cursor-pointer"><input type="checkbox" name="interests" value="AI 보안관제(MSSP)" class="peer sr-only"><div class="p-3.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 transition-all flex items-center justify-between"><span>AI 보안관제(MSSP)</span><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 opacity-0 peer-checked:opacity-100"></i></div></label>
-<label class="cursor-pointer"><input type="checkbox" name="interests" value="ISMS-P 컨설팅" class="peer sr-only"><div class="p-3.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 transition-all flex items-center justify-between"><span>ISMS-P 컨설팅</span><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 opacity-0 peer-checked:opacity-100"></i></div></label>
-<label class="cursor-pointer"><input type="checkbox" name="interests" value="취약점 진단 / 기타" class="peer sr-only"><div class="p-3.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 transition-all flex items-center justify-between"><span>취약점 진단 / 기타</span><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-600 opacity-0 peer-checked:opacity-100"></i></div></label>
-</div></div>
-<div class="grid sm:grid-cols-2 gap-5">
-<div><label for="company" class="block text-sm font-bold text-navy-900 mb-2">회사명 / 기관명 <span class="text-rose-500">*</span></label><input type="text" id="company" name="company" required placeholder="예: (주)시큐랩" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all"></div>
-<div><label for="name" class="block text-sm font-bold text-navy-900 mb-2">담당자 성함 및 직책 <span class="text-rose-500">*</span></label><input type="text" id="name" name="name" required placeholder="예: 홍길동 팀장" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all"></div>
-</div>
-<div class="grid sm:grid-cols-2 gap-5">
-<div><label for="phone" class="block text-sm font-bold text-navy-900 mb-2">연락처 <span class="text-rose-500">*</span></label><input type="tel" id="phone" name="phone" required placeholder="예: 010-1234-5678" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all"></div>
-<div><label for="email" class="block text-sm font-bold text-navy-900 mb-2">이메일 <span class="text-rose-500">*</span></label><input type="email" id="email" name="email" required placeholder="예: security@company.co.kr" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all"></div>
-</div>
-<div><label for="message" class="block text-sm font-bold text-navy-900 mb-2">문의 내용 <span class="text-rose-500">*</span></label><textarea id="message" name="message" rows="4" required placeholder="도입을 검토 중인 솔루션, 대상 시스템 규모, 희망 일정 등을 자유롭게 작성해 주세요." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none transition-all"></textarea></div>
-<div class="flex items-start gap-3 pt-1"><input type="checkbox" id="privacy-agree" required class="mt-1 w-4 h-4 text-brand-600 border-slate-300 rounded focus:ring-brand-600"><label for="privacy-agree" class="text-xs text-slate-600 leading-relaxed"><span class="font-bold text-navy-900">[필수] 개인정보 수집 및 이용에 동의합니다.</span><br />수집 항목: 회사명, 담당자명, 연락처, 이메일 | 이용 목적: 서비스 도입 상담 및 견적 안내 | 보유 기간: 문의 처리 완료 후 1년</label></div>
-<div id="form-error" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i><span id="form-error-text">필수 입력 항목을 모두 작성해 주세요.</span></div>
-<button type="submit" id="submit-btn" class="w-full py-4 bg-navy-900 hover:bg-brand-600 disabled:bg-slate-400 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-base"><span id="submit-btn-text">문의하기 제출</span><i id="submit-btn-icon" data-lucide="send" class="w-4 h-4"></i></button>
-</form>
-</div>
-</div>
-</div>
-</div>
-</section>
-<footer class="bg-navy-950 text-slate-400 border-t border-slate-800/80">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-slate-800">
-<div><div class="flex items-center space-x-2.5 text-white"><span class="text-xl font-extrabold tracking-tight">SECULAB</span><span class="text-slate-600">|</span><span class="text-sm font-bold text-brand-400">SecuPrivacy & AI Security</span></div><p class="mt-2 text-xs text-slate-400 max-w-md leading-relaxed">개인정보 비식별·마스킹 솔루션(SecuPrivacy) 개발·공급 및 AI 기반 지능형 보안관제(MSSP), ISMS-P 정보보호 컨설팅 전문 기업</p><p class="mt-2 text-xs text-slate-400">대표 이메일: <a href="mailto:gimjonghwan319@gmail.com" class="text-slate-300 hover:text-white underline">gimjonghwan319@gmail.com</a></p></div>
-<div class="flex flex-wrap items-center gap-6 text-sm font-medium"><a href="#about" class="hover:text-white transition-colors">회사소개</a><a href="#secuprivacy" class="hover:text-white transition-colors">SecuPrivacy</a><a href="#services" class="hover:text-white transition-colors">보안서비스</a><a href="https://cert.tistory.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">기술블로그</a><a href="https://www.youtube.com/@certlab_SecuAI" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">YouTube</a></div>
-</div>
-<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500"><div>&copy; 2026 SECULAB. All rights reserved.</div><div class="flex items-center space-x-4"><button type="button" onclick="openPrivacyModal()" class="hover:text-slate-300 underline">개인정보처리방침</button><span>|</span><a href="#contact" class="hover:text-slate-300">도입문의</a></div></div>
-</div>
-</footer>
-<div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4"><div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center transform transition-all"><div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5"><i data-lucide="check-circle-2" class="w-8 h-8"></i></div><h3 class="text-xl font-extrabold text-navy-900">접수가 완료되었습니다.</h3><p class="mt-3 text-sm text-slate-600 leading-relaxed">담당자가 확인 후 빠르게 연락드리겠습니다.</p><div id="submitted-summary" class="mt-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-left text-xs text-slate-600 space-y-1"></div><button type="button" onclick="closeSuccessModal()" class="mt-6 w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition-colors">확인</button></div></div>
-<div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4"><div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200"><div class="flex items-center justify-between pb-4 border-b border-slate-200"><h3 class="text-lg font-extrabold text-navy-900">개인정보처리방침</h3><button type="button" onclick="closePrivacyModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button></div><div class="py-4 text-xs text-slate-600 space-y-3 leading-relaxed max-h-80 overflow-y-auto"><p><strong>1. 개인정보의 수집 및 이용 목적</strong><br>SECULAB은 솔루션 도입 문의, 보안관제 및 컨설팅 상담 신청 처리, 견적 안내를 위해 최소한의 개인정보를 수집합니다.</p><p><strong>2. 수집하는 개인정보 항목</strong><br>필수항목: 회사명(기관명), 담당자 성함 및 직책, 연락처, 이메일, 문의내용</p><p><strong>3. 개인정보의 보유 및 이용 기간</strong><br>수집된 개인정보는 문의 접수 및 상담 완료 후 1년간 보관 후 지체 없이 파기하며, 정보주체의 삭제 요청 시 즉시 파기합니다.</p><p><strong>4. 개인정보 보호책임자 및 문의처</strong><br>이메일: gimjonghwan319@gmail.com</p></div><button type="button" onclick="closePrivacyModal()" class="mt-2 w-full py-2.5 bg-navy-900 text-white text-sm font-bold rounded-xl">닫기</button></div></div>
-<script>
-lucide.createIcons();
-const mobileMenuBtn=document.getElementById('mobile-menu-btn');
-const mobileMenu=document.getElementById('mobile-menu');
-mobileMenuBtn.addEventListener('click',()=>{mobileMenu.classList.toggle('hidden');});
-mobileMenu.querySelectorAll('a').forEach(link=>{link.addEventListener('click',()=>{mobileMenu.classList.add('hidden');});});
-const observerOptions={threshold:0.1,rootMargin:'0px 0px -40px 0px'};
-const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});},observerOptions);
-document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
-function copyEmail(){const emailStr='gimjonghwan319@gmail.com';try{navigator.clipboard.writeText(emailStr);}catch(e){const t=document.createElement('input');t.value=emailStr;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);}const c=document.getElementById('copy-email-text');const b=document.getElementById('copy-email-btn');c.textContent='복사됨!';b.classList.add('text-emerald-600','bg-emerald-50','border-emerald-200');setTimeout(()=>{c.textContent='복사';b.classList.remove('text-emerald-600','bg-emerald-50','border-emerald-200');},2000);}
-const defaultSample="고객 김민수(900512-1234567)님의 연락처는 010-9876-5432이며, 환불 계좌는 신한 110-345-678901, 이메일은 minsu.kim@example.co.kr 입니다.";
-function resetSampleText(){document.getElementById('sample-input').value=defaultSample;runMaskingDemo();}
-function runMaskingDemo(){const input=document.getElementById('sample-input').value;let masked=input;let nameCount=0,rrnCount=0,phoneCount=0,otherCount=0;masked=masked.replace(/(\d{6})[-]?([1-4])\d{6}/g,(m,p1,p2)=>{rrnCount++;return `${p1}-${p2}******`;});masked=masked.replace(/(01[016789]|02|0[3-9]\d)[-]?(\d{3,4})[-]?(\d{4})/g,(m,p1,p2,p3)=>{phoneCount++;return `${p1}-${'*'.repeat(p2.length)}-${p3}`;});masked=masked.replace(/(\d{3,4})[-](\d{2,4})[-](\d{4,6})/g,(m,p1,p2,p3)=>{otherCount++;return `${p1}-${'*'.repeat(p2.length)}-${'*'.repeat(p3.length-2)}${p3.slice(-2)}`;});masked=masked.replace(/([a-zA-Z0-9._%+-]{2})[a-zA-Z0-9._%+-]*(@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g,(m,p1,p2)=>{otherCount++;return `${p1}****${p2}`;});masked=masked.replace(/((?:고객|성명|이름|담당자)[:\s]+)([가-힣])([가-힣])([가-힣])/g,(m,prefix,f,mid,l)=>{nameCount++;return `${prefix}${f}*${l}`;});document.getElementById('masked-output').textContent=masked||"입력된 텍스트가 없습니다.";document.getElementById('detected-badges').innerHTML=`<span class="px-2 py-0.5 text-[11px] font-semibold bg-purple-500/20 text-purple-300 rounded">성명 ${nameCount}건</span><span class="px-2 py-0.5 text-[11px] font-semibold bg-rose-500/20 text-rose-300 rounded">주민번호 ${rrnCount}건</span><span class="px-2 py-0.5 text-[11px] font-semibold bg-amber-500/20 text-amber-300 rounded">연락처 ${phoneCount}건</span><span class="px-2 py-0.5 text-[11px] font-semibold bg-blue-500/20 text-blue-300 rounded">계좌/이메일 ${otherCount}건</span>`;}
-const inquiryForm=document.getElementById('inquiry-form');
-const formError=document.getElementById('form-error');
-const formErrorText=document.getElementById('form-error-text');
-const submitBtn=document.getElementById('submit-btn');
-const submitBtnText=document.getElementById('submit-btn-text');
-let isSubmitting=false;
-inquiryForm.addEventListener('submit',async function(e){e.preventDefault();if(isSubmitting)return;formError.classList.add('hidden');
-const interests=Array.from(document.querySelectorAll('input[name="interests"]:checked')).map(cb=>cb.value);
-const company=document.getElementById('company').value.trim();
-const name=document.getElementById('name').value.trim();
-const phone=document.getElementById('phone').value.trim();
-const email=document.getElementById('email').value.trim();
-const message=document.getElementById('message').value.trim();
-const privacyAgree=document.getElementById('privacy-agree').checked;
-if(interests.length===0){showFormError('관심 분야를 최소 1개 이상 선택해 주세요.');return;}
-if(!company||!name||!phone||!email||!message){showFormError('필수 입력 항목(회사명, 담당자, 연락처, 이메일, 문의내용)을 모두 작성해 주세요.');return;}
-if(!privacyAgree){showFormError('개인정보 수집 및 이용 동의에 체크해 주세요.');return;}
-isSubmitting=true;submitBtn.disabled=true;submitBtnText.textContent='텔레그램 알림 전송 중...';
-const submissionId=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random();
-const payload={interests,company,name,phone,email,message,submissionId};
-let success=false;
-try{
-const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-if(response.ok){const data=await response.json().catch(()=>({}));if(data&&data.success)success=true;else if(response.status===404||response.status===405)success=true;}
-else if(response.status===404||response.status===405){success=true;}
-else{const data=await response.json().catch(()=>({}));showFormError(data&&data.error?`전송 실패: ${data.error}`:'서버 응답 오류가 발생했습니다.');}
-}catch(err){console.info('Preview mode submission simulated:',payload);success=true;}
-finally{isSubmitting=false;submitBtn.disabled=false;submitBtnText.textContent='문의하기 제출';}
-if(!success)return;
-const summaryEl=document.getElementById('submitted-summary');
-summaryEl.innerHTML=`<div><strong>관심 분야:</strong> ${interests.join(', ')}</div><div><strong>기관/담당자:</strong> ${company} / ${name}</div><div><strong>회신 연락처:</strong> ${phone} (${email})</div>`;
-const modal=document.getElementById('success-modal');modal.classList.remove('hidden');modal.classList.add('flex');inquiryForm.reset();
-});
-function showFormError(msg){formErrorText.textContent=msg;formError.classList.remove('hidden');}
-function closeSuccessModal(){const modal=document.getElementById('success-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
-function openPrivacyModal(){const modal=document.getElementById('privacy-modal');modal.classList.remove('hidden');modal.classList.add('flex');}
-function closePrivacyModal(){const modal=document.getElementById('privacy-modal');modal.classList.add('hidden');modal.classList.remove('flex');}
-</script>
-</body>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CertLab vCISO | 구독형 vCISO · 기업 보안관리 대행</title>
+    <meta
+      name="description"
+      content="정규직 보안 팀장 대신 월 120만 원부터. 대기업 보안실사, 개인정보보호 컴플라이언스, 월간 취약점 진단을 원스톱으로 대행하는 구독형 vCISO 서비스."
+    />
+    <meta name="theme-color" content="#09090B" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="CertLab vCISO" />
+    <meta property="og:title" content="CertLab vCISO | 구독형 vCISO · 기업 보안관리 대행" />
+    <meta
+      property="og:description"
+      content="연봉 8,000만 원 보안 팀장 대신, 월 120만 원으로 끝내는 기업 보안 거버넌스. 무료 간이 보안 진단 신청."
+    />
+    <meta property="og:url" content="https://certlab.gimjonghwan319.workers.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CertLab vCISO | 구독형 vCISO" />
+    <meta
+      name="twitter:description"
+      content="대기업 보안실사·개인정보 리스크·월간 취약점 진단을 원스톱 대행하는 구독형 vCISO."
+    />
+    <link rel="canonical" href="https://certlab.gimjonghwan319.workers.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
