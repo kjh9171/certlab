@@ -71,7 +71,7 @@ export function Header({ navItems, onOpenContact }: HeaderProps) {
           <button
             type="button"
             onClick={handleContact}
-            className="hidden min-h-10 items-center border border-line-strong px-4 text-[12px] font-semibold transition-colors duration-300 hover:border-white/50 hover:bg-white/5 sm:inline-flex"
+            className="hidden min-h-10 items-center border border-line-strong px-4 text-[12px] font-semibold text-fg transition-colors duration-300 hover:border-white/50 hover:bg-white/5 hover:text-fg sm:inline-flex"
           >
             무료 간이 진단 신청
           </button>
@@ -125,7 +125,7 @@ export function Header({ navItems, onOpenContact }: HeaderProps) {
           <button
             type="button"
             onClick={handleContact}
-            className="mt-4 flex min-h-11 items-center justify-center bg-fg px-4 text-[12px] font-bold text-ink"
+            className="mt-4 flex min-h-11 items-center justify-center bg-fg px-4 text-[12px] font-bold text-ink transition-colors duration-300 hover:bg-zinc-200 hover:text-ink"
           >
             무료 간이 진단 신청
           </button>

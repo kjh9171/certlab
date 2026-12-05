@@ -8,11 +8,15 @@ export interface AssetFetcher {
 export interface Env {
   ASSETS?: AssetFetcher;
   TELEGRAM_BOT_TOKEN?: string;
+  /** @deprecated Legacy alias used by the previous deployment. */
+  TELEGRAM_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   RESEND_API_KEY?: string;
   ALERT_TO_EMAIL?: string;
   ALERT_FROM_EMAIL?: string;
   WEBHOOK_URL?: string;
+  /** Optional bearer token for GET /api/health when set. */
+  DIAGNOSTIC_TOKEN?: string;
 }
 
 export interface ExecutionContext {
@@ -51,7 +55,7 @@ function checkRateLimit(ip: string): number {
 }
 
 function json(
-  body: InquiryApiResponse,
+  body: unknown,
   status = 200,
   extraHeaders: Record<string, string> = {},
 ): Response {
@@ -98,12 +102,40 @@ async function sendGenericWebhook(
   }
 }
 
+function getTelegramCredentials(env: Env): { token?: string; chatId?: string } {
+  return {
+    token: env.TELEGRAM_BOT_TOKEN ?? env.TELEGRAM_TOKEN,
+    chatId: env.TELEGRAM_CHAT_ID,
+  };
+}
+
+function readTelegramError(detail: string): string {
+  try {
+    const parsed: unknown = JSON.parse(detail);
+    if (typeof parsed === 'object' && parsed !== null) {
+      const description = (parsed as Record<string, unknown>).description;
+      if (typeof description === 'string') return description;
+    }
+  } catch {
+    // The response was not JSON; fall back to the raw body.
+  }
+  return detail;
+}
+
 async function sendTelegramAlert(
   env: Env,
   data: SanitizedInquiry,
   clientIp: string,
 ): Promise<void> {
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
+  const { token, chatId } = getTelegramCredentials(env);
+
+  if (!token || !chatId) {
+    console.error(
+      '[Telegram Config Missing] TELEGRAM_BOT_TOKEN (or TELEGRAM_TOKEN) and TELEGRAM_CHAT_ID must be set in the Workers environment.',
+      { hasToken: Boolean(token), hasChatId: Boolean(chatId) },
+    );
+    return;
+  }
 
   const text = [
     '🛡️ <b>[CertLab vCISO] 신규 무료 진단/상담 접수</b>',
@@ -119,23 +151,24 @@ async function sendTelegramAlert(
   ].join('\n');
 
   try {
-    const response = await fetch(
-      `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: env.TELEGRAM_CHAT_ID,
-          text,
-          parse_mode: 'HTML',
-          disable_web_page_preview: true,
-        }),
-      },
-    );
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      }),
+    });
 
     if (!response.ok) {
       const detail = await response.text().catch(() => '');
-      console.error('[Telegram Alert Error]', response.status, detail);
+      console.error(
+        '[Telegram Alert Error]',
+        response.status,
+        readTelegramError(detail),
+      );
     }
   } catch (error) {
     console.error('[Telegram Unreachable]', error);
@@ -194,6 +227,80 @@ async function sendResendEmailAlert(
   } catch (error) {
     console.error('[Resend Unreachable]', error);
   }
+}
+
+export interface NotificationStatus {
+  telegram: {
+    configured: boolean;
+    hasToken: boolean;
+    hasChatId: boolean;
+  };
+  resend: {
+    configured: boolean;
+    hasApiKey: boolean;
+    hasRecipient: boolean;
+  };
+  webhook: {
+    configured: boolean;
+  };
+}
+
+export interface HealthResponse extends InquiryApiResponse {
+  notifications: NotificationStatus;
+  timestamp: string;
+}
+
+export function getNotificationStatus(env: Env): NotificationStatus {
+  const { token, chatId } = getTelegramCredentials(env);
+
+  return {
+    telegram: {
+      configured: Boolean(token && chatId),
+      hasToken: Boolean(token),
+      hasChatId: Boolean(chatId),
+    },
+    resend: {
+      configured: Boolean(env.RESEND_API_KEY && env.ALERT_TO_EMAIL),
+      hasApiKey: Boolean(env.RESEND_API_KEY),
+      hasRecipient: Boolean(env.ALERT_TO_EMAIL),
+    },
+    webhook: {
+      configured: Boolean(env.WEBHOOK_URL),
+    },
+  };
+}
+
+/**
+ * GET /api/health
+ *
+ * Reports which notification channels are configured without exposing any
+ * secret values. When DIAGNOSTIC_TOKEN is set, callers must send
+ * `Authorization: Bearer <token>`.
+ */
+export function handleHealth(request: Request, env: Env): Response {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return json(
+      { success: false, message: '허용되지 않은 HTTP 메서드입니다.' },
+      405,
+      { Allow: 'GET, HEAD' },
+    );
+  }
+
+  if (env.DIAGNOSTIC_TOKEN) {
+    const authorization = request.headers.get('Authorization') ?? '';
+    if (authorization !== `Bearer ${env.DIAGNOSTIC_TOKEN}`) {
+      return json({ success: false, message: '진단 엔드포인트 인증이 필요합니다.' }, 401);
+    }
+  }
+
+  const body: HealthResponse = {
+    success: true,
+    message: 'ok',
+    notifications: getNotificationStatus(env),
+    timestamp: new Date().toISOString(),
+  };
+
+  return json(body);
 }
 
 export async function handleInquiry(

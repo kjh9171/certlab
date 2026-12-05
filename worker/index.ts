@@ -1,4 +1,4 @@
-import { handleInquiry } from './inquiry';
+import { handleHealth, handleInquiry } from './inquiry';
 import type { Env, ExecutionContext } from './inquiry';
 
 const CONTENT_SECURITY_POLICY = [
@@ -40,6 +40,10 @@ function withSecurityHeaders(response: Response): Response {
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname === '/api/health') {
+      return withSecurityHeaders(handleHealth(request, env));
+    }
 
     if (url.pathname === '/api/inquiry' || url.pathname === '/api/contact') {
       return withSecurityHeaders(await handleInquiry(request, env, ctx));

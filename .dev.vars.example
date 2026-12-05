@@ -5,8 +5,11 @@
 # 정상 접수 응답을 반환하며 런타임 크래시가 발생하지 않습니다.
 
 # 1) Telegram (@BotFather 발급)
-TELEGRAM_BOT_TOKEN=
-TELEGRAM_CHAT_ID=
+TELEGRAM_BOT_TOKEN=8588182918:AAEol3-7WCPU22020bhwsdgFMjUSTNGTqCo
+TELEGRAM_CHAT_ID=7220628007
+
+# 구버전 배포에서 사용하던 별칭 (TELEGRAM_BOT_TOKEN이 없을 때만 사용)
+
 
 # 2) Resend 이메일 (https://resend.com)
 RESEND_API_KEY=
@@ -15,3 +18,7 @@ ALERT_FROM_EMAIL="CertLab vCISO <onboarding@resend.dev>"
 
 # 3) 범용 웹훅 (Slack/Discord/자체 수신 서버 등)
 WEBHOOK_URL=
+
+# 4) GET /api/health 진단 엔드포인트 보호용 (선택)
+# 설정하면 Authorization: Bearer <값> 헤더가 있어야 상태를 조회할 수 있습니다.
+DIAGNOSTIC_TOKEN=

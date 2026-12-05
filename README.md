@@ -71,6 +71,36 @@ npm run deploy       # 빌드 후 wrangler deploy
 
 `/api/contact`는 하위 호환을 위해 같은 핸들러로 연결되어 있습니다.
 
+### `GET /api/health`
+
+알림 채널 설정 여부만 노출하는 진단 엔드포인트입니다. 토큰 값은 절대 반환하지 않습니다.
+
+```json
+{
+  "success": true,
+  "message": "ok",
+  "notifications": {
+    "telegram": { "configured": true, "hasToken": true, "hasChatId": true },
+    "resend": { "configured": false, "hasApiKey": false, "hasRecipient": false },
+    "webhook": { "configured": false }
+  },
+  "timestamp": "2026-12-06T00:00:00.000Z"
+}
+```
+
+`DIAGNOSTIC_TOKEN`을 설정한 경우 `Authorization: Bearer <token>` 헤더가 필요합니다.
+
+### Telegram 알림 체크리스트
+
+1. `@BotFather`에서 봇 토큰 발급
+2. 봇에게 `/start` 메시지를 한 번 전송
+3. `https://api.telegram.org/bot<토큰>/getUpdates`에서 `chat.id` 확인
+4. Cloudflare에 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` 등록
+5. `GET /api/health`에서 `telegram.configured === true` 확인
+6. 문의 제출 후 `npx wrangler tail`로 `[Telegram Alert Error]` 로그 확인
+
+구버전 배포의 `TELEGRAM_TOKEN` 변수도 fallback으로 인식합니다.
+
 ## Secrets (절대 코드에 하드코딩하지 않음)
 
 ```bash
@@ -80,6 +110,8 @@ npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put ALERT_TO_EMAIL
 npx wrangler secret put ALERT_FROM_EMAIL
 npx wrangler secret put WEBHOOK_URL
+# 선택: /api/health 진단 엔드포인트 보호
+npx wrangler secret put DIAGNOSTIC_TOKEN
 ```
 
 로컬에서는 `.dev.vars.example`을 `.dev.vars`로 복사해 사용합니다.

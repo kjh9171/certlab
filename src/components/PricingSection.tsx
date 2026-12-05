@@ -30,7 +30,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               key={tier.id}
               type="button"
               onClick={() => onSelectPlan(tier.id)}
-              className={`price-column group relative flex flex-col border-b border-line p-6 text-left last:border-b-0 md:p-8 lg:border-b-0 ${
+              className={`price-column group relative flex flex-col border-b border-line p-6 text-left text-fg last:border-b-0 md:p-8 lg:border-b-0 ${
                 index > 0 ? 'lg:border-l lg:border-line' : ''
               } ${tier.recommended ? 'bg-[#0d0d10]' : ''}`}
             >
@@ -96,7 +96,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 key={addOn.title}
                 type="button"
                 onClick={() => onSelectPlan('단건 실사/분석')}
-                className={`group flex flex-col gap-1 px-5 py-5 text-left transition-colors duration-300 hover:bg-panel ${
+                className={`group flex flex-col gap-1 px-5 py-5 text-left text-fg transition-colors duration-300 hover:bg-panel hover:text-fg ${
                   index > 0 ? 'border-t border-line md:border-l md:border-t-0' : ''
                 }`}
               >
