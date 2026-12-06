@@ -29,15 +29,15 @@ export const vcisoContent: VcisoContent = {
   comparisonRows: [
     {
       criterion: '연간 비용',
-      inHouse: '보안 팀장 연봉 약 8,000만 원 + 복리후생·도구·교육 비용',
-      subscription: '월 120~350만 원 (VAT 별도)',
-      highlight: '약 70% 절감',
+      inHouse: '전담 시니어 인력 채용 (연 8,000만 원 이상 + 채용·복리후생비)',
+      subscription: '맞춤형 월 구독 (Basic·Pro·Enterprise)',
+      highlight: '연간 약 70% 절감',
     },
     {
       criterion: '투입 리드타임',
       inHouse: '채용 공고·면접·검증까지 통상 3~6개월',
-      subscription: '의사결정 즉시, 리드타임 0일',
-      highlight: '즉시 투입',
+      subscription: '의사결정 즉시, 채용 리드타임 0일',
+      highlight: '리드타임 0일',
     },
     {
       criterion: '퇴사 공백',
