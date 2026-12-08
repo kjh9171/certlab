@@ -24,6 +24,7 @@ export interface SanitizedInquiry {
 
 export interface InquiryApiResponse {
   success: boolean;
+  ok?: boolean;
   message: string;
 }
 

@@ -5,8 +5,8 @@
 # 정상 접수 응답을 반환하며 런타임 크래시가 발생하지 않습니다.
 
 # 1) Telegram (@BotFather 발급)
-TELEGRAM_BOT_TOKEN=8588182918:AAEol3-7WCPU22020bhwsdgFMjUSTNGTqCo
-TELEGRAM_CHAT_ID=7220628007
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
 
 # 구버전 배포에서 사용하던 별칭 (TELEGRAM_BOT_TOKEN이 없을 때만 사용)
 

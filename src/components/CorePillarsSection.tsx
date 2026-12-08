@@ -20,7 +20,7 @@ export function CorePillarsSection({ onOpenContact }: CorePillarsSectionProps) {
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="mono-label">// 02 — CORE PILLARS</p>
+            <p className="mono-label">// 04 — CORE PILLARS</p>
             <h2 className="section-title mt-5">4대 핵심 보안관리 영역</h2>
             <p className="body-copy mt-5 max-w-[560px] text-[15px]">
               컴플라이언스, 자산·권한, 기술적 취약점, 로그 포렌식을 하나의 월간

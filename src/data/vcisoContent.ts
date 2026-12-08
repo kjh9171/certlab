@@ -2,8 +2,9 @@ import type { VcisoContent } from '../types/service';
 
 export const vcisoContent: VcisoContent = {
   navItems: [
+    { label: 'vCISO', href: '#vciso' },
+    { label: 'Workspaces', href: '#workspaces' },
     { label: 'Governance', href: '#governance' },
-    { label: 'Core Pillars', href: '#pillars' },
     { label: 'Workflow', href: '#workflow' },
     { label: 'Pricing', href: '#pricing' },
   ],

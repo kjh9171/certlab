@@ -7,7 +7,7 @@ export function GovernanceSection() {
     <section id="governance" className="border-t border-line py-24 md:py-32">
       <div className="shell">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="mono-label">// 01 — GOVERNANCE</p>
+          <p className="mono-label">// 03 — GOVERNANCE</p>
           <p className="mono-label text-dim">COST &amp; OPERATING MODEL</p>
         </div>
 

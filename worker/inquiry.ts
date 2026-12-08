@@ -1,5 +1,6 @@
 import { escapeHtml, validateInquiry } from '../shared/inquiry';
 import type { InquiryApiResponse, SanitizedInquiry } from '../shared/inquiry';
+import { checkRateLimit, getClientIp, hasTrustedOrigin } from './rate-limit';
 
 export interface AssetFetcher {
   fetch(request: Request): Promise<Response>;
@@ -28,31 +29,7 @@ const SUCCESS_MESSAGE =
   '무료 간이 보안 진단 신청이 접수되었습니다. 영업일 기준 24시간 이내에 연락드리겠습니다.';
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 5;
-
-const attempts = new Map<string, number[]>();
-
-function checkRateLimit(ip: string): number {
-  const now = Date.now();
-  const recent = (attempts.get(ip) ?? []).filter((time) => now - time < RATE_LIMIT_WINDOW_MS);
-
-  if (recent.length >= RATE_LIMIT_MAX) {
-    attempts.set(ip, recent);
-    return Math.max(1, Math.ceil((RATE_LIMIT_WINDOW_MS - (now - recent[0])) / 1000));
-  }
-
-  recent.push(now);
-  attempts.set(ip, recent);
-
-  if (attempts.size > 500) {
-    for (const [key, times] of attempts) {
-      if (times.every((time) => now - time >= RATE_LIMIT_WINDOW_MS)) {
-        attempts.delete(key);
-      }
-    }
-  }
-
-  return 0;
-}
+const MAX_BODY_BYTES = 16_384;
 
 function json(
   body: unknown,
@@ -75,6 +52,47 @@ function hasHoneypotValue(raw: unknown): boolean {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
+function buildWebhookPayload(
+  webhookUrl: string,
+  data: SanitizedInquiry,
+  clientIp: string,
+): Record<string, unknown> {
+  const receivedAt = new Date().toISOString();
+  const summary = [
+    '[CertLab vCISO] 신규 상담 접수',
+    `• 회사명: ${data.company}`,
+    `• 담당자: ${data.name}`,
+    `• 이메일: ${data.email}`,
+    `• 연락처: ${data.phone}`,
+    `• 관심 플랜: ${data.plan}`,
+    `• 문의 내용: ${data.message}`,
+    `• 접속 IP: ${escapeHtml(clientIp)}`,
+    `• 접수 시각: ${receivedAt}`,
+  ].join('\n');
+
+  let host = '';
+  try {
+    host = new URL(webhookUrl).hostname.toLowerCase();
+  } catch {
+    // URL 형식이 아니면 일반 JSON 페이로드로 전송합니다.
+  }
+
+  if (host === 'discord.com' || host.endsWith('.discord.com') || host === 'discordapp.com') {
+    return { content: summary };
+  }
+
+  if (host === 'hooks.slack.com' || host.endsWith('.slack.com')) {
+    return { text: summary };
+  }
+
+  return {
+    source: 'certlab-vciso',
+    ...data,
+    clientIp,
+    receivedAt,
+  };
+}
+
 async function sendGenericWebhook(
   env: Env,
   data: SanitizedInquiry,
@@ -86,12 +104,7 @@ async function sendGenericWebhook(
     const response = await fetch(env.WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        source: 'certlab-vciso',
-        ...data,
-        clientIp,
-        receivedAt: new Date().toISOString(),
-      }),
+      body: JSON.stringify(buildWebhookPayload(env.WEBHOOK_URL, data, clientIp)),
     });
 
     if (!response.ok) {
@@ -316,29 +329,50 @@ export async function handleInquiry(
     );
   }
 
-  const clientIp = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  const retryAfter = checkRateLimit(clientIp);
+  if (!hasTrustedOrigin(request)) {
+    return json({ success: false, message: '허용되지 않은 출처의 요청입니다.' }, 403);
+  }
 
-  if (retryAfter > 0) {
+  const contentType = request.headers.get('Content-Type')?.toLowerCase() ?? '';
+  if (!contentType.startsWith('application/json')) {
+    return json(
+      { success: false, message: 'Content-Type은 application/json이어야 합니다.' },
+      415,
+    );
+  }
+
+  const clientIp = getClientIp(request);
+  const limit = checkRateLimit(
+    `inquiry:${clientIp}`,
+    RATE_LIMIT_MAX,
+    RATE_LIMIT_WINDOW_MS,
+  );
+
+  if (limit.limited) {
     return json(
       {
         success: false,
         message: '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
       },
       429,
-      { 'Retry-After': String(retryAfter) },
+      { 'Retry-After': String(limit.retryAfter) },
     );
+  }
+
+  const rawText = await request.text();
+  if (rawText.length > MAX_BODY_BYTES) {
+    return json({ success: false, message: '요청 본문이 너무 큽니다.' }, 413);
   }
 
   let rawBody: unknown;
   try {
-    rawBody = await request.json();
+    rawBody = JSON.parse(rawText) as unknown;
   } catch {
     return json({ success: false, message: '유효하지 않은 JSON 본문입니다.' }, 400);
   }
 
   if (hasHoneypotValue(rawBody)) {
-    return json({ success: true, message: SUCCESS_MESSAGE });
+    return json({ success: true, ok: true, message: SUCCESS_MESSAGE });
   }
 
   const validation = validateInquiry(rawBody);
@@ -368,5 +402,5 @@ export async function handleInquiry(
     }),
   );
 
-  return json({ success: true, message: SUCCESS_MESSAGE });
+  return json({ success: true, ok: true, message: SUCCESS_MESSAGE });
 }

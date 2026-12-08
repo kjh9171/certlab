@@ -1,9 +1,10 @@
 interface HeroSectionProps {
   domainBar: string[];
   onOpenContact: () => void;
+  onOpenSample: () => void;
 }
 
-export function HeroSection({ domainBar, onOpenContact }: HeroSectionProps) {
+export function HeroSection({ domainBar, onOpenContact, onOpenSample }: HeroSectionProps) {
   return (
     <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[72px]">
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-70" aria-hidden="true" />
@@ -30,8 +31,11 @@ export function HeroSection({ domainBar, onOpenContact }: HeroSectionProps) {
             무료 간이 보안 진단 신청
             <span aria-hidden="true">→</span>
           </button>
+          <button type="button" onClick={onOpenSample} className="btn-outline">
+            샘플 증적 보기
+          </button>
           <a href="#pricing" className="btn-outline">
-            월 구독 패키지 보기
+            월 구독 패키지
           </a>
         </div>
 

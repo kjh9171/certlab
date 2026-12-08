@@ -8,7 +8,7 @@ export function WorkflowSection() {
       <div className="shell">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mono-label">// 03 — WORKFLOW</p>
+            <p className="mono-label">// 05 — WORKFLOW</p>
             <h2 className="section-title mt-5">월간 표준 운영 사이클</h2>
           </div>
           <p className="mono-label text-dim">1 CYCLE = 4 WEEKS</p>

@@ -53,6 +53,10 @@ body[data-drawer-open="true"] {
   overflow: hidden;
 }
 
+body[data-modal-open="true"] {
+  overflow: hidden;
+}
+
 ::selection {
   background: #fafafa;
   color: #09090b;
@@ -61,6 +65,17 @@ body[data-drawer-open="true"] {
 :focus-visible {
   outline: 1px solid #fafafa;
   outline-offset: 3px;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @layer base {
@@ -312,6 +327,10 @@ body[data-drawer-open="true"] {
 
   .drawer-panel[data-open="true"] {
     transform: translateX(0);
+  }
+
+  .modal-enter {
+    animation: modal-enter 0.4s var(--ease-expo) both;
   }
 
   .site-header {

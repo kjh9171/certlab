@@ -13,7 +13,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
       <div className="shell">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mono-label">// 04 — PRICING</p>
+            <p className="mono-label">// 06 — PRICING</p>
             <h2 className="section-title mt-5">월 구독 패키지</h2>
           </div>
           <p className="mono-label text-dim">ALL PRICES EXCLUDE VAT</p>

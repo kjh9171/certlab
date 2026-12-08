@@ -19,6 +19,7 @@ import type {
 interface ContactDrawerProps {
   open: boolean;
   initialPlan: InquiryPlan;
+  initialMessage?: string;
   onClose: () => void;
 }
 
@@ -35,14 +36,14 @@ interface FormState {
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
-function createInitialForm(plan: InquiryPlan): FormState {
+function createInitialForm(plan: InquiryPlan, message = ''): FormState {
   return {
     company: '',
     name: '',
     email: '',
     phone: '',
     plan,
-    message: '',
+    message,
     privacyAgreed: false,
     website: '',
   };
@@ -59,8 +60,15 @@ function readApiResponse(value: unknown): InquiryApiResponse | null {
   return { success: record.success, message: record.message };
 }
 
-export function ContactDrawer({ open, initialPlan, onClose }: ContactDrawerProps) {
-  const [form, setForm] = useState<FormState>(() => createInitialForm(initialPlan));
+export function ContactDrawer({
+  open,
+  initialPlan,
+  initialMessage = '',
+  onClose,
+}: ContactDrawerProps) {
+  const [form, setForm] = useState<FormState>(() =>
+    createInitialForm(initialPlan, initialMessage),
+  );
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [feedback, setFeedback] = useState('');
   const [status, setStatus] = useState<SubmitStatus>('idle');
@@ -70,7 +78,11 @@ export function ContactDrawer({ open, initialPlan, onClose }: ContactDrawerProps
   useEffect(() => {
     if (!open) return;
 
-    setForm((current) => ({ ...current, plan: initialPlan }));
+    setForm((current) => ({
+      ...current,
+      plan: initialPlan,
+      message: initialMessage || current.message,
+    }));
     setErrors({});
     setFeedback('');
     setStatus((current) => (current === 'success' ? 'idle' : current));
@@ -88,11 +100,11 @@ export function ContactDrawer({ open, initialPlan, onClose }: ContactDrawerProps
       window.removeEventListener('keydown', handleEscape);
       delete document.body.dataset.drawerOpen;
     };
-  }, [open, initialPlan, onClose]);
+  }, [open, initialPlan, initialMessage, onClose]);
 
   const closeDrawer = (): void => {
     if (status === 'success') {
-      setForm(createInitialForm(initialPlan));
+      setForm(createInitialForm(initialPlan, initialMessage));
       setStatus('idle');
       setFeedback('');
     }
@@ -143,7 +155,7 @@ export function ContactDrawer({ open, initialPlan, onClose }: ContactDrawerProps
 
       setStatus('success');
       setFeedback(apiResponse.message);
-      setForm(createInitialForm(initialPlan));
+      setForm(createInitialForm(initialPlan, initialMessage));
     } catch {
       setStatus('error');
       setFeedback('네트워크 오류로 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.');

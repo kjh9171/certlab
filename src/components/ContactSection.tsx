@@ -7,7 +7,7 @@ export function ContactSection({ onOpenContact }: ContactSectionProps) {
     <section id="contact" className="border-t border-line py-24 md:py-32">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <p className="mono-label">// 05 — CONTACT</p>
+          <p className="mono-label">// 07 — CONTACT</p>
           <h2 className="section-title mt-5 max-w-[760px]">
             지금 필요한 건 더 많은 도구가 아니라, 운영 책임자입니다.
           </h2>

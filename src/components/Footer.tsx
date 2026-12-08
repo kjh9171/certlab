@@ -73,8 +73,9 @@ export function Footer() {
           <div className="lg:col-span-2">
             <p className="mono-label text-[9px]">INDEX</p>
             <nav className="mt-4 flex flex-col gap-2 text-[11px] text-muted" aria-label="푸터 섹션">
+              <a href="#vciso" className="hover:text-fg">vCISO</a>
+              <a href="#workspaces" className="hover:text-fg">Workspaces</a>
               <a href="#governance" className="hover:text-fg">Governance</a>
-              <a href="#pillars" className="hover:text-fg">Core Pillars</a>
               <a href="#workflow" className="hover:text-fg">Workflow</a>
               <a href="#pricing" className="hover:text-fg">Pricing</a>
               <a href="#contact" className="hover:text-fg">Contact</a>

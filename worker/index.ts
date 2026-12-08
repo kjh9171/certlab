@@ -1,5 +1,6 @@
 import { handleHealth, handleInquiry } from './inquiry';
 import type { Env, ExecutionContext } from './inquiry';
+import { handleScan } from './scan';
 
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -21,6 +22,9 @@ const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'X-Permitted-Cross-Domain-Policies': 'none',
 };
 
 function withSecurityHeaders(response: Response): Response {
@@ -47,6 +51,10 @@ export default {
 
     if (url.pathname === '/api/inquiry' || url.pathname === '/api/contact') {
       return withSecurityHeaders(await handleInquiry(request, env, ctx));
+    }
+
+    if (url.pathname === '/api/scan' || url.pathname === '/scan') {
+      return withSecurityHeaders(await handleScan(request));
     }
 
     if (env.ASSETS) {
