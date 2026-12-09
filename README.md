@@ -1,6 +1,6 @@
-# CertLab vCISO
+# CertLab — B2B 정보보호 컨설팅
 
-중소기업·스타트업 대상 **구독형 vCISO(가상 정보보호최고책임자) 및 보안관리 대행** B2B 랜딩 페이지입니다.
+중소기업·스타트업 대상 **B2B 정보보호 컨설팅(인증 컨설팅 · 기술 진단 · 구독형 vCISO · 개인정보 컴플라이언스)** 서비스 소개 페이지입니다.
 Cloudflare Workers 위에서 React + TypeScript로 렌더링되며, 상담 신청은 `/api/inquiry`, 공개 웹 보안점검은 `/api/scan`으로 처리됩니다.
 
 ## Stack
@@ -26,11 +26,10 @@ npm run deploy       # 빌드 후 wrangler deploy
 | Path | Role |
 | --- | --- |
 | `index.html` | SEO 메타태그, 폰트, React 진입점 |
-| `src/App.tsx` | 페이지 조립, 상담 드로어·샘플 증적·스캔·클라우드 알림 모달 상태 |
-| `src/components/` | Header, Hero, vCISO 가치, 7개 워크스페이스, Governance, Pillars, Workflow, Pricing, Contact, Footer |
-| `src/data/vcisoContent.ts` | 핵심 카피·요금제·프로세스 데이터 |
-| `src/data/serviceHub.ts` | vCISO 비교표·4대 역할·3단계 워크스페이스·샘플 증적 |
-| `src/types/service.ts` | 콘텐츠 UI 타입 |
+| `src/App.tsx` | 페이지 조립, 상담 드로어·개인정보처리방침 모달 상태 |
+| `src/components/enterprise/` | SiteHeader(GNB), SubHero(브레드크럼·신뢰 그리드), CoreCompetencies(2×2 역량), ServiceMatrix(30/70 포트폴리오), EngagementProcess(4단계), ActionBand·SiteFooter, PrivacyModal |
+| `src/components/ContactDrawer.tsx` | 상담 신청 드로어 (`/api/inquiry` 연동, 검증·허니팟·포커스 트랩 유지) |
+| `src/data/consultingContent.ts` | 네비게이션·신뢰 항목·역량·서비스 매트릭스·프로세스 데이터 |
 | `shared/inquiry.ts` | 상담 페이로드 타입, 이메일/길이 검증, HTML 이스케이프 |
 | `shared/scan.ts` | 스캔 요청/결과 타입, URL 정규화 |
 | `worker/index.ts` | Worker 진입점, CSP/보안 헤더 주입 |

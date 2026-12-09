@@ -4,6 +4,7 @@ import type {
   FormEvent,
   KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import {
   INQUIRY_LIMITS,
   PLAN_OPTIONS,
@@ -35,6 +36,13 @@ interface FormState {
 }
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
+
+const PLAN_LABELS: Record<InquiryPlan, string> = {
+  Basic: '기본 보안 점검',
+  Pro: 'vCISO 구독 자문',
+  Enterprise: '인증 · 컴플라이언스 컨설팅',
+  '단건 실사/분석': '단건 진단 · 실사',
+};
 
 function createInitialForm(plan: InquiryPlan, message = ''): FormState {
   return {
@@ -194,7 +202,7 @@ export function ContactDrawer({
       aria-hidden={!open}
     >
       <div
-        className="drawer-backdrop absolute inset-0 bg-black/60 backdrop-blur-[2px]"
+        className="drawer-backdrop absolute inset-0 bg-slate-900/40"
         data-open={open}
         onClick={closeDrawer}
         aria-hidden="true"
@@ -208,28 +216,28 @@ export function ContactDrawer({
         data-open={open}
         inert={!open}
         onKeyDown={handlePanelKeyDown}
-        className="drawer-panel absolute inset-y-0 right-0 flex w-full max-w-[560px] flex-col border-l border-line bg-panel"
+        className="drawer-panel absolute inset-y-0 right-0 flex w-full max-w-[540px] flex-col border-l border-slate-200 bg-white"
       >
-        <div className="flex items-start justify-between gap-6 border-b border-line px-6 py-5">
+        <div className="flex items-start justify-between gap-6 border-b border-slate-200 px-6 py-5">
           <div>
-            <p className="mono-label text-[9px]">FREE SECURITY CHECKUP</p>
+            <p className="label-en text-[10px] text-brand">Consultation Request</p>
             <h2
               id="contact-drawer-title"
-              className="mt-2 text-xl font-semibold tracking-[-0.02em]"
+              className="mt-2 text-[20px] font-bold tracking-[-0.02em] text-slate-900"
             >
-              무료 간이 보안 진단
+              도입 상담 신청
             </h2>
-            <p className="mt-2 text-[12px] leading-5 text-dim">
-              영업일 기준 24시간 이내에 담당자가 연락드립니다.
+            <p className="mt-2 text-[12px] leading-5 text-slate-500">
+              영업일 기준 1~2일 이내에 담당 컨설턴트가 연락드립니다.
             </p>
           </div>
           <button
             type="button"
             onClick={closeDrawer}
-            className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-lg text-muted transition-colors duration-300 hover:border-line-strong hover:text-fg"
+            className="flex h-9 w-9 shrink-0 items-center justify-center border border-slate-200 text-slate-500 transition-colors duration-200 hover:border-slate-400 hover:text-slate-900"
             aria-label="상담 신청 창 닫기"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
@@ -237,16 +245,16 @@ export function ContactDrawer({
           {status === 'success' ? (
             <div className="flex h-full flex-col justify-center py-16">
               <span
-                className="flex h-12 w-12 items-center justify-center border border-accent/40 font-mono text-xl text-accent"
+                className="flex h-12 w-12 items-center justify-center border border-brand/30 bg-brand/5 text-brand"
                 aria-hidden="true"
               >
-                ✓
+                <Check size={20} strokeWidth={1.5} />
               </span>
-              <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">
-                신청이 접수되었습니다.
+              <h3 className="mt-6 text-[22px] font-bold tracking-[-0.02em] text-slate-900">
+                상담 신청이 접수되었습니다.
               </h3>
-              <p className="mt-3 text-[13px] leading-6 text-muted">{feedback}</p>
-              <button type="button" onClick={closeDrawer} className="btn-solid mt-8 w-full">
+              <p className="mt-3 text-[13px] leading-6 text-slate-600">{feedback}</p>
+              <button type="button" onClick={closeDrawer} className="btn-primary mt-8 w-full">
                 확인
               </button>
             </div>
@@ -254,8 +262,8 @@ export function ContactDrawer({
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="company" className="mono-label mb-2 block text-[9px] text-muted">
-                    회사명 <span className="text-fg">*</span>
+                  <label htmlFor="company" className="field-label">
+                    회사명 <span className="text-brand">*</span>
                   </label>
                   <input
                     ref={firstFieldRef}
@@ -279,8 +287,8 @@ export function ContactDrawer({
                 </div>
 
                 <div>
-                  <label htmlFor="name" className="mono-label mb-2 block text-[9px] text-muted">
-                    담당자 성함 / 직책 <span className="text-fg">*</span>
+                  <label htmlFor="name" className="field-label">
+                    담당자 성함 / 직책 <span className="text-brand">*</span>
                   </label>
                   <input
                     id="name"
@@ -305,8 +313,8 @@ export function ContactDrawer({
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="email" className="mono-label mb-2 block text-[9px] text-muted">
-                    업무용 이메일 <span className="text-fg">*</span>
+                  <label htmlFor="email" className="field-label">
+                    업무용 이메일 <span className="text-brand">*</span>
                   </label>
                   <input
                     id="email"
@@ -330,8 +338,8 @@ export function ContactDrawer({
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="mono-label mb-2 block text-[9px] text-muted">
-                    연락처 <span className="text-fg">*</span>
+                  <label htmlFor="phone" className="field-label">
+                    연락처 <span className="text-brand">*</span>
                   </label>
                   <input
                     id="phone"
@@ -356,8 +364,8 @@ export function ContactDrawer({
               </div>
 
               <div>
-                <label htmlFor="plan" className="mono-label mb-2 block text-[9px] text-muted">
-                  관심 패키지 <span className="text-fg">*</span>
+                <label htmlFor="plan" className="field-label">
+                  상담 유형 <span className="text-brand">*</span>
                 </label>
                 <select
                   id="plan"
@@ -372,7 +380,7 @@ export function ContactDrawer({
                 >
                   {PLAN_OPTIONS.map((plan) => (
                     <option key={plan} value={plan}>
-                      {plan}
+                      {PLAN_LABELS[plan]}
                     </option>
                   ))}
                 </select>
@@ -385,10 +393,10 @@ export function ContactDrawer({
 
               <div>
                 <div className="mb-2 flex items-baseline justify-between">
-                  <label htmlFor="message" className="mono-label text-[9px] text-muted">
-                    현재 보안 고민사항 <span className="text-dim">(선택)</span>
+                  <label htmlFor="message" className="field-label mb-0">
+                    문의 내용 <span className="text-slate-400">(선택)</span>
                   </label>
-                  <span className="font-mono text-[9px] text-dim">
+                  <span className="font-mono text-[10px] text-slate-400">
                     {form.message.length} / {INQUIRY_LIMITS.message}
                   </span>
                 </div>
@@ -400,7 +408,7 @@ export function ContactDrawer({
                   onChange={(event) => updateField('message', event.target.value)}
                   maxLength={INQUIRY_LIMITS.message}
                   className="field resize-y"
-                  placeholder="예: 다음 달 대기업 납품 보안점검 대응이 필요합니다."
+                  placeholder="예: ISMS-P 인증 준비와 모의해킹을 함께 진행하고 싶습니다."
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'message-error' : undefined}
                 />
@@ -411,7 +419,10 @@ export function ContactDrawer({
                 ) : null}
               </div>
 
-              <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
+              <div
+                className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden"
+                aria-hidden="true"
+              >
                 <label htmlFor="website">Website</label>
                 <input
                   id="website"
@@ -434,17 +445,19 @@ export function ContactDrawer({
                     onChange={(event) =>
                       updateField('privacyAgreed', event.target.checked)
                     }
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#fafafa]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#00449e]"
                     aria-invalid={Boolean(errors.privacyAgreed)}
-                    aria-describedby={errors.privacyAgreed ? 'privacy-error' : 'privacy-help'}
+                    aria-describedby={
+                      errors.privacyAgreed ? 'privacy-error' : 'privacy-help'
+                    }
                   />
-                  <span className="text-[11px] leading-5 text-muted">
-                    <span className="font-semibold text-fg">
+                  <span className="text-[11px] leading-5 text-slate-600">
+                    <span className="font-semibold text-slate-900">
                       [필수] 개인정보 수집 및 이용에 동의합니다.
                     </span>
-                    <span id="privacy-help" className="mt-1 block text-dim">
-                      수집 항목: 회사명, 담당자명, 이메일, 연락처 · 이용 목적: 상담 및
-                      무료 진단 안내 · 보유 기간: 처리 완료 후 1년
+                    <span id="privacy-help" className="mt-1 block text-slate-400">
+                      수집 항목: 회사명, 담당자명, 이메일, 연락처 · 이용 목적: 상담
+                      안내 · 보유 기간: 처리 완료 후 1년
                     </span>
                   </span>
                 </label>
@@ -458,7 +471,7 @@ export function ContactDrawer({
               {feedback ? (
                 <div
                   role="alert"
-                  className="border border-danger/40 bg-danger/5 px-3 py-2.5 text-[11px] leading-5 text-danger"
+                  className="border border-red-200 bg-red-50 px-3 py-2.5 text-[11px] leading-5 text-red-700"
                 >
                   {feedback}
                 </div>
@@ -468,11 +481,15 @@ export function ContactDrawer({
                 type="submit"
                 disabled={status === 'submitting'}
                 aria-busy={status === 'submitting'}
-                className="btn-solid w-full disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-primary w-full"
               >
-                {status === 'submitting' ? '접수 중...' : '무료 진단 신청하기'}
-                <span aria-hidden="true">→</span>
+                {status === 'submitting' ? '접수 중...' : '상담 신청하기'}
+                <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
               </button>
+
+              <p className="text-center text-[10px] leading-5 text-slate-400">
+                접수된 정보는 상담 목적으로만 사용되며, 처리 완료 후 1년간 보관됩니다.
+              </p>
             </form>
           )}
         </div>
