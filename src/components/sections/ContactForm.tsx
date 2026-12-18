@@ -220,7 +220,7 @@ export function ContactForm({ preset, onOpenPrivacy }: ContactFormProps) {
               <dt className="meta">직접 문의</dt>
               <dd>
                 <a href="mailto:gimjonghwan319@gmail.com" className="text-link">
-                  gimjonghwan319@gmail.com
+                  이메일 문의
                 </a>
               </dd>
             </div>

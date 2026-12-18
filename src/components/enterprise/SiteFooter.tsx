@@ -26,7 +26,7 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
                 href="mailto:gimjonghwan319@gmail.com"
                 className="text-muted transition-colors duration-150 hover:text-ink"
               >
-                gimjonghwan319@gmail.com
+                이메일 문의
               </a>
             </p>
           </div>
@@ -72,7 +72,7 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
                   href="mailto:gimjonghwan319@gmail.com"
                   className="transition-colors duration-150 hover:text-ink"
                 >
-                  Email
+                  이메일 문의
                 </a>
               </p>
               <p>

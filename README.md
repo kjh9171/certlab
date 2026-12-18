@@ -247,6 +247,6 @@ Workers Builds에서는 대시보드의 빌드 환경변수에 `VITE_TURNSTILE_S
 
 ## Contact
 
-- **Email**: gimjonghwan319@gmail.com
+- **Email**: [이메일 문의](mailto:gimjonghwan319@gmail.com)
 - **Blog**: https://cert.tistory.com/
 - **Operator**: CertLab

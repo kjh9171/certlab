@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
 
 interface PrivacyModalProps {
@@ -6,7 +7,12 @@ interface PrivacyModalProps {
   onClose: () => void;
 }
 
-const SECTIONS = [
+interface PrivacySection {
+  title: string;
+  body: ReactNode;
+}
+
+const SECTIONS: PrivacySection[] = [
   {
     title: '1. 수집하는 개인정보 항목',
     body: '상담 신청 시 회사명, 업무용 이메일, 문의 유형, 문의 내용(선택)을 수집합니다. 전화번호·사업자번호 등은 필수로 수집하지 않습니다.',
@@ -33,9 +39,19 @@ const SECTIONS = [
   },
   {
     title: '7. 문의처',
-    body: '개인정보 관련 문의: gimjonghwan319@gmail.com',
+    body: (
+      <>
+        개인정보 관련 문의:{' '}
+        <a
+          href="mailto:gimjonghwan319@gmail.com"
+          className="text-brand underline underline-offset-2"
+        >
+          이메일 문의
+        </a>
+      </>
+    ),
   },
-] as const;
+];
 
 export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
