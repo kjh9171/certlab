@@ -1,6 +1,12 @@
-import { escapeHtml, validateInquiry } from '../shared/inquiry';
+import {
+  INQUIRY_TYPE_LABELS,
+  escapeHtml,
+  readTurnstileToken,
+  validateInquiry,
+} from '../shared/inquiry';
 import type { InquiryApiResponse, SanitizedInquiry } from '../shared/inquiry';
 import { checkRateLimit, getClientIp, hasTrustedOrigin } from './rate-limit';
+import { verifyTurnstile } from './turnstile';
 
 export interface AssetFetcher {
   fetch(request: Request): Promise<Response>;
@@ -16,6 +22,8 @@ export interface Env {
   ALERT_TO_EMAIL?: string;
   ALERT_FROM_EMAIL?: string;
   WEBHOOK_URL?: string;
+  /** Cloudflare Turnstile 시크릿 키. 미설정 시 검증을 건너뛰고 경고 로그를 남깁니다. */
+  TURNSTILE_SECRET_KEY?: string;
   /** Optional bearer token for GET /api/health when set. */
   DIAGNOSTIC_TOKEN?: string;
 }
@@ -26,7 +34,7 @@ export interface ExecutionContext {
 }
 
 const SUCCESS_MESSAGE =
-  '무료 간이 보안 진단 신청이 접수되었습니다. 영업일 기준 24시간 이내에 연락드리겠습니다.';
+  '20분 인증 사전 진단 신청이 접수되었습니다. 영업일 기준 1일 이내에 연락드리겠습니다.';
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 5;
 const MAX_BODY_BYTES = 16_384;
@@ -59,13 +67,11 @@ function buildWebhookPayload(
 ): Record<string, unknown> {
   const receivedAt = new Date().toISOString();
   const summary = [
-    '[CertLab vCISO] 신규 상담 접수',
+    '[CertLab] 신규 상담 접수',
     `• 회사명: ${data.company}`,
-    `• 담당자: ${data.name}`,
-    `• 이메일: ${data.email}`,
-    `• 연락처: ${data.phone}`,
-    `• 관심 플랜: ${data.plan}`,
-    `• 문의 내용: ${data.message}`,
+    `• 업무용 이메일: ${data.email}`,
+    `• 문의 유형: ${INQUIRY_TYPE_LABELS[data.inquiryType]}`,
+    `• 문의 내용: ${data.message || '(별도 기재 내용 없음)'}`,
     `• 접속 IP: ${escapeHtml(clientIp)}`,
     `• 접수 시각: ${receivedAt}`,
   ].join('\n');
@@ -151,15 +157,13 @@ async function sendTelegramAlert(
   }
 
   const text = [
-    '🛡️ <b>[CertLab vCISO] 신규 무료 진단/상담 접수</b>',
+    '🛡️ <b>[CertLab] 신규 무료 진단/상담 접수</b>',
     '',
     `• <b>회사명:</b> ${data.company}`,
-    `• <b>담당자:</b> ${data.name}`,
-    `• <b>이메일:</b> ${data.email}`,
-    `• <b>연락처:</b> ${data.phone}`,
-    `• <b>관심 플랜:</b> <code>${data.plan}</code>`,
+    `• <b>업무용 이메일:</b> ${data.email}`,
+    `• <b>문의 유형:</b> <code>${INQUIRY_TYPE_LABELS[data.inquiryType]}</code>`,
     '• <b>문의 내용:</b>',
-    `<pre>${data.message}</pre>`,
+    `<pre>${data.message || '(별도 기재 내용 없음)'}</pre>`,
     `🌐 <i>접속 IP: ${escapeHtml(clientIp)}</i>`,
   ].join('\n');
 
@@ -204,15 +208,13 @@ async function sendResendEmailAlert(
       </h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;">
         <tr><td style="padding:8px 0;color:#A1A1AA;width:110px;">회사명</td><td style="padding:8px 0;font-weight:600;">${data.company}</td></tr>
-        <tr><td style="padding:8px 0;color:#A1A1AA;">담당자</td><td style="padding:8px 0;">${data.name}</td></tr>
-        <tr><td style="padding:8px 0;color:#A1A1AA;">이메일</td><td style="padding:8px 0;">${data.email}</td></tr>
-        <tr><td style="padding:8px 0;color:#A1A1AA;">연락처</td><td style="padding:8px 0;">${data.phone}</td></tr>
-        <tr><td style="padding:8px 0;color:#A1A1AA;">관심 패키지</td><td style="padding:8px 0;color:#34D399;font-weight:600;">${data.plan}</td></tr>
+        <tr><td style="padding:8px 0;color:#A1A1AA;">업무용 이메일</td><td style="padding:8px 0;">${data.email}</td></tr>
+        <tr><td style="padding:8px 0;color:#A1A1AA;">문의 유형</td><td style="padding:8px 0;color:#34D399;font-weight:600;">${INQUIRY_TYPE_LABELS[data.inquiryType]}</td></tr>
         <tr><td style="padding:8px 0;color:#A1A1AA;">접속 IP</td><td style="padding:8px 0;color:#71717A;">${escapeHtml(clientIp)}</td></tr>
       </table>
       <div style="margin-top:20px;padding:16px;background:#111114;border:1px solid #27272A;">
         <div style="font-size:12px;color:#A1A1AA;margin-bottom:8px;">문의 및 고민사항</div>
-        <div style="white-space:pre-wrap;font-size:14px;line-height:1.6;">${data.message}</div>
+        <div style="white-space:pre-wrap;font-size:14px;line-height:1.6;">${data.message || '(별도 기재 내용 없음)'}</div>
       </div>
     </div>
   `;
@@ -228,7 +230,7 @@ async function sendResendEmailAlert(
         from: fromAddress,
         to: [env.ALERT_TO_EMAIL],
         reply_to: data.email,
-        subject: `[CertLab 상담접수] ${data.company} (${data.plan}) - ${data.name}`,
+        subject: `[CertLab 상담접수] ${data.company} (${INQUIRY_TYPE_LABELS[data.inquiryType]})`,
         html: htmlBody,
       }),
     });
@@ -256,6 +258,9 @@ export interface NotificationStatus {
   webhook: {
     configured: boolean;
   };
+  turnstile: {
+    configured: boolean;
+  };
 }
 
 export interface HealthResponse extends InquiryApiResponse {
@@ -279,6 +284,9 @@ export function getNotificationStatus(env: Env): NotificationStatus {
     },
     webhook: {
       configured: Boolean(env.WEBHOOK_URL),
+    },
+    turnstile: {
+      configured: Boolean(env.TURNSTILE_SECRET_KEY),
     },
   };
 }
@@ -387,6 +395,24 @@ export async function handleInquiry(
   }
 
   const sanitized = validation.sanitized;
+
+  // 캡차 검증: 시크릿 키가 없으면 경고 로그만 남기고 통과합니다.
+  const turnstile = await verifyTurnstile(
+    env,
+    readTurnstileToken(rawBody),
+    clientIp,
+  );
+
+  if (!turnstile.success) {
+    return json(
+      {
+        success: false,
+        message:
+          '보안 확인(캡차)에 실패했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.',
+      },
+      400,
+    );
+  }
 
   ctx.waitUntil(
     Promise.allSettled([

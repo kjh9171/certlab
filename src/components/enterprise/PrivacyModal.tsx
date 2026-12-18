@@ -9,7 +9,7 @@ interface PrivacyModalProps {
 const SECTIONS = [
   {
     title: '1. 수집하는 개인정보 항목',
-    body: '상담 신청 시 회사명, 담당자 성명·직책, 업무용 이메일, 연락처, 문의 내용을 수집합니다.',
+    body: '상담 신청 시 회사명, 업무용 이메일, 문의 유형, 문의 내용(선택)을 수집합니다. 전화번호·사업자번호 등은 필수로 수집하지 않습니다.',
   },
   {
     title: '2. 개인정보의 수집·이용 목적',
@@ -64,13 +64,13 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
       aria-labelledby="privacy-title"
       className="m-auto w-[min(640px,calc(100vw-32px))]"
     >
-      <div className="border border-slate-300 bg-white">
-        <div className="flex items-start justify-between gap-6 border-b border-slate-200 px-6 py-5">
+      <div className="border border-line bg-panel">
+        <div className="flex items-start justify-between gap-6 border-b border-line px-6 py-5">
           <div>
-            <p className="label-en text-[10px] text-brand">Privacy Policy</p>
+            <p className="label-en text-[10px]">Privacy Policy</p>
             <h2
               id="privacy-title"
-              className="mt-2 text-[20px] font-bold tracking-[-0.02em] text-slate-900"
+              className="mt-2 text-[20px] font-bold tracking-[-0.02em] text-ink"
             >
               개인정보처리방침
             </h2>
@@ -78,14 +78,14 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 shrink-0 items-center justify-center border border-slate-200 text-slate-500 transition-colors duration-200 hover:border-slate-400 hover:text-slate-900"
+            className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-muted transition-colors duration-200 hover:border-line-strong hover:text-ink"
             aria-label="개인정보처리방침 닫기"
           >
             <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="max-h-[70vh] space-y-5 overflow-y-auto px-6 py-6 text-[13px] leading-6 text-slate-600">
+        <div className="max-h-[70vh] space-y-5 overflow-y-auto px-6 py-6 text-[13px] leading-6 text-body">
           <p>
             CertLab(이하 &quot;회사&quot;)은 이용자의 개인정보를 중요하게 생각하며,
             「개인정보 보호법」 등 관련 법령을 준수합니다.
@@ -93,13 +93,13 @@ export function PrivacyModal({ open, onClose }: PrivacyModalProps) {
 
           {SECTIONS.map((section) => (
             <div key={section.title}>
-              <h3 className="text-[13px] font-semibold text-slate-900">{section.title}</h3>
+              <h3 className="text-[13px] font-semibold text-ink">{section.title}</h3>
               <p className="mt-1.5">{section.body}</p>
             </div>
           ))}
 
-          <p className="border-t border-slate-100 pt-5 text-[11px] text-slate-500">
-            시행일: 2026. 12. 9.
+          <p className="border-t border-line pt-5 text-[11px] text-muted">
+            시행일: 2026. 12. 18.
           </p>
         </div>
       </div>

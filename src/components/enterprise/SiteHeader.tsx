@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { navItems } from '../../data/consultingContent';
+import { navItems } from '../../data/siteContent';
+import { ThemeToggle } from '../ThemeToggle';
 
 interface SiteHeaderProps {
   onOpenContact: () => void;
@@ -26,14 +27,16 @@ export function SiteHeader({ onOpenContact }: SiteHeaderProps) {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-page">
       <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <a href="#top" className="flex items-center gap-3" aria-label="CertLab 홈">
-          <span className="text-[20px] font-bold leading-none tracking-[-0.035em] text-slate-900">
+        <a href="#top" className="flex items-center gap-3">
+          <span className="text-[20px] font-bold leading-none tracking-[-0.035em] text-ink">
             CertLab
           </span>
-          <span className="hidden h-[12px] w-px bg-slate-300 sm:block" aria-hidden="true" />
-          <span className="label-en hidden text-[10px] sm:block">Security Consulting</span>
+          <span className="hidden h-[12px] w-px bg-line-strong sm:block" aria-hidden="true" />
+          <span className="label-en hidden text-[10px] sm:block">
+            Security Consulting
+          </span>
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="주요 섹션">
@@ -41,7 +44,7 @@ export function SiteHeader({ onOpenContact }: SiteHeaderProps) {
             <a
               key={item.href}
               href={item.href}
-              className="text-[13px] font-medium text-slate-600 transition-colors duration-200 hover:text-slate-900"
+              className="text-[13px] font-medium text-body transition-colors duration-200 hover:text-ink"
             >
               {item.label}
             </a>
@@ -49,6 +52,8 @@ export function SiteHeader({ onOpenContact }: SiteHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
+
           <button
             type="button"
             onClick={handleContact}
@@ -59,7 +64,7 @@ export function SiteHeader({ onOpenContact }: SiteHeaderProps) {
 
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center border border-slate-200 text-slate-700 transition-colors duration-200 hover:border-slate-400 hover:text-slate-900 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center border border-line text-body transition-colors duration-200 hover:border-line-strong hover:text-ink lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
@@ -76,7 +81,7 @@ export function SiteHeader({ onOpenContact }: SiteHeaderProps) {
 
       <div
         id="mobile-navigation"
-        className={`border-t border-slate-200 bg-white lg:hidden ${menuOpen ? 'block' : 'hidden'}`}
+        className={`border-t border-line bg-page lg:hidden ${menuOpen ? 'block' : 'hidden'}`}
       >
         <nav className="shell flex flex-col py-2" aria-label="모바일 섹션">
           {navItems.map((item) => (
@@ -84,7 +89,7 @@ export function SiteHeader({ onOpenContact }: SiteHeaderProps) {
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="border-b border-slate-100 py-4 text-[14px] font-medium text-slate-700 transition-colors duration-200 hover:text-brand"
+              className="border-b border-line py-4 text-[14px] font-medium text-body transition-colors duration-200 hover:text-brand"
             >
               {item.label}
             </a>

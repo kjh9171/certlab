@@ -22,3 +22,8 @@ WEBHOOK_URL=
 # 4) GET /api/health 진단 엔드포인트 보호용 (선택)
 # 설정하면 Authorization: Bearer <값> 헤더가 있어야 상태를 조회할 수 있습니다.
 DIAGNOSTIC_TOKEN=
+
+# 5) Cloudflare Turnstile 서버 검증 키 (선택이지만 운영에서는 필수)
+# https://dash.cloudflare.com → Turnstile 에서 위젯 생성 후 발급됩니다.
+# 프론트엔드 위젯 키는 빌드 타임 변수이므로 .env.local의 VITE_TURNSTILE_SITE_KEY에 넣으세요.
+TURNSTILE_SECRET_KEY=

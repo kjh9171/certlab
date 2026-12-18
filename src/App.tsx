@@ -1,33 +1,38 @@
-import { useCallback, useState } from 'react';
-import type { InquiryPlan } from '../shared/inquiry';
-import { ContactDrawer } from './components/ContactDrawer';
-import { ActionBand } from './components/enterprise/ActionBand';
-import { CoreCompetencies } from './components/enterprise/CoreCompetencies';
-import { EngagementProcess } from './components/enterprise/EngagementProcess';
+import { useCallback, useRef, useState } from 'react';
+import type { InquiryType } from '../shared/inquiry';
 import { PrivacyModal } from './components/enterprise/PrivacyModal';
-import { ServiceMatrix } from './components/enterprise/ServiceMatrix';
 import { SiteFooter } from './components/enterprise/SiteFooter';
 import { SiteHeader } from './components/enterprise/SiteHeader';
-import { SubHero } from './components/enterprise/SubHero';
+import { ContactForm } from './components/sections/ContactForm';
+import { Hero } from './components/sections/Hero';
+import { InsightCards } from './components/sections/InsightCards';
+import { SecuPrivacyBanner } from './components/sections/SecuPrivacyBanner';
+import { ServicePackages } from './components/sections/ServicePackages';
 
 export default function App() {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<InquiryPlan>('Enterprise');
-  const [drawerMessage, setDrawerMessage] = useState('');
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [inquiryPreset, setInquiryPreset] = useState<{
+    type: InquiryType;
+    key: number;
+  }>({ type: 'vciso', key: 0 });
+  const presetCounter = useRef(0);
 
-  const openContact = useCallback(
-    (plan: InquiryPlan = 'Enterprise', message = ''): void => {
-      setSelectedPlan(plan);
-      setDrawerMessage(message);
-      setDrawerOpen(true);
-    },
-    [],
-  );
+  /**
+   * 문의 섹션으로 이동하고, 서비스 카드에서 넘어온 경우 문의 유형을 미리 선택합니다.
+   */
+  const requestInquiry = useCallback((type?: InquiryType): void => {
+    if (type) {
+      presetCounter.current += 1;
+      setInquiryPreset({ type, key: presetCounter.current });
+    }
 
-  const closeContact = useCallback((): void => {
-    setDrawerOpen(false);
+    document
+      .getElementById('contact')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
+
+  const openPrivacy = useCallback((): void => setPrivacyOpen(true), []);
+  const closePrivacy = useCallback((): void => setPrivacyOpen(false), []);
 
   return (
     <>
@@ -36,27 +41,18 @@ export default function App() {
         본문으로 건너뛰기
       </a>
 
-      <SiteHeader onOpenContact={() => openContact()} />
+      <SiteHeader onOpenContact={() => requestInquiry()} />
 
       <main id="main">
-        <SubHero />
-        <CoreCompetencies />
-        <ServiceMatrix
-          onOpenContact={(message) => openContact('Enterprise', message)}
-        />
-        <EngagementProcess />
-        <ActionBand onOpenContact={() => openContact()} />
+        <Hero />
+        <ServicePackages onSelectInquiry={requestInquiry} />
+        <SecuPrivacyBanner onSelectInquiry={requestInquiry} />
+        <InsightCards />
+        <ContactForm preset={inquiryPreset} onOpenPrivacy={openPrivacy} />
       </main>
 
-      <SiteFooter onOpenPrivacy={() => setPrivacyOpen(true)} />
-
-      <ContactDrawer
-        open={drawerOpen}
-        initialPlan={selectedPlan}
-        initialMessage={drawerMessage}
-        onClose={closeContact}
-      />
-      <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      <SiteFooter onOpenPrivacy={openPrivacy} />
+      <PrivacyModal open={privacyOpen} onClose={closePrivacy} />
     </>
   );
 }
