@@ -16,7 +16,7 @@ Cloudflare Workers 위에서 React + TypeScript로 렌더링되며, 상담 신�
 | --- | --- | --- |
 | Hero | `src/components/sections/Hero.tsx` | 핵심 가치 제안 + 단일 CTA(`#contact`) |
 | ServicePackages | `src/components/sections/ServicePackages.tsx` | vCISO / 인증 대응 / 개인정보 진단 3종 카드 |
-| SecuPrivacyBanner | `src/components/sections/SecuPrivacyBanner.tsx` | 자체 SaaS `secuPrivacy` 소개, 데모·사전 등록 |
+| SecuPrivacyBanner | `src/components/sections/SecuPrivacyBanner.tsx` | 자체 SaaS `secuPrivacy` 소개, 서비스 링크(https://secuprivacy.certlab.work/)·데모 신청 |
 | InsightCards | `src/components/sections/InsightCards.tsx` | Tistory RSS 최신 칼럼 (실패 시 정적 fallback) |
 | ContactForm | `src/components/sections/ContactForm.tsx` | 문의 폼, `idle → loading → success / error` 상태 처리 |
 

@@ -1,4 +1,4 @@
-import { navItems } from '../../data/siteContent';
+import { navItems, secuPrivacyUrl } from '../../data/siteContent';
 
 interface SiteFooterProps {
   onOpenPrivacy: () => void;
@@ -46,6 +46,14 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
                   {item.label}
                 </a>
               ))}
+              <a
+                href={secuPrivacyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors duration-150 hover:text-ink"
+              >
+                secuPrivacy 서비스
+              </a>
               <a
                 href="https://cert.tistory.com/"
                 target="_blank"

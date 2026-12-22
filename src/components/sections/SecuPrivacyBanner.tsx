@@ -1,5 +1,5 @@
 import type { InquiryType } from '../../../shared/inquiry';
-import { secuPrivacyFeatures } from '../../data/siteContent';
+import { secuPrivacyFeatures, secuPrivacyUrl } from '../../data/siteContent';
 
 interface SecuPrivacyBannerProps {
   onSelectInquiry: (type: InquiryType) => void;
@@ -38,10 +38,12 @@ export function SecuPrivacyBanner({ onSelectInquiry }: SecuPrivacyBannerProps) {
                   데모 신청
                 </button>
                 <a
-                  href="mailto:gimjonghwan319@gmail.com?subject=secuPrivacy%20%EC%82%AC%EC%A0%84%20%EB%93%B1%EB%A1%9D%20%EB%AC%B8%EC%9D%98"
+                  href={secuPrivacyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-link"
                 >
-                  사전 등록 <span aria-hidden="true">→</span>
+                  secuPrivacy 바로가기 <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>

@@ -28,6 +28,9 @@ export interface SecuPrivacyFeature {
   detail: string;
 }
 
+/** secuPrivacy 서비스(자체 SaaS) 운영 도메인 */
+export const secuPrivacyUrl = 'https://secuprivacy.certlab.work/';
+
 export const navItems: NavItem[] = [
   { label: '서비스', href: '#services' },
   { label: 'secuPrivacy', href: '#secuprivacy' },
