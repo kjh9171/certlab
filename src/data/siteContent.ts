@@ -23,17 +23,43 @@ export interface ServicePackage {
   inquiryType: InquiryType;
 }
 
-export interface SecuPrivacyFeature {
+export interface ProductFeature {
   title: string;
   detail: string;
+}
+
+export interface ProductItem {
+  /** 섹션 내 앵커 id (예: #secuprivacy, #threatgraph) */
+  id: string;
+  code: string;
+  meta: string;
+  name: string;
+  category: string;
+  description: string;
+  featuresLabel: string;
+  features: ProductFeature[];
+  status: string;
+  url: string;
+  urlLabel: string;
+  ctaLabel: string;
+  inquiryType: InquiryType;
 }
 
 /** secuPrivacy 서비스(자체 SaaS) 운영 도메인 */
 export const secuPrivacyUrl = 'https://secuprivacy.certlab.work/';
 
+/** ThreatGraph SecOps 서비스(자체 SaaS) 운영 콘솔 */
+export const threatGraphUrl = 'https://certthreatgraph-secops.vercel.app/dashboard';
+
+/** SecuDecode SOC Workstation(페이로드 디코딩·위협 분석 툴) */
+export const secuDecodeUrl = 'https://cert-soc-payload-decoder-threat-ana.vercel.app/';
+
+/** SecCheck One(원페이지 웹사이트 공개 보안점검 툴) */
+export const secCheckOneUrl = 'https://cert-sec-check-one.vercel.app/';
+
 export const navItems: NavItem[] = [
   { label: '서비스', href: '#services' },
-  { label: 'secuPrivacy', href: '#secuprivacy' },
+  { label: '제품', href: '#products' },
   { label: '인사이트', href: '#insights' },
   { label: '문의', href: '#contact' },
 ];
@@ -43,6 +69,9 @@ export const heroScope: ScopeItem[] = [
   { code: '02', label: 'ISO/IEC 27001', detail: '구축 · 사후심사' },
   { code: '03', label: 'vCISO', detail: '월정액 리테이너' },
   { code: '04', label: 'secuPrivacy', detail: '자체 개발 SaaS' },
+  { code: '05', label: 'ThreatGraph SecOps', detail: '보안위협 대응 SaaS' },
+  { code: '06', label: 'SecuDecode', detail: '페이로드·IoC 분석' },
+  { code: '07', label: 'SecCheck One', detail: '웹사이트 보안점검' },
 ];
 
 export const heroMeta: string[] = [
@@ -90,17 +119,133 @@ export const servicePackages: ServicePackage[] = [
   },
 ];
 
-export const secuPrivacyFeatures: SecuPrivacyFeature[] = [
+export const products: ProductItem[] = [
   {
-    title: '수집 항목 인벤토리',
-    detail: '개인정보 수집·이용 현황을 한 곳에서 관리',
+    id: 'secuprivacy',
+    code: '01',
+    meta: 'Product / Privacy Management SaaS',
+    name: 'secuPrivacy',
+    category: '개인정보 관리 SaaS',
+    description:
+      '단순 문서 컨설팅에 그치지 않고, 자체 개발 개인정보 관리 SaaS(secuPrivacy)를 직접 제공합니다. 수집 항목과 처리 흐름을 한 곳에서 관리하고, 먼저 조치해야 할 리스크를 화면에서 확인합니다.',
+    featuresLabel: 'Console / Modules',
+    features: [
+      {
+        title: '수집 항목 인벤토리',
+        detail: '개인정보 수집·이용 현황을 한 곳에서 관리',
+      },
+      {
+        title: '처리 흐름 추적',
+        detail: '수집 → 저장 → 위탁 → 파기 라이프사이클 점검',
+      },
+      {
+        title: '리스크 알림',
+        detail: '보유 기간 초과·미승인 접근 등 우선 조치 대상 표시',
+      },
+    ],
+    status: 'Status / Private beta',
+    url: secuPrivacyUrl,
+    urlLabel: 'secuPrivacy 바로가기',
+    ctaLabel: '데모 신청',
+    inquiryType: 'secuprivacy',
   },
   {
-    title: '처리 흐름 추적',
-    detail: '수집 → 저장 → 위탁 → 파기 라이프사이클 점검',
+    id: 'threatgraph',
+    code: '02',
+    meta: 'Product / Threat Response SaaS',
+    name: 'ThreatGraph SecOps',
+    category: '보안위협 대응 · 관제 SaaS',
+    description:
+      '다양한 보안 장비와 서버·DB 로그를 MITRE ATT&CK × CAPEC × CWE 온톨로지로 연결해, 단일 경보가 아닌 다단계 킬체인으로 우선 대응 대상을 판단합니다. 위협 모델링부터 로그 분석, 대응 권고까지 한 콘솔에서 이어집니다.',
+    featuresLabel: 'Console / Detection Flow',
+    features: [
+      {
+        title: '위협 모델링',
+        detail: '아키텍처와 기술 스택으로 ATT&CK·CAPEC·CWE 위협과 DevSecOps 게이트 도출',
+      },
+      {
+        title: '로그 수집 · 공격 흐름 분석',
+        detail: 'WAF·NGFW·SIEM·서버·DB 로그 정규화, 출발지 IP → 자산 → ATT&CK → CAPEC → CWE 흐름 추적',
+      },
+      {
+        title: '킬체인 탐지 관제',
+        detail: '동일 출발지의 다단계 전술을 인시던트로 승격하고 위험도·XAI 근거와 대응 권고 제공',
+      },
+      {
+        title: '라벨링 · 지식 DB',
+        detail: 'AI 사전 라벨 검수(Gold 확정), Sigma 초안과 STIX 2.1 번들 생성',
+      },
+    ],
+    status: 'Status / Live demo',
+    url: threatGraphUrl,
+    urlLabel: 'ThreatGraph SecOps 콘솔 바로가기',
+    ctaLabel: '상담 신청',
+    inquiryType: 'threatgraph',
   },
   {
-    title: '리스크 알림',
-    detail: '보유 기간 초과·미승인 접근 등 우선 조치 대상 표시',
+    id: 'secudecode',
+    code: '03',
+    meta: 'Product / Payload Decoder & Threat Analysis',
+    name: 'SecuDecode SOC Workstation',
+    category: '페이로드 디코딩 · 위협 시그니처 · IoC 분석',
+    description:
+      '브라우저 메모리에서만 동작하는 SOC 페이로드 분석 워크스테이션입니다. 인코딩된 공격 페이로드를 단계별로 풀어보고, 위협 시그니처와 IoC를 Defang 형태로 안전하게 공유합니다. 분석 대상 페이로드는 외부로 전송되지 않습니다.',
+    featuresLabel: 'Workstation / Decoding Chain',
+    features: [
+      {
+        title: '다단계 디코딩 체인',
+        detail: '패킷 Hex, URL/한글(EUC-KR), Base64, Hex/CharCode 엔진을 최대 10단계로 연결',
+      },
+      {
+        title: '위협 시그니처 스캔',
+        detail: 'SQLi, XSS, 커맨드 인젝션/RCE, LFI, Log4j/JNDI 패턴 자동 탐지와 위험도 표시',
+      },
+      {
+        title: 'IoC 추출 · Defang 공유',
+        detail: 'IP, URL, 도메인, 해시(MD5/SHA1/SHA256) 추출 후 hxxp/[.] Defang으로 안전하게 복사',
+      },
+      {
+        title: '로컬 전용 · 안전 렌더링',
+        detail: '입력 최대 2MB, 브라우저 메모리만 사용하고 디코딩 결과는 순수 텍스트로만 표시',
+      },
+    ],
+    status: 'Status / Live demo',
+    url: secuDecodeUrl,
+    urlLabel: 'SecuDecode 바로가기',
+    ctaLabel: '상담 신청',
+    inquiryType: 'secudecode',
+  },
+  {
+    id: 'seccheck',
+    code: '04',
+    meta: 'Product / Website Security Check Tool',
+    name: 'SecCheck One',
+    category: '원페이지 웹사이트 공개 보안점검',
+    description:
+      '회원가입 없이 URL 입력만으로 공개 웹사이트의 보안 상태를 점검하는 무저장 웹 보안 진단 도구입니다. 점검 결과는 서버에 저장되지 않으며, 브라우저에서 바로 내보낼 수 있습니다.',
+    featuresLabel: 'Check / Public Surface',
+    features: [
+      {
+        title: 'HTTPS · 보안 헤더 점검',
+        detail: 'HTTPS 연결과 리디렉션, 보안 헤더를 수집해 통과/주의/취약으로 평가',
+      },
+      {
+        title: '인증서 · 쿠키 확인',
+        detail: '인증서 만료일과 쿠키 보안 설정을 URL 입력만으로 10초 내 확인',
+      },
+      {
+        title: 'DNS · 정책 파일 분석',
+        detail: 'SPF/DMARC/CAA 레코드와 security.txt·robots.txt 정책 파일을 병렬 조회',
+      },
+      {
+        title: '무저장 · 권한 확인형',
+        detail: '점검 권한 확인 동의 후 수행하고, 결과는 서버에 저장 없이 PNG/PDF로 내보내기',
+      },
+    ],
+    status: 'Status / Live demo',
+    url: secCheckOneUrl,
+    urlLabel: 'SecCheck One 바로가기',
+    ctaLabel: '상담 신청',
+    inquiryType: 'seccheck',
   },
 ];

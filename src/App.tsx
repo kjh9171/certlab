@@ -6,7 +6,7 @@ import { SiteHeader } from './components/enterprise/SiteHeader';
 import { ContactForm } from './components/sections/ContactForm';
 import { Hero } from './components/sections/Hero';
 import { InsightCards } from './components/sections/InsightCards';
-import { SecuPrivacyBanner } from './components/sections/SecuPrivacyBanner';
+import { Products } from './components/sections/Products';
 import { ServicePackages } from './components/sections/ServicePackages';
 
 export default function App() {
@@ -46,7 +46,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <ServicePackages onSelectInquiry={requestInquiry} />
-        <SecuPrivacyBanner onSelectInquiry={requestInquiry} />
+        <Products onSelectInquiry={requestInquiry} />
         <InsightCards />
         <ContactForm preset={inquiryPreset} onOpenPrivacy={openPrivacy} />
       </main>

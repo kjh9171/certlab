@@ -1,4 +1,10 @@
-import { navItems, secuPrivacyUrl } from '../../data/siteContent';
+import {
+  navItems,
+  secCheckOneUrl,
+  secuDecodeUrl,
+  secuPrivacyUrl,
+  threatGraphUrl,
+} from '../../data/siteContent';
 
 interface SiteFooterProps {
   onOpenPrivacy: () => void;
@@ -19,7 +25,7 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
             </a>
             <p className="mt-4 max-w-[360px] text-[12px] leading-6 text-muted">
               스타트업과 중소·중견기업을 위한 B2B 정보보호 컨설팅. 인증 대응부터
-              상시 운영, 개인정보 관리 SaaS까지 하나의 체계로 지원합니다.
+              상시 운영, 개인정보 관리·보안위협 대응 SaaS와 분석·점검 툴까지 하나의 체계로 지원합니다.
             </p>
             <p className="mt-6 font-mono text-[11px]">
               <a
@@ -53,6 +59,30 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
                 className="transition-colors duration-150 hover:text-ink"
               >
                 secuPrivacy 서비스
+              </a>
+              <a
+                href={threatGraphUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors duration-150 hover:text-ink"
+              >
+                ThreatGraph SecOps 서비스
+              </a>
+              <a
+                href={secuDecodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors duration-150 hover:text-ink"
+              >
+                SecuDecode 페이로드 분석 툴
+              </a>
+              <a
+                href={secCheckOneUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors duration-150 hover:text-ink"
+              >
+                SecCheck One 웹사이트 보안점검
               </a>
               <a
                 href="https://cert.tistory.com/"
