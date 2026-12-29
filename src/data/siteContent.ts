@@ -49,7 +49,7 @@ export interface ProductItem {
 export const secuPrivacyUrl = 'https://secuprivacy.certlab.work/';
 
 /** ThreatGraph SecOps 서비스(자체 SaaS) 운영 콘솔 */
-export const threatGraphUrl = 'https://certthreatgraph-secops.vercel.app/dashboard';
+export const threatGraphUrl = 'https://soc.certlab.work/';
 
 /** SecuDecode SOC Workstation(페이로드 디코딩·위협 분석 툴) */
 export const secuDecodeUrl = 'https://cert-soc-payload-decoder-threat-ana.vercel.app/';
