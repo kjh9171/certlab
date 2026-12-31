@@ -21,7 +21,7 @@ export type InquiryType = (typeof INQUIRY_TYPES)[number];
 export const INQUIRY_TYPE_LABELS: Record<InquiryType, string> = {
   vciso: '구독형 vCISO',
   certification: 'ISMS-P / ISO 27001 인증 대응',
-  secuprivacy: 'secuPrivacy 데모',
+  secuprivacy: 'secuPrivacy (개인정보 관리 SaaS)',
   threatgraph: 'ThreatGraph SecOps (보안위협 대응)',
   secudecode: 'SecuDecode (페이로드 디코딩·IoC 분석)',
   seccheck: 'SecCheck One (웹사이트 보안점검)',
