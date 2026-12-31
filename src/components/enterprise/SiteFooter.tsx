@@ -4,6 +4,7 @@ import {
   secuDecodeUrl,
   secuPrivacyUrl,
   threatGraphUrl,
+  vcisoPlatformUrl,
 } from '../../data/siteContent';
 import { BrandMark } from './BrandMark';
 
@@ -87,6 +88,14 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
                 className="transition-colors duration-150 hover:text-ink"
               >
                 SecCheck One 웹사이트 보안점검
+              </a>
+              <a
+                href={vcisoPlatformUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors duration-150 hover:text-ink"
+              >
+                vCISO 인증 관리 플랫폼
               </a>
               <a
                 href="https://cert.tistory.com/"

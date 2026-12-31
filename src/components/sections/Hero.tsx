@@ -48,9 +48,27 @@ export function Hero() {
                     <span className="font-mono text-[10px] tabular-nums text-muted">
                       {item.code}
                     </span>
-                    <span className="truncate text-[13px] font-medium tracking-[-0.01em] text-ink">
-                      {item.label}
-                    </span>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex min-w-0 items-baseline gap-1.5 text-[13px] font-medium tracking-[-0.01em] text-ink transition-colors duration-150 hover:text-brand"
+                        aria-label={`${item.label} 플랫폼 새 탭에서 열기`}
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className="shrink-0 text-[11px] text-muted transition-colors duration-150 group-hover:text-brand"
+                        >
+                          →
+                        </span>
+                      </a>
+                    ) : (
+                      <span className="truncate text-[13px] font-medium tracking-[-0.01em] text-ink">
+                        {item.label}
+                      </span>
+                    )}
                   </dt>
                   <dd className="shrink-0 font-mono text-[10px] text-muted">
                     {item.detail}

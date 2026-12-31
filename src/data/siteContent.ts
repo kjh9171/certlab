@@ -9,6 +9,8 @@ export interface ScopeItem {
   code: string;
   label: string;
   detail: string;
+  /** 외부 플랫폼 링크(선택). 지정 시 라벨을 새 탭 링크로 렌더링합니다. */
+  url?: string;
 }
 
 export interface ServicePackage {
@@ -46,6 +48,8 @@ export interface ProductItem {
   urlLabel: string;
   ctaLabel: string;
   inquiryType: InquiryType;
+  /** true면 2열 그리드에서 전체 폭을 쓰는 와이드 피처 카드로 렌더링합니다. */
+  featured?: boolean;
 }
 
 /** secuPrivacy 서비스(자체 SaaS) 운영 도메인 */
@@ -73,7 +77,7 @@ export const navItems: NavItem[] = [
 export const heroScope: ScopeItem[] = [
   { code: '01', label: 'ISMS-P', detail: '인증 심사 대응' },
   { code: '02', label: 'ISO/IEC 27001', detail: '구축 · 사후심사' },
-  { code: '03', label: 'vCISO', detail: '월정액 리테이너' },
+  { code: '03', label: 'vCISO', detail: '월정액 리테이너', url: vcisoPlatformUrl },
   { code: '04', label: 'secuPrivacy', detail: '자체 개발 SaaS' },
   { code: '05', label: 'ThreatGraph SecOps', detail: '보안위협 대응 SaaS' },
   { code: '06', label: 'SecuDecode', detail: '페이로드·IoC 분석' },
@@ -259,6 +263,7 @@ export const products: ProductItem[] = [
   {
     id: 'vciso',
     code: '05',
+    featured: true,
     meta: 'Product / vCISO Certification Platform',
     name: 'CertLab vCISO',
     category: 'ISMS-P·ISO 27001 통합 인증 관리 플랫폼',
