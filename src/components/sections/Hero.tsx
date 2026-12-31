@@ -28,7 +28,7 @@ export function Hero() {
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href="#contact" className="btn-primary">
-                20분 인증 사전 진단 신청
+                인증 사전 진단 신청
               </a>
               <a href="#insights" className="text-link">
                 운영 칼럼 보기 <span aria-hidden="true">→</span>

@@ -21,6 +21,9 @@ export interface ServicePackage {
   duration: string;
   ctaLabel: string;
   inquiryType: InquiryType;
+  /** 외부 플랫폼 링크(선택). 지정 시 상담 CTA 옆에 바로가기 링크를 렌더링합니다. */
+  url?: string;
+  urlLabel?: string;
 }
 
 export interface ProductFeature {
@@ -57,6 +60,9 @@ export const secuDecodeUrl = 'https://cert-soc-payload-decoder-threat-ana.vercel
 /** SecCheck One(원페이지 웹사이트 공개 보안점검 툴) */
 export const secCheckOneUrl = 'https://cert-sec-check-one.vercel.app/';
 
+/** vCISO 통합 인증 관리 플랫폼(구독형 vCISO 고객 전용 콘솔) */
+export const vcisoPlatformUrl = 'https://vciso.certlab.work/';
+
 export const navItems: NavItem[] = [
   { label: '서비스', href: '#services' },
   { label: '제품', href: '#products' },
@@ -92,6 +98,8 @@ export const servicePackages: ServicePackage[] = [
     duration: '월정액 리테이너 · 최소 3개월',
     ctaLabel: 'vCISO 상담',
     inquiryType: 'vciso',
+    url: vcisoPlatformUrl,
+    urlLabel: 'vCISO 플랫폼 열기',
   },
   {
     id: 'certification',
@@ -247,5 +255,38 @@ export const products: ProductItem[] = [
     urlLabel: 'SecCheck One 바로가기',
     ctaLabel: '상담 신청',
     inquiryType: 'seccheck',
+  },
+  {
+    id: 'vciso',
+    code: '05',
+    meta: 'Product / vCISO Certification Platform',
+    name: 'CertLab vCISO',
+    category: 'ISMS-P·ISO 27001 통합 인증 관리 플랫폼',
+    description:
+      '구독형 vCISO 고객에게 제공하는 ISMS-P·ISO 27001 통합 인증 관리 플랫폼입니다. 16주 표준 WBS와 동적 간트 일정, ISMS-P 101개 통제항목 운영명세서(SoA), 붙임1 인증신청서 자동 생성, 제출서류 체크리스트와 보안 문서함을 한 콘솔에서 관리합니다. 테넌트 단위 데이터 격리와 역할 기반 접근통제, 모든 변경에 대한 감사 로그를 기본으로 합니다.',
+    featuresLabel: 'Console / Certification Lifecycle',
+    features: [
+      {
+        title: 'WBS·동적 간트 일정',
+        detail: '16주 표준 WBS 기반 간트 차트. 시작일·주차·기간 변경 시 종료일이 자동 계산되고 CSV로 내보내기',
+      },
+      {
+        title: 'ISMS-P 101개 통제항목 SoA',
+        detail: '관리체계 16·보호대책 64·개인정보 21개 항목을 필터·검색·인라인 저장하고 CSV 내보내기',
+      },
+      {
+        title: '인증신청서·제출 체크리스트',
+        detail: '붙임1 신청서 자동 생성·인쇄, 다수인증 분할 계산, 인증특례 문구 삽입, 제출서류 체크리스트 제공',
+      },
+      {
+        title: '보안 문서함·감사 로그',
+        detail: '5분류 문서 버전·검토일 관리와 화이트리스트 업로드, 모든 변경 이력 기록, 테넌트 격리·RBAC',
+      },
+    ],
+    status: 'Status / Account required',
+    url: vcisoPlatformUrl,
+    urlLabel: 'vCISO 플랫폼 바로가기',
+    ctaLabel: 'vCISO 상담',
+    inquiryType: 'vciso',
   },
 ];

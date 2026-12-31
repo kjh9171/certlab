@@ -83,7 +83,7 @@ npm run deploy       # 빌드 후 wrangler deploy
 {
   "success": true,
   "ok": true,
-  "message": "20분 인증 사전 진단 신청이 접수되었습니다. 영업일 기준 1일 이내에 연락드리겠습니다."
+  "message": "인증 사전 진단 신청이 접수되었습니다. 영업일 기준 1일 이내에 연락드리겠습니다."
 }
 ```
 

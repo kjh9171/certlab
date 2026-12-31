@@ -34,7 +34,7 @@ export interface ExecutionContext {
 }
 
 const SUCCESS_MESSAGE =
-  '20분 인증 사전 진단 신청이 접수되었습니다. 영업일 기준 1일 이내에 연락드리겠습니다.';
+  '인증 사전 진단 신청이 접수되었습니다. 영업일 기준 1일 이내에 연락드리겠습니다.';
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 5;
 const MAX_BODY_BYTES = 16_384;

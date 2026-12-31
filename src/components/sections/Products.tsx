@@ -17,8 +17,8 @@ export function Products({ onSelectInquiry }: ProductsProps) {
         <SectionIntro
           eyebrow="Products / In-house Products"
           titleId="products-title"
-          title="네 가지 프로덕트, 하나의 보안 운영 체계"
-          description="secuPrivacy로 개인정보 처리 흐름을, ThreatGraph SecOps로 보안위협 흐름을 상시 운영합니다. SecuDecode의 페이로드 분석과 SecCheck One의 공개 점검으로 현장 확인까지 한 체계로 연결합니다."
+          title="프로덕트는 따로, 운영은 하나의 체계로"
+          description="구독형 vCISO의 인증 여정은 전용 플랫폼에서, 개인정보 처리 흐름은 secuPrivacy로, 보안위협 흐름은 ThreatGraph SecOps로 상시 운영합니다. SecuDecode의 페이로드 분석과 SecCheck One의 공개 점검으로 현장 확인까지 한 체계로 연결합니다."
         />
 
         <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-2">

@@ -17,7 +17,7 @@ export function ServicePackages({ onSelectInquiry }: ServicePackagesProps) {
         <SectionIntro
           eyebrow="Service Packages"
           titleId="services-title"
-          title="세 가지 서비스, 하나의 보안 운영 체계"
+          title="서비스는 필요한 만큼, 보안은 하나의 체계로"
           description="인증 대응과 상시 자문, 개인정보 진단을 필요한 범위만 조합합니다."
         />
 
@@ -63,7 +63,7 @@ export function ServicePackages({ onSelectInquiry }: ServicePackagesProps) {
                 </div>
               </dl>
 
-              <div className="lg:col-span-2 lg:flex lg:justify-end">
+              <div className="flex flex-col items-start gap-3 lg:col-span-2 lg:items-end">
                 <button
                   type="button"
                   onClick={() => onSelectInquiry(service.inquiryType)}
@@ -71,6 +71,16 @@ export function ServicePackages({ onSelectInquiry }: ServicePackagesProps) {
                 >
                   {service.ctaLabel} <span aria-hidden="true">→</span>
                 </button>
+                {service.url ? (
+                  <a
+                    href={service.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                  >
+                    {service.urlLabel} <span aria-hidden="true">→</span>
+                  </a>
+                ) : null}
               </div>
             </article>
           ))}

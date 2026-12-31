@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navItems } from '../../data/siteContent';
 import { ThemeToggle } from '../ThemeToggle';
+import { BrandMark } from './BrandMark';
 
 interface SiteHeaderProps {
   onOpenContact: () => void;
@@ -29,11 +30,12 @@ export function SiteHeader({ onOpenContact }: SiteHeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-page">
       <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <a href="#top" className="flex items-center gap-3">
-          <span className="text-[20px] font-bold leading-none tracking-[-0.035em] text-ink">
+        <a href="#top" className="flex items-center gap-2.5" aria-label="CertLab 홈">
+          <BrandMark className="h-[30px] w-[30px] shrink-0" />
+          <span className="text-[16px] font-bold uppercase leading-none tracking-[0.18em] text-ink">
             CertLab
           </span>
-          <span className="hidden h-[12px] w-px bg-line-strong sm:block" aria-hidden="true" />
+          <span className="hidden h-6 w-px bg-line-strong sm:block" aria-hidden="true" />
           <span className="label-en hidden text-[10px] sm:block">
             Security Consulting
           </span>

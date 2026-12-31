@@ -189,12 +189,12 @@ export function ContactForm({ preset, onOpenPrivacy }: ContactFormProps) {
             id="contact-title"
             className="headline mt-4 text-[clamp(1.7rem,3vw,2.4rem)] text-ink"
           >
-            20분 인증 사전 진단 신청
+            인증 사전 진단 신청
           </h2>
           <p className="mt-5 max-w-[460px] text-[14px] leading-7 text-body">
-            20분 화상·전화로 현재 준비 상황을 듣고, 인증 대응과 개인정보
-            리스크의 우선순위를 정리해 드립니다. 상담 이후 진행 여부는 자유롭게
-            결정하시면 됩니다.
+            화상·전화 사전 상담을 통해 현재 준비 상황을 듣고, 인증 대응과
+            개인정보 리스크의 우선순위를 정리해 드립니다. 상담 이후 진행 여부는
+            자유롭게 결정하시면 됩니다.
           </p>
 
           <dl className="mt-8 border-t border-line">

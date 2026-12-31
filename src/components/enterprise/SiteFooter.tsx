@@ -5,6 +5,7 @@ import {
   secuPrivacyUrl,
   threatGraphUrl,
 } from '../../data/siteContent';
+import { BrandMark } from './BrandMark';
 
 interface SiteFooterProps {
   onOpenPrivacy: () => void;
@@ -18,10 +19,13 @@ export function SiteFooter({ onOpenPrivacy }: SiteFooterProps) {
           <div className="lg:col-span-5">
             <a
               href="#top"
-              className="text-[17px] font-semibold tracking-[-0.03em] text-ink"
+              className="flex items-center gap-2.5"
               aria-label="CertLab 홈"
             >
-              CertLab
+              <BrandMark className="h-7 w-7 shrink-0" />
+              <span className="text-[15px] font-bold uppercase leading-none tracking-[0.18em] text-ink">
+                CertLab
+              </span>
             </a>
             <p className="mt-4 max-w-[360px] text-[12px] leading-6 text-muted">
               스타트업과 중소·중견기업을 위한 B2B 정보보호 컨설팅. 인증 대응부터
